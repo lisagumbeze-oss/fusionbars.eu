@@ -1,13 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useCommerce } from '../context/CommerceContext';
-import { SUPPORTED_LOCALES } from '../i18n';
+import { getDictionary, SUPPORTED_LOCALES } from '../i18n';
 import { applyCryptoDiscountCopy } from '@/domain/payments/CryptoPaymentDiscount';
 import { GBP_LAUNCH_MODE } from '@/domain/launch/launch-policy';
 import { LocaleCode } from '../types';
-import { Globe, Truck } from 'lucide-react';
+import { Globe, Truck, X } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
+import { trackWholesaleEvent } from '@/lib/analytics';
 
 const ANNOUNCEMENTS: Record<LocaleCode, string[]> = {
   en: [
@@ -61,10 +63,31 @@ function TickerCopy({ messages }: { messages: string[] }) {
   );
 }
 
+const DISMISS_KEY = 'fusion_eu_wholesale_bar_dismissed';
+
 export default function AnnouncementBar() {
-  const { currency, setCurrency, locale } = useCommerce();
+  const { currency, setCurrency, locale, wholesaleConfig } = useCommerce();
   const router = useRouter();
   const pathname = usePathname();
+  const dict = getDictionary(locale);
+  const [dismissedWholesale, setDismissedWholesale] = useState(false);
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(DISMISS_KEY) === '1') {
+        setDismissedWholesale(true);
+      }
+    } catch {}
+  }, []);
+
+  const dismissWholesale = () => {
+    setDismissedWholesale(true);
+    try {
+      localStorage.setItem(DISMISS_KEY, '1');
+    } catch {}
+  };
+
+  const maxDiscount = wholesaleConfig.tiers.reduce((m, t) => Math.max(m, t.discountPercent), 0);
   const messages = (ANNOUNCEMENTS[locale] || ANNOUNCEMENTS.en).map((message) => applyCryptoDiscountCopy(message));
 
   const handleLocaleChange = (newLocale: LocaleCode) => {
@@ -95,6 +118,26 @@ export default function AnnouncementBar() {
 
         {/* Currency & Language Controls */}
         <div className="flex items-center gap-3 shrink-0">
+          {wholesaleConfig.enabled && !dismissedWholesale && maxDiscount > 0 && (
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#4A5D4E]/30 border border-[#88A48D]/40 pl-2.5 pr-1 py-0.5 text-[10px] font-semibold text-[#FBFBF9]">
+              <Link
+                href={`/${locale}/wholesale`}
+                onClick={() => trackWholesaleEvent('wholesale_nav_click', { location: 'announcement_bar', locale })}
+                className="hover:underline"
+              >
+                {dict.wholesale.announcement.replace('{percent}', String(maxDiscount))}
+              </Link>
+              <button
+                type="button"
+                onClick={dismissWholesale}
+                aria-label="Dismiss wholesale announcement"
+                className="p-0.5 rounded-full hover:bg-white/10 text-neutral-300 hover:text-white cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+              </button>
+            </div>
+          )}
+
           <div className="flex items-center border border-neutral-800 rounded bg-neutral-900 overflow-hidden text-[10px] font-medium">
             <button
               onClick={() => setCurrency('EUR')}

@@ -338,6 +338,35 @@ export default async function HomePage({ params }: HomePageProps) {
         </div>
       </section>
 
+      {/* WHOLESALE BULK SAVINGS BANNER */}
+      <section className="motion-reveal max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="home-wholesale-banner">
+        <div className="rounded-2xl border border-[#4A5D4E]/30 bg-[#F0F4F1] p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <span className="text-xs uppercase font-bold text-[#4A5D4E] tracking-wider">Public Wholesale Tiers</span>
+            <h2 id="home-wholesale-banner" className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">
+              Buying in bulk? Save 5% to 15% automatically from 10+ units.
+            </h2>
+            <p className="text-xs sm:text-sm text-[#5C5852] leading-relaxed">
+              No wholesale account or manual approval required. Mix flavors within a product line to reach 10+ (5% off), 50+ (10% off), or 100+ (15% off), and use our quick Bulk Order Builder.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href={`/${locale}/wholesale`}
+              className="min-h-[44px] px-5 py-3 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white text-xs font-semibold inline-flex items-center gap-2 transition shadow-xs"
+            >
+              Open Wholesale Page <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={`/${locale}/shop?bulk=1`}
+              className="min-h-[44px] px-5 py-3 rounded-lg bg-white hover:bg-neutral-50 border border-[#E5E3DD] text-[#121212] text-xs font-semibold inline-flex items-center transition"
+            >
+              Filter Bulk Products
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 5. BOUTIQUE BOXES & WHOLESALE ALLOCATION */}
       <section className="motion-reveal relative overflow-hidden bg-[#121212] text-white">
         <div aria-hidden="true" className="curator-wash pointer-events-none absolute inset-0" />
@@ -355,10 +384,16 @@ export default async function HomePage({ params }: HomePageProps) {
             </p>
             <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold">
               <Link
-                href={`/${locale}/shop?category=bundles-collections`}
+                href={`/${locale}/wholesale`}
                 className="px-6 py-3 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white transition flex items-center gap-2 motion-safe:active:scale-[0.98]"
               >
-                Explore Tasting Boxes <ArrowRight className="w-4 h-4" />
+                Wholesale &amp; Bulk Tiers (Save up to 15%) <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={`/${locale}/shop?category=bundles-collections`}
+                className="px-6 py-3 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition border border-neutral-700 motion-safe:active:scale-[0.98]"
+              >
+                Explore Tasting Boxes
               </Link>
               <Link
                 href={`/${locale}/products/fusion-10-bar-boutique-box`}

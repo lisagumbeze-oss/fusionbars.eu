@@ -85,7 +85,7 @@ export class OrderCreationService {
       throw new Error('Cannot create an order with an empty cart.');
     }
     for (const item of items) {
-      if (!Number.isInteger(item.quantity) || item.quantity <= 0 || item.quantity > 500) {
+      if (!Number.isInteger(item.quantity) || item.quantity <= 0 || item.quantity > 999) {
         throw new Error(`Invalid item quantity for variant ${item.variantId}. Must be positive integer.`);
       }
     }
@@ -176,6 +176,7 @@ export class OrderCreationService {
             product: {
               id: match?.product.id || '',
               slug: match?.product.slug || '',
+              categorySlug: match?.product.categorySlug || '',
               status: match?.product.status,
               complianceClassification: match?.product.complianceClassification,
               availabilityType: match?.product.availabilityType,
@@ -320,6 +321,7 @@ export class OrderCreationService {
       currency,
       subtotalAmount: settlementQuote.subtotal,
       discountAmount: settlementQuote.discountAmount,
+      wholesaleSavingsTotal: settlementQuote.wholesaleSavingsTotal ?? 0,
       shippingAmount: settlementQuote.shippingAmount,
       totalAmount: settlementQuote.totalAmount,
       status: 'PENDING_PAYMENT',
@@ -345,6 +347,9 @@ export class OrderCreationService {
           productName: it.name,
           variantName: it.variantName,
           unitPrice: it.unitPrice,
+          retailUnitPrice: it.retailUnitPrice ?? it.unitPrice,
+          wholesaleDiscountAmount: it.wholesaleDiscountAmount ?? 0,
+          wholesaleTierSnapshot: it.wholesaleTierSnapshot ?? null,
           quantity: it.quantity,
           lineTotal: it.lineTotal,
           imageUrl: match?.product.primaryImage || '/images/products/chocolate-bar.png',

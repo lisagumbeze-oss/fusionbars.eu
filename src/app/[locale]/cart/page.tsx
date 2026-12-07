@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useCommerce } from '@/context/CommerceContext';
-import { ShoppingBag, Trash2, ArrowRight, ArrowLeft, ShieldCheck, Truck, Plus, Minus } from 'lucide-react';
+import { ShoppingBag, Trash2, ArrowRight, ArrowLeft, ShieldCheck, Truck, Plus, Minus, Layers } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
 import { applyCryptoDiscountCopy, calculateCryptoPaymentDiscount } from '@/domain/payments/CryptoPaymentDiscount';
@@ -12,15 +12,19 @@ import { applyCryptoDiscountCopy, calculateCryptoPaymentDiscount } from '@/domai
 export default function CartPage() {
   const {
     cart,
+    pricedCart,
     cartCount,
     updateQuantity,
     removeFromCart,
     clearCart,
+    retailSubtotal,
+    wholesaleSavingsTotal,
     subtotal,
     shippingCost,
     qualifiesForFreeShipping,
     amountNeededForFreeShipping,
     total,
+    nextCartTierNudge,
     formatMoney,
     currency,
     locale,
@@ -104,11 +108,40 @@ export default function CartPage() {
               </div>
             </div>
 
+            {/* Wholesale Tier Progress Message */}
+            {nextCartTierNudge ? (
+              <div className="p-4 bg-white rounded-xl border border-[#4A5D4E]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <span className="flex items-center gap-2 text-[#121212]">
+                  <Layers className="w-4 h-4 text-[#4A5D4E] shrink-0" aria-hidden="true" />
+                  <span>
+                    {dict.wholesale.cartNudge
+                      .replace('{count}', String(nextCartTierNudge.unitsNeeded))
+                      .replace('{product}', nextCartTierNudge.productName.split('—')[0].trim())
+                      .replace('{percent}', String(nextCartTierNudge.potentialDiscountPercent))}
+                  </span>
+                </span>
+                <Link
+                  href={`/${locale}/products/${nextCartTierNudge.productSlug}`}
+                  className="font-semibold text-[#4A5D4E] hover:underline shrink-0"
+                >
+                  Adjust on product &rarr;
+                </Link>
+              </div>
+            ) : wholesaleSavingsTotal > 0 ? (
+              <div className="p-4 bg-white rounded-xl border border-[#4A5D4E]/30 flex items-center justify-between gap-2 text-xs">
+                <span className="flex items-center gap-2 font-semibold text-[#4A5D4E]">
+                  <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Wholesale bulk tier savings active on your bag</span>
+                </span>
+                <span className="font-mono font-bold text-[#4A5D4E]">&minus;{formatMoney(wholesaleSavingsTotal)}</span>
+              </div>
+            ) : null}
+
             {/* Cart Items List */}
             <div className="bg-white rounded-2xl border border-[#E5E3DD] overflow-hidden divide-y divide-[#E5E3DD] shadow-xs">
-              {cart.map((item) => {
-                const unitPrice = currency === 'EUR' ? item.unitPriceEUR : item.unitPriceGBP;
-                const lineTotal = unitPrice * item.quantity;
+              {pricedCart.map((item) => {
+                const unitPrice = item.effectiveUnitPrice;
+                const lineTotal = item.lineTotal;
 
                 return (
                   <div key={item.id} className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -131,9 +164,21 @@ export default function CartPage() {
                         </Link>
                         <p className="text-xs text-[#5C5852] mt-0.5">Flavor: <strong>{item.flavor}</strong></p>
                         <p className="text-[11px] font-mono text-[#8E8B85]">SKU: {item.sku}</p>
-                        <span className="text-xs font-semibold text-[#121212] font-mono sm:hidden block mt-1">
-                          {formatMoney(unitPrice)} each
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2 mt-1">
+                          <span className="text-xs font-semibold text-[#121212] font-mono">
+                            {formatMoney(unitPrice)}/ea
+                          </span>
+                          {item.isWholesaleApplied && (
+                            <>
+                              <span className="text-[11px] text-[#8E8B85] line-through font-mono">
+                                {formatMoney(item.retailUnitPrice)}
+                              </span>
+                              <span className="rounded-full bg-[#F0F4F1] px-2 py-0.5 text-[10px] font-semibold text-[#4A5D4E]">
+                                {item.tierLabel} (-{item.discountPercent}%)
+                              </span>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
 
@@ -142,7 +187,7 @@ export default function CartPage() {
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           aria-label={`Decrease quantity of ${item.name}`}
-                          className="p-2 hover:bg-[#F0F4F1] transition"
+                          className="p-2 min-w-[36px] min-h-[36px] hover:bg-[#F0F4F1] transition"
                         >
                           <Minus className="w-3.5 h-3.5 text-[#5C5852]" />
                         </button>
@@ -152,19 +197,25 @@ export default function CartPage() {
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           aria-label={`Increase quantity of ${item.name}`}
-                          className="p-2 hover:bg-[#F0F4F1] transition"
+                          className="p-2 min-w-[36px] min-h-[36px] hover:bg-[#F0F4F1] transition"
                         >
                           <Plus className="w-3.5 h-3.5 text-[#5C5852]" />
                         </button>
                       </div>
 
-                      <div className="text-right min-w-20">
+                      <div className="text-right min-w-24">
                         <span className="text-sm font-bold text-[#121212] font-mono block">
                           {formatMoney(lineTotal)}
                         </span>
-                        <span className="text-[10px] text-[#8E8B85] font-mono hidden sm:block">
-                          {formatMoney(unitPrice)}/ea
-                        </span>
+                        {item.wholesaleSavings > 0 ? (
+                          <span className="text-[11px] text-[#4A5D4E] font-mono font-semibold block">
+                            Save {formatMoney(item.wholesaleSavings)}
+                          </span>
+                        ) : (
+                          <span className="text-[10px] text-[#8E8B85] font-mono hidden sm:block">
+                            {formatMoney(unitPrice)}/ea
+                          </span>
+                        )}
                       </div>
 
                       <button
@@ -180,12 +231,20 @@ export default function CartPage() {
               })}
             </div>
 
-            <Link
-              href={`/${locale}/shop`}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#4A5D4E] hover:underline"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" /> Continue Shopping
-            </Link>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                href={`/${locale}/shop`}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#4A5D4E] hover:underline"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" /> Continue Shopping
+              </Link>
+              <Link
+                href={`/${locale}/wholesale`}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A5D4E] hover:underline"
+              >
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" /> Open Bulk Order Builder &rarr;
+              </Link>
+            </div>
           </div>
 
           {/* Order Summary Column */}
@@ -197,6 +256,18 @@ export default function CartPage() {
               <CryptoDiscountNotice locale={locale} compact />
 
               <div className="space-y-3 text-xs text-[#5C5852]">
+                {wholesaleSavingsTotal > 0 && (
+                  <>
+                    <div className="flex justify-between">
+                      <span>Retail Value</span>
+                      <span className="font-mono line-through">{formatMoney(retailSubtotal)}</span>
+                    </div>
+                    <div className="flex justify-between text-[#4A5D4E] font-semibold">
+                      <span>{dict.wholesale.bulkSavingsLabel}</span>
+                      <span className="font-mono">&minus;{formatMoney(wholesaleSavingsTotal)}</span>
+                    </div>
+                  </>
+                )}
                 <div className="flex justify-between">
                   <span>Bag Subtotal ({cartCount} item{cartCount > 1 ? 's' : ''})</span>
                   <span className="font-mono text-[#121212] font-semibold">{formatMoney(subtotal)}</span>

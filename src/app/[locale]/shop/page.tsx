@@ -5,17 +5,19 @@ import { CatalogService } from '@/lib/catalog';
 import ProductCard from '@/components/ProductCard';
 import { LocaleCode } from '@/types';
 import { getDictionary } from '@/i18n';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Layers } from 'lucide-react';
 import ShopFilters from '@/components/ShopFilters';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
 import JsonLd from '@/components/seo/JsonLd';
 import { publicPageMetadata } from '@/lib/page-metadata';
 import { breadcrumbList } from '@/lib/structured-data';
 import QuickAnswer from '@/components/seo/QuickAnswer';
+import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
+import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
 
 interface ShopPageProps {
   params: Promise<{ locale: string }> | { locale: string };
-  searchParams: Promise<{ category?: string; sort?: string; search?: string }> | { category?: string; sort?: string; search?: string };
+  searchParams: Promise<{ category?: string; sort?: string; search?: string; bulk?: string }> | { category?: string; sort?: string; search?: string; bulk?: string };
 }
 
 export async function generateMetadata({ params, searchParams }: ShopPageProps): Promise<Metadata> {
@@ -40,13 +42,30 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
   const currentCategorySlug = resolvedQuery.category || 'all';
   const currentSort = (resolvedQuery.sort as any) || 'featured';
   const searchQuery = resolvedQuery.search || '';
+  const bulkOnly = resolvedQuery.bulk === '1';
+
+  const wholesaleConfig = ensureWholesaleConfigLoaded();
+  const maxWholesaleDiscount = wholesaleConfig.tiers.reduce((max, tier) => Math.max(max, tier.discountPercent), 0);
 
   const categories = CatalogService.getCategories();
-  const products = CatalogService.getPublicProducts({
+  let products = CatalogService.getPublicProducts({
     categorySlug: currentCategorySlug,
     sortBy: currentSort,
     search: searchQuery,
   });
+  if (bulkOnly) {
+    products = products.filter((product) =>
+      WholesalePricingService.isWholesaleEligible(
+        {
+          id: product.id,
+          slug: product.slug,
+          categorySlug: product.categorySlug,
+          unitPriceMinor: product.variants[0]?.priceEUR || 0,
+        },
+        wholesaleConfig
+      )
+    );
+  }
 
   const activeCategory = currentCategorySlug !== 'all' ? CatalogService.getCategoryBySlug(currentCategorySlug) : null;
   const dict = getDictionary(locale);
@@ -98,6 +117,7 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
         locale={locale}
         currentCategory={currentCategorySlug}
         currentSort={currentSort}
+        bulkOnly={bulkOnly}
         searchQuery={searchQuery}
         totalCount={products.length}
         categories={categories.map((category) => ({
@@ -106,6 +126,31 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
           productCount: category.productCount,
         }))}
       />
+
+      {/* Wholesale Banner Strip */}
+      {wholesaleConfig.enabled && (
+        <div className="rounded-xl border border-[#4A5D4E]/30 bg-[#F0F4F1] px-4 py-3.5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-xs sm:text-sm text-[#121212]">
+            <div className="w-8 h-8 rounded-lg bg-[#4A5D4E] text-white flex items-center justify-center shrink-0">
+              <Layers className="w-4 h-4" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="font-semibold">
+                {dict.wholesale.shopBannerTitle.replace('{percent}', String(maxWholesaleDiscount))}
+              </p>
+              <p className="text-xs text-[#5C5852]">
+                Mix flavors within a product line to reach tiers starting at {wholesaleConfig.moq} units.
+              </p>
+            </div>
+          </div>
+          <Link
+            href={`/${locale}/wholesale`}
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-0 px-4 py-2 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white text-xs font-semibold transition shrink-0"
+          >
+            {dict.wholesale.shopBannerCta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      )}
 
       <CryptoDiscountNotice locale={locale} />
 
@@ -123,7 +168,7 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <ProductCard key={product.id} product={product} wholesaleFocus={bulkOnly} />
           ))}
         </div>
       )}
@@ -135,17 +180,17 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
             Need Wholesale or Collective Allocation?
           </strong>
           <p>
-            For collective orders of 50 or 100 boxes, contact European member distribution at{' '}
+            Save up to {maxWholesaleDiscount}% automatically with quantity tiers, or request a custom 500+ unit quote via{' '}
             <a href="mailto:sales@fusionbars.eu" className="text-[#4A5D4E] font-medium hover:underline">
               sales@fusionbars.eu
             </a>.
           </p>
         </div>
         <Link
-          href={`/${locale}/products/fusion-100-bar-master-collector-boutique-box`}
-          className="px-4 py-2 bg-[#4A5D4E] text-white rounded-lg text-xs font-semibold hover:bg-[#3B4A3E] transition shrink-0"
+          href={`/${locale}/wholesale`}
+          className="px-4 py-2.5 bg-[#4A5D4E] text-white rounded-lg text-xs font-semibold hover:bg-[#3B4A3E] transition shrink-0"
         >
-          View 100-Bar Master Box &rarr;
+          Open Wholesale Center &rarr;
         </Link>
       </div>
     </div>

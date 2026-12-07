@@ -62,6 +62,7 @@ export interface DbOrder {
   currency: CurrencyCode;
   subtotalAmount: MinorUnits;
   discountAmount: MinorUnits;
+  wholesaleSavingsTotal?: MinorUnits;
   shippingAmount: MinorUnits;
   totalAmount: MinorUnits;
   status: OrderStatus;
@@ -85,6 +86,9 @@ export interface DbOrder {
     productName: string;
     variantName: string;
     unitPrice: MinorUnits;
+    retailUnitPrice?: MinorUnits;
+    wholesaleDiscountAmount?: MinorUnits;
+    wholesaleTierSnapshot?: string | null;
     quantity: number;
     lineTotal: MinorUnits;
     imageUrl?: string | null;
@@ -1106,5 +1110,37 @@ export class CommerceRepository {
 
   static getAuditLogs(): DbAuditLog[] {
     return store.auditLogs.slice(0, 100);
+  }
+
+  static async saveWholesaleInquiryDb(input: {
+    name: string;
+    email: string;
+    phone: string;
+    company?: string;
+    productInterest: string;
+    estimatedQuantity: number;
+    message: string;
+    locale: string;
+    ipAddress?: string;
+  }): Promise<void> {
+    if (await checkDb()) {
+      try {
+        await prisma.wholesaleInquiry.create({
+          data: {
+            name: input.name,
+            email: input.email,
+            phone: input.phone,
+            company: input.company || null,
+            productInterest: input.productInterest,
+            estimatedQuantity: input.estimatedQuantity,
+            message: input.message,
+            locale: input.locale,
+            ipAddress: input.ipAddress || null,
+          },
+        });
+      } catch {
+        // Resilient fallback handled by WholesaleConfigStore
+      }
+    }
   }
 }

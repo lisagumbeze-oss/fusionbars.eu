@@ -17,12 +17,28 @@ export interface Dictionary {
   };
   navigation: {
     shop: string;
+    wholesale: string;
     labReports: string;
     origins: string;
     about: string;
     faq: string;
     cart: string;
     account: string;
+  };
+  wholesale: {
+    navLabel: string;
+    badge: string;
+    announcement: string;
+    shopBannerTitle: string;
+    shopBannerCta: string;
+    filterToggle: string;
+    fromLabel: string;
+    tierTableTitle: string;
+    addMoreNudge: string;
+    maxTierUnlocked: string;
+    bulkSavingsLabel: string;
+    requestQuoteLink: string;
+    cartNudge: string;
   };
   bottomBar: {
     home: string;
@@ -76,12 +92,28 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
     },
     navigation: {
       shop: 'Shop Collection',
+      wholesale: 'Wholesale',
       labReports: 'Lab Reports (COA)',
       origins: 'Fulfilment Hubs',
       about: 'About',
       faq: 'FAQs',
       cart: 'Shopping Bag',
       account: 'Customer Account',
+    },
+    wholesale: {
+      navLabel: 'Wholesale',
+      badge: 'Bulk discounts',
+      announcement: 'Bulk orders? Save up to {percent}%',
+      shopBannerTitle: 'Buying in bulk? Save up to {percent}% on 10+ units',
+      shopBannerCta: 'See wholesale pricing',
+      filterToggle: 'Wholesale / Bulk',
+      fromLabel: 'From',
+      tierTableTitle: 'Wholesale Quantity Tiers',
+      addMoreNudge: 'Add {count} more to save {percent}%',
+      maxTierUnlocked: 'Maximum bulk tier ({percent}% off) unlocked',
+      bulkSavingsLabel: 'Wholesale savings',
+      requestQuoteLink: 'Request custom quote for 500+ units',
+      cartNudge: 'Add {count} more unit(s) of {product} to unlock {percent}% bulk savings',
     },
     bottomBar: {
       home: 'Home',
@@ -133,12 +165,28 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
     },
     navigation: {
       shop: 'Kollektion',
+      wholesale: 'Großhandel',
       labReports: 'Laborberichte',
       origins: 'Versandzentren',
       about: 'Über Fusion EU',
       faq: 'FAQ',
       cart: 'Warenkorb',
       account: 'Kundenkonto',
+    },
+    wholesale: {
+      navLabel: 'Großhandel',
+      badge: 'Mengenrabatt',
+      announcement: 'Großbestellungen? Bis zu {percent}% sparen',
+      shopBannerTitle: 'In großen Mengen kaufen? Bis zu {percent}% Rabatt ab 10 Stück',
+      shopBannerCta: 'Großhandelspreise ansehen',
+      filterToggle: 'Großhandel / Mengenrabatt',
+      fromLabel: 'Ab',
+      tierTableTitle: 'Mengenrabatt-Staffel',
+      addMoreNudge: 'Noch {count} hinzufügen für {percent}% Rabatt',
+      maxTierUnlocked: 'Höchste Staffel ({percent}% Rabatt) aktiv',
+      bulkSavingsLabel: 'Mengenrabatt',
+      requestQuoteLink: 'Individuelles Angebot für 500+ Stück anfragen',
+      cartNudge: 'Noch {count} Stück von {product} hinzufügen für {percent}% Mengenrabatt',
     },
     bottomBar: {
       home: 'Start',
@@ -190,12 +238,28 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
     },
     navigation: {
       shop: 'Collection',
+      wholesale: 'Vente en gros',
       labReports: 'Analyses Labo',
       origins: 'Centres Logistiques',
       about: 'À propos',
       faq: 'FAQ',
       cart: 'Panier',
       account: 'Mon Compte',
+    },
+    wholesale: {
+      navLabel: 'Grossiste',
+      badge: 'Tarifs dégressifs',
+      announcement: 'Commandes en gros ? Économisez jusqu’à {percent}%',
+      shopBannerTitle: 'Achat en volume ? Économisez jusqu’à {percent}% dès 10 unités',
+      shopBannerCta: 'Voir les tarifs grossiste',
+      filterToggle: 'Grossiste / Volume',
+      fromLabel: 'Dès',
+      tierTableTitle: 'Paliers de remise volume',
+      addMoreNudge: 'Ajoutez {count} de plus pour économiser {percent}%',
+      maxTierUnlocked: 'Palier maximal ({percent}% de remise) débloqué',
+      bulkSavingsLabel: 'Remise volume',
+      requestQuoteLink: 'Demander un devis pour 500+ unités',
+      cartNudge: 'Ajoutez {count} unité(s) de {product} pour économiser {percent}%',
     },
     bottomBar: {
       home: 'Accueil',
@@ -247,12 +311,28 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
     },
     navigation: {
       shop: 'Colección',
+      wholesale: 'Mayorista',
       labReports: 'Certificados COA',
       origins: 'Centros de Envío',
       about: 'Sobre Nosotros',
       faq: 'FAQ',
       cart: 'Cesta',
       account: 'Mi Cuenta',
+    },
+    wholesale: {
+      navLabel: 'Mayorista',
+      badge: 'Descuento por volumen',
+      announcement: '¿Pedidos al por mayor? Ahorra hasta un {percent}%',
+      shopBannerTitle: '¿Compra al por mayor? Ahorra hasta un {percent}% desde 10 unidades',
+      shopBannerCta: 'Ver precios mayoristas',
+      filterToggle: 'Mayorista / Volumen',
+      fromLabel: 'Desde',
+      tierTableTitle: 'Descuentos por cantidad',
+      addMoreNudge: 'Añade {count} más para ahorrar un {percent}%',
+      maxTierUnlocked: 'Nivel máximo ({percent}% dto.) desbloqueado',
+      bulkSavingsLabel: 'Ahorro mayorista',
+      requestQuoteLink: 'Solicitar presupuesto para 500+ unidades',
+      cartNudge: 'Añade {count} unidad(es) de {product} para ahorrar un {percent}%',
     },
     bottomBar: {
       home: 'Inicio',
@@ -304,12 +384,28 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
     },
     navigation: {
       shop: 'Collezione',
+      wholesale: 'Ingrosso',
       labReports: 'Certificati Analisi',
       origins: 'Centri Logistici',
       about: 'Chi Siamo',
       faq: 'FAQ',
       cart: 'Carrello',
       account: 'Il Mio Account',
+    },
+    wholesale: {
+      navLabel: 'Ingrosso',
+      badge: 'Sconti quantità',
+      announcement: 'Ordini all’ingrosso? Risparmia fino al {percent}%',
+      shopBannerTitle: 'Acquisti all’ingrosso? Risparmia fino al {percent}% da 10 unità',
+      shopBannerCta: 'Vedi listino ingrosso',
+      filterToggle: 'Ingrosso / Quantità',
+      fromLabel: 'Da',
+      tierTableTitle: 'Scaglioni di sconto quantità',
+      addMoreNudge: 'Aggiungi {count} in più per risparmiare il {percent}%',
+      maxTierUnlocked: 'Sconto massimo ({percent}%) sbloccato',
+      bulkSavingsLabel: 'Risparmio ingrosso',
+      requestQuoteLink: 'Richiedi preventivo per 500+ unità',
+      cartNudge: 'Aggiungi {count} unità di {product} per sbloccare il {percent}% di sconto',
     },
     bottomBar: {
       home: 'Home',
@@ -361,12 +457,28 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
     },
     navigation: {
       shop: 'Collectie',
+      wholesale: 'Groothandel',
       labReports: 'Labrapporten',
       origins: 'Verzendhubs',
       about: 'Over Fusion EU',
       faq: 'FAQ',
       cart: 'Winkelmand',
       account: 'Mijn Account',
+    },
+    wholesale: {
+      navLabel: 'Groothandel',
+      badge: 'Staffelkorting',
+      announcement: 'Groothandel? Bespaar tot {percent}%',
+      shopBannerTitle: 'Groot inkopen? Bespaar tot {percent}% vanaf 10 stuks',
+      shopBannerCta: 'Bekijk groothandelsprijzen',
+      filterToggle: 'Groothandel / Bulk',
+      fromLabel: 'Vanaf',
+      tierTableTitle: 'Staffelkorting per aantal',
+      addMoreNudge: 'Voeg er {count} toe voor {percent}% korting',
+      maxTierUnlocked: 'Hoogste staffel ({percent}% korting) bereikt',
+      bulkSavingsLabel: 'Groothandelskorting',
+      requestQuoteLink: 'Offerte aanvragen voor 500+ stuks',
+      cartNudge: 'Voeg {count} stuks van {product} toe voor {percent}% staffelkorting',
     },
     bottomBar: {
       home: 'Home',

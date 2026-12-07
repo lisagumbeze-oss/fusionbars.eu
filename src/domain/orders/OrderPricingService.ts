@@ -5,6 +5,7 @@
 
 import { CartCalculationResult, ClientCartItemInput, CurrencyCode } from '@/types';
 import { CartCalculationParams, CartPricingService } from '@/domain/cart/CartPricingService';
+import { WholesaleConfig } from '@/domain/commercial/WholesalePricingService';
 
 export class OrderPricingService {
   /**
@@ -18,7 +19,8 @@ export class OrderPricingService {
     shippingMethodCode: 'STANDARD' | 'EXPRESS',
     fetchVariantsByIds: CartCalculationParams['fetchVariantsByIds'],
     couponCode?: string,
-    fetchCouponByCode?: (code: string) => Promise<any>
+    fetchCouponByCode?: (code: string) => Promise<any>,
+    wholesaleConfig?: WholesaleConfig
   ): Promise<CartCalculationResult> {
     let coupon = null;
     if (couponCode && fetchCouponByCode) {
@@ -31,6 +33,7 @@ export class OrderPricingService {
       destinationCountry,
       selectedShippingMethod: shippingMethodCode,
       coupon,
+      wholesaleConfig,
       fetchVariantsByIds,
     });
   }

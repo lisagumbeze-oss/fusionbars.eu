@@ -26,6 +26,7 @@ export type AdminSection =
   | 'ops-reports'
   | 'settings'
   | 'pricing'
+  | 'wholesale'
   | 'commercial-settings'
   | 'shipping'
   | 'roles'
@@ -37,17 +38,17 @@ const ALL: AdminSection[] = [
   'compliance', 'countries', 'content-review', 'audit',
   'notifications', 'email-templates', 'email-delivery',
   'sales-reports', 'catalogue-reports', 'ops-reports',
-  'settings', 'pricing', 'commercial-settings', 'shipping', 'roles', 'launch',
+  'settings', 'pricing', 'wholesale', 'commercial-settings', 'shipping', 'roles', 'launch',
 ];
 
 const ROLE_SECTIONS: Record<RoleName, AdminSection[] | '*'> = {
   SUPER_ADMIN: '*',
   SYSTEM: '*',
-  ORDER_MANAGER: ['dashboard', 'orders', 'customers', 'inventory', 'notifications', 'ops-reports', 'shipping'],
-  FINANCE_MANAGER: ['dashboard', 'orders', 'payments', 'customers', 'notifications', 'sales-reports', 'email-delivery', 'pricing', 'commercial-settings', 'shipping'],
+  ORDER_MANAGER: ['dashboard', 'orders', 'customers', 'inventory', 'notifications', 'ops-reports', 'shipping', 'wholesale'],
+  FINANCE_MANAGER: ['dashboard', 'orders', 'payments', 'customers', 'notifications', 'sales-reports', 'email-delivery', 'pricing', 'wholesale', 'commercial-settings', 'shipping'],
   CATALOG_MANAGER: [
     'dashboard', 'products', 'catalogue-review', 'publication', 'specialist-review', 'media-review',
-    'inventory', 'notifications', 'catalogue-reports', 'audit', 'pricing', 'commercial-settings', 'shipping',
+    'inventory', 'notifications', 'catalogue-reports', 'audit', 'pricing', 'wholesale', 'commercial-settings', 'shipping',
   ],
   CONTENT_MANAGER: [
     'dashboard', 'products', 'content-review', 'translation-review', 'specialist-review', 'publication',

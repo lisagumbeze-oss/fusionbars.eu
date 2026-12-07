@@ -161,6 +161,7 @@ export class EmailService {
       customerName,
       totalAmount: order.totalAmount,
       currency: (order.currency as any) || 'EUR',
+      wholesaleSavingsTotal: order.wholesaleSavingsTotal ?? 0,
       items,
       supportEmail: this.defaultReplyTo,
     };
@@ -617,6 +618,61 @@ export class EmailService {
     if (!ops.success) console.error('[EmailService] newsletter ops alert failed:', ops.error);
 
     return { subscriber, ops };
+  }
+
+  static async sendWholesaleInquiryEmails(input: {
+    name: string;
+    email: string;
+    phone: string;
+    company?: string;
+    productInterest: string;
+    estimatedQuantity: number;
+    message: string;
+    locale: string;
+    notifyEmail?: string;
+  }): Promise<{ customer: SendEmailResult; ops: SendEmailResult }> {
+    this.ensureReady();
+    const opsRecipient = input.notifyEmail?.trim() || this.opsInbox;
+    const customerRendered = EmailTemplates.renderWholesaleInquiryConfirmation({
+      customerName: input.name,
+      productInterest: input.productInterest,
+      estimatedQuantity: input.estimatedQuantity,
+      supportEmail: this.defaultReplyTo,
+    });
+    const opsRendered = EmailTemplates.renderWholesaleInquiryOpsAlert({
+      name: input.name,
+      email: input.email,
+      phone: input.phone,
+      company: input.company,
+      productInterest: input.productInterest,
+      estimatedQuantity: input.estimatedQuantity,
+      message: input.message,
+      locale: input.locale,
+      supportEmail: this.defaultReplyTo,
+    });
+
+    const [customer, ops] = await Promise.all([
+      this.deliver({
+        to: input.email,
+        from: this.defaultFrom,
+        replyTo: this.defaultReplyTo,
+        subject: customerRendered.subject,
+        html: customerRendered.html,
+        text: customerRendered.text,
+        tags: [{ name: 'template', value: 'wholesale-inquiry-confirmation' }],
+      }, 'desk'),
+      this.deliver({
+        to: opsRecipient,
+        from: this.defaultFrom,
+        replyTo: input.email,
+        subject: opsRendered.subject,
+        html: opsRendered.html,
+        text: opsRendered.text,
+        tags: [{ name: 'template', value: 'wholesale-inquiry-ops-alert' }],
+      }, 'desk'),
+    ]);
+
+    return { customer, ops };
   }
 
   static async sendTestProbe(input: {

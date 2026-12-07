@@ -125,6 +125,7 @@ export default function Footer() {
             <li><Link href={`/${locale}/shop?category=artisan-chocolate-bars`} className="hover:text-white transition">Artisan Chocolate Bars (6g)</Link></li>
             <li><Link href={`/${locale}/shop?category=gummies`} className="hover:text-white transition">Fruit Pectin Gummies (4g)</Link></li>
             <li><Link href={`/${locale}/shop?category=bundles-collections`} className="hover:text-white transition">Boutique Curated Boxes</Link></li>
+            <li><Link href={`/${locale}/wholesale`} className="text-[#88A48D] font-semibold hover:text-white transition">Wholesale &amp; Bulk Ordering</Link></li>
             <li><Link href={`/${locale}/shop?category=wholesale`} className="hover:text-white transition">Wholesale Packs</Link></li>
             <li><Link href={`/${locale}/shop?category=botanical-vaporizers`} className="hover:text-white transition">Botanical Vaporizers (2ml)</Link></li>
             <li><Link href={`/${locale}/shop?category=capsules`} className="hover:text-white transition">Microdose Capsules (30ct)</Link></li>

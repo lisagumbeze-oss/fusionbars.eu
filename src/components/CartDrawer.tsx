@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, Plus, Minus, Truck } from 'lucide-react';
+import { X, Trash2, ShoppingBag, ArrowRight, ShieldCheck, Plus, Minus, Truck, Layers } from 'lucide-react';
 import { useCommerce } from '../context/CommerceContext';
 import { getDictionary } from '../i18n';
 import CryptoDiscountNotice from './CryptoDiscountNotice';
@@ -14,14 +14,18 @@ export default function CartDrawer() {
     isCartOpen,
     setIsCartOpen,
     cart,
+    pricedCart,
     cartCount,
     updateQuantity,
     removeFromCart,
+    retailSubtotal,
+    wholesaleSavingsTotal,
     subtotal,
     shippingCost,
     qualifiesForFreeShipping,
     amountNeededForFreeShipping,
     total,
+    nextCartTierNudge,
     formatMoney,
     currency,
     locale,
@@ -73,7 +77,7 @@ export default function CartDrawer() {
           </div>
 
           {/* Free Shipping Progress Bar */}
-          <div className="px-5 py-3.5 bg-[#F0F4F1] border-b border-[#E5E3DD]">
+          <div className="px-5 py-3.5 bg-[#F0F4F1] border-b border-[#E5E3DD] space-y-2">
             <div className="flex items-center justify-between text-xs mb-1.5 font-medium text-[#121212]">
               <span className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-[#4A5D4E]" />
@@ -93,6 +97,17 @@ export default function CartDrawer() {
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
+            {nextCartTierNudge && (
+              <div className="flex items-center gap-1.5 text-[11px] text-[#4A5D4E] font-medium pt-0.5">
+                <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  {dict.wholesale.cartNudge
+                    .replace('{count}', String(nextCartTierNudge.unitsNeeded))
+                    .replace('{product}', nextCartTierNudge.productName.split('—')[0].trim())
+                    .replace('{percent}', String(nextCartTierNudge.potentialDiscountPercent))}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Cart Items List */}
@@ -118,9 +133,9 @@ export default function CartDrawer() {
               </div>
             ) : (
               <div className="divide-y divide-[#E5E3DD]">
-                {cart.map((item) => {
-                  const unitPrice = currency === 'EUR' ? item.unitPriceEUR : item.unitPriceGBP;
-                  const lineTotal = unitPrice * item.quantity;
+                {pricedCart.map((item) => {
+                  const unitPrice = item.effectiveUnitPrice;
+                  const lineTotal = item.lineTotal;
 
                   return (
                     <div key={item.id} className="py-4 flex gap-4 text-xs">
@@ -135,7 +150,7 @@ export default function CartDrawer() {
                       </div>
 
                       <div className="flex-1 flex flex-col justify-between">
-                        <div className="flex justify-between items-start">
+                        <div className="flex justify-between items-start gap-2">
                           <div>
                             <Link
                               href={`/${locale}/products/${item.productSlug}`}
@@ -145,9 +160,23 @@ export default function CartDrawer() {
                               {item.name}
                             </Link>
                             <p className="text-[11px] text-[#5C5852] mt-0.5">Flavor: {item.flavor}</p>
-                            <p className="text-[10px] font-mono text-[#8E8B85]">SKU: {item.sku}</p>
+                            <p className="text-[10px] font-mono text-[#8E8B85]">
+                              {formatMoney(unitPrice)}/ea
+                              {item.isWholesaleApplied && (
+                                <span className="ml-1.5 text-[#4A5D4E] font-sans font-semibold">
+                                  &middot; {item.tierLabel} (-{item.discountPercent}%)
+                                </span>
+                              )}
+                            </p>
                           </div>
-                          <span className="font-bold text-[#121212] font-mono">{formatMoney(lineTotal)}</span>
+                          <div className="text-right shrink-0">
+                            <span className="font-bold text-[#121212] font-mono block">{formatMoney(lineTotal)}</span>
+                            {item.wholesaleSavings > 0 && (
+                              <span className="text-[10px] text-[#4A5D4E] font-mono font-semibold">
+                                Save {formatMoney(item.wholesaleSavings)}
+                              </span>
+                            )}
+                          </div>
                         </div>
 
                         <div className="flex items-center justify-between mt-2 pt-1">
@@ -192,6 +221,18 @@ export default function CartDrawer() {
           {cart.length > 0 && (
             <div className="p-5 border-t border-[#E5E3DD] bg-white space-y-3">
               <div className="space-y-1.5 text-xs text-[#5C5852]">
+                {wholesaleSavingsTotal > 0 && (
+                  <>
+                    <div className="flex justify-between">
+                      <span>Retail Value</span>
+                      <span className="font-mono line-through">{formatMoney(retailSubtotal)}</span>
+                    </div>
+                    <div className="flex justify-between text-[#4A5D4E] font-semibold">
+                      <span>{dict.wholesale.bulkSavingsLabel}</span>
+                      <span className="font-mono">&minus;{formatMoney(wholesaleSavingsTotal)}</span>
+                    </div>
+                  </>
+                )}
                 <div className="flex justify-between">
                   <span>{dict.commerce.subtotal}</span>
                   <span className="font-mono text-[#121212] font-semibold">{formatMoney(subtotal)}</span>

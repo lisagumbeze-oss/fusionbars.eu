@@ -26,6 +26,7 @@ export const KEYWORD_LINKS: Array<{ label: string; path: string }> = [
 const STORE_PAGES: Array<{ label: string; path: string }> = [
   { label: 'Home', path: '' },
   { label: 'Shop', path: '/shop' },
+  { label: 'Wholesale & Bulk Orders', path: '/wholesale' },
   { label: 'About', path: '/about' },
   { label: 'FAQs', path: '/faq' },
   { label: 'Shipping', path: '/shipping' },

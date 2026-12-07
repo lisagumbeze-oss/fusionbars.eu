@@ -3,7 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal, Layers } from 'lucide-react';
+import { useCommerce } from '@/context/CommerceContext';
+import { getDictionary } from '@/i18n';
 
 interface ShopCategoryOption {
   name: string;
@@ -15,6 +17,7 @@ interface ShopFiltersProps {
   locale: string;
   currentCategory: string;
   currentSort: string;
+  bulkOnly?: boolean;
   searchQuery?: string;
   totalCount: number;
   categories: ShopCategoryOption[];
@@ -27,19 +30,25 @@ export default function ShopFilters({
   locale,
   currentCategory,
   currentSort,
+  bulkOnly = false,
   searchQuery = '',
   totalCount,
   categories,
 }: ShopFiltersProps) {
   const router = useRouter();
+  const { locale: activeLocale } = useCommerce();
+  const dict = getDictionary(activeLocale);
 
-  const shopHref = (category: string, sort: string) => {
+  const shopHref = (category: string, sort: string, bulk = bulkOnly) => {
     const params = new URLSearchParams();
     if (category && category !== 'all') {
       params.set('category', category);
     }
     if (sort && sort !== 'featured') {
       params.set('sort', sort);
+    }
+    if (bulk) {
+      params.set('bulk', '1');
     }
     if (searchQuery) {
       params.set('search', searchQuery);
@@ -48,8 +57,8 @@ export default function ShopFilters({
     return `/${locale}/shop${query ? `?${query}` : ''}`;
   };
 
-  const navigate = (category: string, sort: string) => {
-    router.push(shopHref(category, sort));
+  const navigate = (category: string, sort: string, bulk = bulkOnly) => {
+    router.push(shopHref(category, sort, bulk));
   };
 
   const pillClass = (active: boolean, allCollections = false) =>
@@ -101,7 +110,7 @@ export default function ShopFilters({
       </div>
 
       {/* Desktop: collection pills */}
-      <div className="hidden lg:flex items-center gap-1 text-xs">
+      <div className="hidden lg:flex flex-wrap items-center gap-1 text-xs">
         <Link
           href={shopHref('all', currentSort)}
           aria-current={currentCategory === 'all' ? 'page' : undefined}
@@ -124,7 +133,20 @@ export default function ShopFilters({
         })}
       </div>
 
-      <div className="flex items-center gap-2 shrink-0 text-xs text-[#5C5852]">
+      <div className="flex flex-wrap items-center gap-2 shrink-0 text-xs text-[#5C5852]">
+        <Link
+          href={shopHref(currentCategory, currentSort, !bulkOnly)}
+          aria-pressed={bulkOnly}
+          className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[34px] px-3 py-1.5 rounded-lg border font-semibold transition ${
+            bulkOnly
+              ? 'border-[#4A5D4E] bg-[#4A5D4E] text-white shadow-xs'
+              : 'border-[#4A5D4E]/30 bg-[#F0F4F1] text-[#4A5D4E] hover:bg-[#4A5D4E]/10'
+          }`}
+        >
+          <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{dict.wholesale.filterToggle}</span>
+        </Link>
+
         <SlidersHorizontal className="w-3.5 h-3.5 text-[#8E8B85]" aria-hidden="true" />
         <label htmlFor="shop-sort">Sort by</label>
         <div className="relative flex-1 lg:flex-none">

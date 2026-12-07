@@ -20,6 +20,7 @@ export interface EmailRenderContext {
   orderNumber: string;
   totalAmount: MinorUnits;
   currency: CurrencyCode;
+  wholesaleSavingsTotal?: MinorUnits;
   items: Array<{ name: string; quantity: number; price: MinorUnits }>;
   supportEmail: string;
 }
@@ -97,7 +98,7 @@ Hello ${context.customerName},
 Thank you for your order with Fusion Mushroom Bars EU (${context.orderNumber}).
 
 Total Amount Due: ${formattedTotal}
-
+${context.wholesaleSavingsTotal && context.wholesaleSavingsTotal > 0 ? `Wholesale Bulk Savings Applied: -${MoneyEngine.format(context.wholesaleSavingsTotal, context.currency)}\n` : ''}
 Items Ordered:
 ${itemsTextBlock(context.items, context.currency)}
 
@@ -117,6 +118,9 @@ Support: ${context.supportEmail}
         `<p style="margin:0 0 12px;font-size:14px;line-height:1.5;">Contact the admin for SEPA / IBAN payment details. Quote your order number when you write. Bank account details are not included here.</p>`,
         renderDetailRow('Payment reference', context.orderNumber, true),
         renderDetailRow('Total due', formattedTotal),
+        context.wholesaleSavingsTotal && context.wholesaleSavingsTotal > 0
+          ? renderDetailRow('Wholesale savings', `-${MoneyEngine.format(context.wholesaleSavingsTotal, context.currency)}`)
+          : '',
         `<p style="margin:12px 0 0;font-size:14px;line-height:1.5;">Email <a href="mailto:${escapeHtml(context.supportEmail)}">${escapeHtml(context.supportEmail)}</a>.</p>`,
       ].join('')
     );
@@ -168,7 +172,7 @@ Hello ${context.customerName},
 Thank you for your order (${context.orderNumber}).
 
 Total Amount: ${formattedTotal}
-A 10% cryptocurrency payment discount has already been applied to the merchandise subtotal. Shipping is unchanged.
+${context.wholesaleSavingsTotal && context.wholesaleSavingsTotal > 0 ? `Wholesale Bulk Savings Applied: -${MoneyEngine.format(context.wholesaleSavingsTotal, context.currency)}\n` : ''}A 10% cryptocurrency payment discount has already been applied to the merchandise subtotal. Shipping is unchanged.
 
 ${walletText}
 Order Reference: ${context.orderNumber}
@@ -182,6 +186,9 @@ Support: ${context.supportEmail}
         walletRows,
         renderDetailRow('Order reference', context.orderNumber, true),
         renderDetailRow('Total equivalent', formattedTotal),
+        context.wholesaleSavingsTotal && context.wholesaleSavingsTotal > 0
+          ? renderDetailRow('Wholesale savings', `-${MoneyEngine.format(context.wholesaleSavingsTotal, context.currency)}`)
+          : '',
       ].join('')
     );
 
@@ -235,7 +242,7 @@ Country: ${context.country}
 Courier: ${context.shippingMethod}
 
 Payment: ${context.paymentMethodName}
-Total: ${formattedTotal}
+${context.wholesaleSavingsTotal && context.wholesaleSavingsTotal > 0 ? `Wholesale savings: -${MoneyEngine.format(context.wholesaleSavingsTotal, context.currency)}\n` : ''}Total: ${formattedTotal}
 
 Items:
 ${itemsTextBlock(context.items, context.currency)}
@@ -261,6 +268,9 @@ ${itemsTextBlock(context.items, context.currency)}
             renderDetailRow('Country', context.country),
             renderDetailRow('Courier', context.shippingMethod),
             renderDetailRow('Payment method', context.paymentMethodName),
+            context.wholesaleSavingsTotal && context.wholesaleSavingsTotal > 0
+              ? renderDetailRow('Wholesale savings', `-${MoneyEngine.format(context.wholesaleSavingsTotal, context.currency)}`)
+              : '',
             renderDetailRow('Total', formattedTotal),
           ].join('')
         )}
@@ -646,6 +656,70 @@ ${context.message}
         ${renderHeading('Subscription confirmed', 'success')}
         <p>You are subscribed to laboratory release bulletins and European dispatch notices for <strong>${escapeHtml(context.email)}</strong>.</p>
         <p style="font-size:13px;color:#5C5852;">You can unsubscribe at any time by replying to this message.</p>
+      `,
+    });
+    return { subject, text, html };
+  }
+
+  static renderWholesaleInquiryConfirmation(context: {
+    customerName: string;
+    productInterest: string;
+    estimatedQuantity: number;
+    supportEmail: string;
+  }): { subject: string; text: string; html: string } {
+    const subject = 'Wholesale inquiry received — Fusion Mushroom Bars EU';
+    const text = `Hello ${context.customerName},\n\nThank you for your wholesale inquiry (${context.productInterest}, approx. ${context.estimatedQuantity} units). Our European wholesale desk will respond within 1 business day.\n\nSupport: ${context.supportEmail}`;
+    const html = renderEmailShell({
+      title: subject,
+      supportEmail: context.supportEmail,
+      bodyHtml: `
+        ${renderHeading('Wholesale inquiry received', 'success')}
+        <p>Dear ${escapeHtml(context.customerName)},</p>
+        <p>We received your bulk quote request and routed it to our European wholesale desk.</p>
+        ${renderAccentPanel(
+          'Request summary',
+          [
+            renderDetailRow('Product interest', context.productInterest),
+            renderDetailRow('Estimated quantity', `${context.estimatedQuantity} units`),
+          ].join('')
+        )}
+        <p>Our wholesale team responds within 1 business day with pallet/carton lead times and settlement options.</p>
+      `,
+    });
+    return { subject, text, html };
+  }
+
+  static renderWholesaleInquiryOpsAlert(context: {
+    name: string;
+    email: string;
+    phone: string;
+    company?: string;
+    productInterest: string;
+    estimatedQuantity: number;
+    message: string;
+    locale: string;
+    supportEmail: string;
+  }): { subject: string; text: string; html: string } {
+    const subject = `[WHOLESALE INQUIRY] ${context.estimatedQuantity} units — ${context.name}`;
+    const text = `Wholesale inquiry (${context.locale})\nName: ${context.name}\nEmail: ${context.email}\nPhone: ${context.phone}${context.company ? `\nCompany: ${context.company}` : ''}\nProduct interest: ${context.productInterest}\nEstimated quantity: ${context.estimatedQuantity}\n\n${context.message}`;
+    const html = renderEmailShell({
+      title: subject,
+      supportEmail: context.supportEmail,
+      bodyHtml: `
+        ${renderHeading('New wholesale inquiry', 'success')}
+        ${renderAccentPanel(
+          'Wholesale lead details',
+          [
+            renderDetailRow('Name', context.name),
+            renderDetailRow('Email', context.email),
+            renderDetailRow('Phone', context.phone),
+            context.company ? renderDetailRow('Company', context.company) : '',
+            renderDetailRow('Product interest', context.productInterest),
+            renderDetailRow('Estimated quantity', String(context.estimatedQuantity)),
+            renderDetailRow('Locale', context.locale),
+          ].join('')
+        )}
+        <p style="font-size:14px;white-space:pre-wrap;margin:0;">${escapeHtml(context.message)}</p>
       `,
     });
     return { subject, text, html };

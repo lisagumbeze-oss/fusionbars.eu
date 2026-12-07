@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/shop',
+    '/wholesale',
     '/about',
     '/faq',
     '/shipping',
@@ -36,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_ORIGIN}/${INDEXABLE_LOCALE}${route}`,
       lastModified: now,
       changeFrequency: route === '' ? 'daily' : route.startsWith('/legal') ? 'monthly' : 'weekly',
-      priority: route === '' ? 1.0 : route === '/shop' ? 0.9 : 0.5,
+      priority: route === '' ? 1.0 : route === '/shop' ? 0.9 : route === '/wholesale' ? 0.85 : 0.5,
     });
   }
 

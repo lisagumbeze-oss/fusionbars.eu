@@ -10,6 +10,7 @@ import AnnouncementBar from './AnnouncementBar';
 import SearchModal from './SearchModal';
 import { useCommerce } from '../context/CommerceContext';
 import { getDictionary } from '../i18n';
+import { trackWholesaleEvent } from '@/lib/analytics';
 
 export default function Header() {
   const { locale, cartCount, wishlist } = useCommerce();
@@ -29,7 +30,8 @@ export default function Header() {
         { label: 'Chocolate Bars', href: `/${locale}/shop?category=artisan-chocolate-bars` },
         { label: 'Gummies', href: `/${locale}/shop?category=gummies` },
         { label: 'Collections', href: `/${locale}/shop?category=bundles-collections` },
-        { label: 'Wholesale', href: `/${locale}/shop?category=wholesale` },
+        { label: 'Wholesale Packs', href: `/${locale}/shop?category=wholesale` },
+        { label: 'Bulk Tier Pricing', href: `/${locale}/wholesale` },
       ],
     },
     {
@@ -150,6 +152,17 @@ export default function Header() {
                   </div>
                 );
               })}
+              <Link
+                href={`/${locale}/wholesale`}
+                onClick={() => trackWholesaleEvent('wholesale_nav_click', { location: 'header_desktop', locale })}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-semibold transition ${
+                  pathname.startsWith(`/${locale}/wholesale`)
+                    ? 'border-[#4A5D4E] bg-[#4A5D4E] text-white'
+                    : 'border-[#4A5D4E]/30 bg-[#F0F4F1] text-[#4A5D4E] hover:bg-[#4A5D4E] hover:text-white'
+                }`}
+              >
+                <span>{dict.wholesale.navLabel}</span>
+              </Link>
             </nav>
 
             {/* Right: Actions */}
@@ -218,6 +231,17 @@ export default function Header() {
                 className="py-2 px-3 rounded hover:bg-[#F0F4F1] transition"
               >
                 {dict.bottomBar.home}
+              </Link>
+              <Link
+                href={`/${locale}/wholesale`}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  trackWholesaleEvent('wholesale_nav_click', { location: 'header_mobile', locale });
+                }}
+                className="py-2.5 px-3 rounded-lg bg-[#F0F4F1] border border-[#4A5D4E]/30 text-[#4A5D4E] font-semibold flex items-center justify-between"
+              >
+                <span>{dict.wholesale.navLabel}</span>
+                <span className="text-[11px]">Save up to 15% &rarr;</span>
               </Link>
               {navGroups.map((group) => (
                 <div key={group.label} className="space-y-1">

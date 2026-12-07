@@ -101,11 +101,17 @@ export interface ClientCartItemInput {
 
 export interface ValidatedLineItem {
   productId: string;
+  productSlug?: string;
   variantId: string;
   sku: string;
   name: string;
   variantName: string;
   unitPrice: MinorUnits;
+  retailUnitPrice?: MinorUnits;
+  wholesaleDiscountAmount?: MinorUnits;
+  wholesaleTierLabel?: string;
+  wholesaleDiscountPercent?: number;
+  wholesaleTierSnapshot?: string;
   quantity: number;
   lineTotal: MinorUnits;
   weightGrams?: number | null;
@@ -116,6 +122,8 @@ export interface CartCalculationResult {
   items: ValidatedLineItem[];
   currency: CurrencyCode;
   subtotal: MinorUnits;
+  retailSubtotal?: MinorUnits;
+  wholesaleSavingsTotal?: MinorUnits;
   discountAmount: MinorUnits;
   shippingAmount: MinorUnits;
   totalAmount: MinorUnits;
@@ -127,6 +135,7 @@ export interface CartCalculationResult {
   taxTreatment?: string;
   taxableAmount?: MinorUnits | null;
   configurationVersion?: number;
+  couponNotice?: string;
   appliedCoupon?: {
     code: string;
     discount: number;

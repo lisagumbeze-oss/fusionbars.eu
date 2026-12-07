@@ -9,6 +9,7 @@ import CartDrawer from '@/components/CartDrawer';
 import CookieConsentBanner from '@/components/CookieConsentBanner';
 import SmartsuppChat from '@/components/SmartsuppChat';
 import BackToTop from '@/components/BackToTop';
+import MobileWholesaleShortcut from '@/components/wholesale/MobileWholesaleShortcut';
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '';
@@ -24,6 +25,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <CartDrawer />
       <CookieConsentBanner />
       <SmartsuppChat />
+      <MobileWholesaleShortcut />
       <BackToTop />
     </div>
   );

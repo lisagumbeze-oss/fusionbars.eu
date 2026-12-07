@@ -30,7 +30,7 @@ import { getDictionary } from '@/i18n';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
 
 export default function CheckoutPage() {
-  const { cart, subtotal, formatMoney, currency, locale, clearCart } = useCommerce();
+  const { cart, pricedCart, retailSubtotal, wholesaleSavingsTotal, subtotal, formatMoney, currency, locale, clearCart } = useCommerce();
   const dict = getDictionary(locale);
 
   // Form State
@@ -106,6 +106,7 @@ export default function CheckoutPage() {
   const [orderConfirmed, setOrderConfirmed] = useState<{
     orderNumber: string;
     totalAmount: number;
+    wholesaleSavingsTotal?: number;
     paymentInstructions: any;
     shippingOriginHub: string;
     lookupUrl?: string;
@@ -163,6 +164,7 @@ export default function CheckoutPage() {
       setOrderConfirmed({
         orderNumber: result.data.orderNumber,
         totalAmount: result.data.totalAmount ?? dynamicTotal,
+        wholesaleSavingsTotal: result.data.wholesaleSavingsTotal ?? 0,
         lookupUrl: result.data.lookupUrl,
         lookupToken: result.data.lookupToken,
         paymentInstructions: result.data.paymentInstructions,
@@ -228,6 +230,11 @@ export default function CheckoutPage() {
             Your consignment will be prepared at European Logistics Hub{' '}
             <strong className="text-[#121212]">{orderConfirmed.shippingOriginHub}</strong> once payment confirmation is received.
           </p>
+          {(orderConfirmed.wholesaleSavingsTotal ?? 0) > 0 && (
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-[#F0F4F1] border border-[#4A5D4E]/30 px-3 py-1 text-xs font-semibold text-[#4A5D4E]">
+              Wholesale Bulk Savings Applied: &minus;{formatMoney(orderConfirmed.wholesaleSavingsTotal || 0)}
+            </p>
+          )}
         </div>
 
         {isCryptocurrencyPayment(paymentMethodCode) && (
@@ -766,20 +773,46 @@ export default function CheckoutPage() {
             </h3>
 
             <div className="space-y-3 max-h-60 overflow-y-auto divide-y divide-[#E5E3DD]/60 pr-1">
-              {cart.map((item) => (
+              {pricedCart.map((item) => (
                 <div key={item.id} className="pt-2 flex justify-between text-xs">
                   <div>
                     <span className="font-semibold text-[#121212]">{item.name}</span>
-                    <p className="text-[11px] text-[#5C5852]">Flavor: {item.flavor} &times; {item.quantity}</p>
+                    <p className="text-[11px] text-[#5C5852]">
+                      Flavor: {item.flavor} &times; {item.quantity}
+                      {item.isWholesaleApplied && (
+                        <span className="ml-1.5 text-[#4A5D4E] font-semibold">
+                          ({item.tierLabel} &minus;{item.discountPercent}%)
+                        </span>
+                      )}
+                    </p>
                   </div>
-                  <span className="font-mono font-semibold text-[#121212]">
-                    {formatMoney((currency === 'EUR' ? item.unitPriceEUR : item.unitPriceGBP) * item.quantity)}
-                  </span>
+                  <div className="text-right">
+                    <span className="font-mono font-semibold text-[#121212] block">
+                      {formatMoney(item.lineTotal)}
+                    </span>
+                    {item.wholesaleSavings > 0 && (
+                      <span className="font-mono text-[10px] text-[#4A5D4E]">
+                        Save {formatMoney(item.wholesaleSavings)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
 
             <div className="border-t border-[#E5E3DD] pt-4 space-y-2 text-xs text-[#5C5852]">
+              {wholesaleSavingsTotal > 0 && (
+                <>
+                  <div className="flex justify-between">
+                    <span>Retail Value</span>
+                    <span className="font-mono line-through">{formatMoney(retailSubtotal)}</span>
+                  </div>
+                  <div className="flex justify-between text-[#4A5D4E] font-semibold">
+                    <span>Wholesale Bulk Savings</span>
+                    <span className="font-mono">&minus;{formatMoney(wholesaleSavingsTotal)}</span>
+                  </div>
+                </>
+              )}
               <div className="flex justify-between">
                 <span>Subtotal</span>
                 <span className="font-mono text-[#121212] font-semibold">{formatMoney(subtotal)}</span>

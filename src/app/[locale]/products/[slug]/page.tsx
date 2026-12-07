@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { CatalogService } from '@/lib/catalog';
 import { PricingEngine } from '@/domain/commercial/PricingEngine';
+import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
+import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
 import ProductDetailClient from './ProductDetailClient';
 import ProductCard from '@/components/ProductCard';
 import { LocaleCode } from '@/types';
@@ -59,11 +61,63 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
   const relatedProducts = CatalogService.getRelatedProducts(slug, 4);
 
-  // Schema.org Product JSON-LD structured data
+  const wholesaleConfig = ensureWholesaleConfigLoaded();
   const offerVariant = product.variants[0];
-  const offer = PricingEngine.structuredOffer(product.slug, offerVariant?.id || null);
+  const approvedOffer = PricingEngine.structuredOffer(product.slug, offerVariant?.id || null);
   const canonical = indexableUrl(`/${INDEXABLE_LOCALE}/products/${product.slug}`);
   const sku = offerVariant?.sku?.trim();
+  const baseEurMinor = approvedOffer
+    ? Math.round(Number(approvedOffer.price) * 100)
+    : offerVariant?.priceEUR || 0;
+  const tierOffers = baseEurMinor > 0
+    ? WholesalePricingService.getTiers(
+        {
+          id: product.id,
+          slug: product.slug,
+          categorySlug: product.categorySlug,
+          unitPriceMinor: baseEurMinor,
+        },
+        'EUR',
+        wholesaleConfig
+      )
+    : [];
+  const lowPriceMinor = tierOffers.length > 0
+    ? tierOffers.reduce((min, t) => Math.min(min, t.unitPriceMinor), baseEurMinor)
+    : baseEurMinor;
+
+  const offersJsonLd = baseEurMinor > 0
+    ? tierOffers.length > 1
+      ? {
+          '@type': 'AggregateOffer',
+          priceCurrency: 'EUR',
+          lowPrice: (lowPriceMinor / 100).toFixed(2),
+          highPrice: (baseEurMinor / 100).toFixed(2),
+          offerCount: tierOffers.length,
+          availability: offerAvailability(offerVariant?.stockStatus),
+          url: canonical,
+          offers: tierOffers.map((tier) => ({
+            '@type': 'Offer',
+            name: `${tier.name} (${tier.maxQty ? `${tier.minQty}-${tier.maxQty}` : `${tier.minQty}+`} units)`,
+            priceCurrency: 'EUR',
+            price: (tier.unitPriceMinor / 100).toFixed(2),
+            availability: offerAvailability(offerVariant?.stockStatus),
+            url: canonical,
+            eligibleQuantity: {
+              '@type': 'QuantitativeValue',
+              minValue: tier.minQty,
+              ...(tier.maxQty != null ? { maxValue: tier.maxQty } : {}),
+            },
+          })),
+        }
+      : {
+          '@type': 'Offer',
+          priceCurrency: 'EUR',
+          price: (baseEurMinor / 100).toFixed(2),
+          availability: offerAvailability(offerVariant?.stockStatus),
+          url: canonical,
+        }
+    : null;
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -78,15 +132,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           '@type': 'Brand',
           name: product.brand,
         },
-        ...(offer
-          ? {
-              offers: {
-                ...offer,
-                availability: offerAvailability(offerVariant?.stockStatus),
-                url: canonical,
-              },
-            }
-          : {}),
+        ...(offersJsonLd ? { offers: offersJsonLd } : {}),
       },
       breadcrumbList([
         { name: 'Home', path: '/en' },
@@ -157,7 +203,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         </section>
 
         <section className="pt-10 border-t border-[#E5E3DD]" aria-labelledby="product-journal">
-          <h2 id="product-journal" className="font-serif text-2xl font-bold text-[#121212]">In the journal</h2>
+          <h2 id="product-journal" className="font-serif text-2xl font-bold text-[#121212]">In the journal &amp; wholesale</h2>
           <ul className="mt-4 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:gap-x-8">
             {journalLinksForCategory(product.categorySlug).map((link) => (
               <li key={`${link.path}:${link.label}`}>
@@ -166,6 +212,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={`/${locale}/wholesale`} className="font-semibold text-[#4A5D4E] hover:underline">
+                Wholesale &amp; Bulk Ordering Tiers
+              </Link>
+            </li>
           </ul>
         </section>
 

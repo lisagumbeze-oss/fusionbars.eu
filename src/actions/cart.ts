@@ -2,11 +2,11 @@
 
 import { CurrencyCode } from '../types';
 import { CartPricingService } from '../domain/cart/CartPricingService';
-import { prisma } from '../lib/prisma';
 import { CatalogService } from '@/lib/catalog';
-import { AdminOverrides } from '@/domain/admin/AdminOverrides';
 import { ensureAdminOverridesLoaded } from '@/domain/admin/AdminOverrideStore';
+import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
 import { PublicationReadinessService } from '@/domain/catalog/PublicationReadinessService';
+import { fetchAuthoritativeVariantsByIds } from '@/lib/variant-lookup';
 
 export interface CartActionInput {
   items: Array<{ variantId: string; quantity: number }>;
@@ -22,6 +22,7 @@ export interface CartActionInput {
 export async function calculateCartAction(input: CartActionInput) {
   try {
     ensureAdminOverridesLoaded();
+    const wholesaleConfig = ensureWholesaleConfigLoaded();
     const { items, currency, destinationCountry, shippingMethod = 'STANDARD' } = input;
     for (const item of items) {
       const product = CatalogService.getProducts().find((candidate) => candidate.variants.some((variant) => variant.id === item.variantId));
@@ -35,37 +36,8 @@ export async function calculateCartAction(input: CartActionInput) {
       currency,
       destinationCountry,
       selectedShippingMethod: shippingMethod,
-      fetchVariantsByIds: async (ids: string[]) => {
-        try {
-          const variants = await prisma.productVariant.findMany({
-            where: { id: { in: ids } },
-            include: {
-              product: {
-                select: {
-                  id: true,
-                  slug: true,
-                  status: true,
-                  availabilityType: true,
-                  countryAvailability: true,
-                },
-              },
-            },
-          });
-          const cataloguePrices = new Map(
-            CatalogService.getProducts().flatMap((product) =>
-              product.variants.map((item) => [item.id, { slug: product.slug, priceEUR: item.priceEUR, priceGBP: item.priceGBP }] as const)
-            )
-          );
-          return variants.map((variant) => {
-            const catalogueVariant = cataloguePrices.get(variant.id);
-            if (!catalogueVariant || AdminOverrides.product(catalogueVariant.slug)?.priceEUR == null) return variant;
-            return { ...variant, priceEUR: catalogueVariant.priceEUR, priceGBP: catalogueVariant.priceGBP };
-          }) as any[];
-        } catch {
-          // Fallback if DB is unavailable during unit testing / static build
-          return [];
-        }
-      },
+      wholesaleConfig,
+      fetchVariantsByIds: fetchAuthoritativeVariantsByIds,
     });
 
     return { success: true, data: result };

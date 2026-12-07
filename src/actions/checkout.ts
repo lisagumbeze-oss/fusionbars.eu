@@ -4,6 +4,9 @@ import { CurrencyCode } from '../types';
 import { OrderPricingService } from '../domain/orders/OrderPricingService';
 import { ShippingService } from '../domain/shipping/ShippingService';
 import { prisma } from '../lib/prisma';
+import { ensureAdminOverridesLoaded } from '@/domain/admin/AdminOverrideStore';
+import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
+import { fetchAuthoritativeVariantsByIds } from '@/lib/variant-lookup';
 
 export interface CheckoutQuoteInput {
   items: Array<{ variantId: string; quantity: number }>;
@@ -19,6 +22,8 @@ export interface CheckoutQuoteInput {
  */
 export async function generateCheckoutQuoteAction(input: CheckoutQuoteInput) {
   try {
+    ensureAdminOverridesLoaded();
+    const wholesaleConfig = ensureWholesaleConfigLoaded();
     const { items, currency, destinationCountry, shippingMethod, couponCode } = input;
 
     const quote = await OrderPricingService.resolveOrderPricing(
@@ -26,27 +31,7 @@ export async function generateCheckoutQuoteAction(input: CheckoutQuoteInput) {
       currency,
       destinationCountry,
       shippingMethod,
-      async (ids: string[]) => {
-        try {
-          const variants = await prisma.productVariant.findMany({
-            where: { id: { in: ids } },
-            include: {
-              product: {
-                select: {
-                  id: true,
-                  slug: true,
-                  status: true,
-                  availabilityType: true,
-                  countryAvailability: true,
-                },
-              },
-            },
-          });
-          return variants as any[];
-        } catch {
-          return [];
-        }
-      },
+      fetchAuthoritativeVariantsByIds,
       couponCode,
       async (code: string) => {
         try {
@@ -56,7 +41,8 @@ export async function generateCheckoutQuoteAction(input: CheckoutQuoteInput) {
         } catch {
           return null;
         }
-      }
+      },
+      wholesaleConfig
     );
 
     const shippingInfo = ShippingService.calculateShipping({

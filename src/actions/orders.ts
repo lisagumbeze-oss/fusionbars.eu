@@ -10,6 +10,7 @@ import { AuthService } from '../domain/auth/AuthService';
 import { CommerceRepository, DbOrder } from '../lib/commerce-repository';
 import { OrderStatus, RoleName } from '../types';
 import { ensureAdminOverridesLoaded } from '@/domain/admin/AdminOverrideStore';
+import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
 import { RateLimiterService } from '@/lib/rate-limiter';
 
 /**
@@ -19,6 +20,7 @@ import { RateLimiterService } from '@/lib/rate-limiter';
 export async function createOrderAction(rawInput: unknown) {
   try {
     ensureAdminOverridesLoaded();
+    ensureWholesaleConfigLoaded();
     const validated = createOrderSchema.parse(rawInput);
     const limited = await RateLimiterService.enforce('public_order_creation', validated.shippingAddress.email);
     if (!limited.allowed) return { success: false, error: limited.error };
@@ -44,6 +46,7 @@ export async function createOrderAction(rawInput: unknown) {
         subtotalAmount: result.order.subtotalAmount,
         shippingAmount: result.order.shippingAmount,
         discountAmount: result.order.discountAmount,
+        wholesaleSavingsTotal: result.order.wholesaleSavingsTotal ?? 0,
         totalAmount: result.order.totalAmount,
         shippingOriginHub: result.order.shippingOriginHub,
         paymentMethodCode: result.order.paymentMethodCode,
@@ -96,6 +99,7 @@ export async function lookupOrderAction(input: {
         subtotalAmount: order.subtotalAmount,
         shippingAmount: order.shippingAmount,
         discountAmount: order.discountAmount,
+        wholesaleSavingsTotal: order.wholesaleSavingsTotal ?? 0,
         totalAmount: order.totalAmount,
         shippingMethodCode: order.shippingMethodCode,
         shippingAddress: order.shippingAddress,

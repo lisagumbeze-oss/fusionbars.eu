@@ -10,7 +10,7 @@ export const localeSchema = z.enum(['en', 'de', 'fr', 'es', 'it', 'nl']);
 
 export const clientCartItemSchema = z.object({
   variantId: z.string().min(1, 'Variant ID is required'),
-  quantity: z.number().int().positive('Quantity must be an integer greater than 0').max(100),
+  quantity: z.number().int().positive('Quantity must be an integer greater than 0').max(999),
 });
 
 export const cartCalculationRequestSchema = z.object({
@@ -179,4 +179,16 @@ export const productCountryOverrideSchema = z.object({
   countryCode: z.string().length(2).toUpperCase(),
   status: z.enum(['AVAILABLE', 'RESTRICTED', 'BLOCKED']),
   internalNote: z.string().max(255).optional(),
+});
+
+export const wholesaleInquirySchema = z.object({
+  name: z.string().trim().min(2, 'Full name is required').max(100),
+  email: z.string().trim().email('Valid email address is required'),
+  phone: z.string().trim().min(6, 'Phone number is required').max(30),
+  company: z.string().trim().max(120).optional(),
+  productInterest: z.string().trim().min(2, 'Product interest is required').max(200),
+  estimatedQuantity: z.number().int().min(1, 'Estimated quantity must be at least 1').max(1000000),
+  message: z.string().trim().min(10, 'Please include a few details about your bulk order').max(5000),
+  locale: localeSchema.default('en'),
+  website: z.string().max(200).optional(), // Honeypot field
 });

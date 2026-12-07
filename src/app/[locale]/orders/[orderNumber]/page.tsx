@@ -165,7 +165,14 @@ export default function OrderDetailsPage() {
                 <div key={i} className="py-3 flex items-center justify-between text-xs sm:text-sm">
                   <div>
                     <p className="font-medium text-[#121212]">{item.productName}</p>
-                    <p className="text-xs text-[#5C5852]">{item.variantName} &bull; Qty: {item.quantity}</p>
+                    <p className="text-xs text-[#5C5852]">
+                      {item.variantName} &bull; Qty: {item.quantity}
+                      {(item.wholesaleDiscountAmount ?? 0) > 0 && (
+                        <span className="ml-1.5 text-[#4A5D4E] font-semibold">
+                          (Wholesale saved {order.currency === 'GBP' ? '£' : '€'}{(item.wholesaleDiscountAmount / 100).toFixed(2)})
+                        </span>
+                      )}
+                    </p>
                   </div>
                   <span className="font-medium">
                     {order.currency === 'GBP' ? '£' : '€'}{(item.lineTotal / 100).toFixed(2)}
@@ -173,6 +180,14 @@ export default function OrderDetailsPage() {
                 </div>
               ))}
             </div>
+            {(order.wholesaleSavingsTotal ?? 0) > 0 && (
+              <div className="rounded-xl bg-[#F0F4F1] border border-[#4A5D4E]/30 px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-[#4A5D4E]">
+                <span>Wholesale Bulk Savings Applied</span>
+                <span className="font-mono">
+                  &minus;{order.currency === 'GBP' ? '£' : '€'}{(order.wholesaleSavingsTotal / 100).toFixed(2)}
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Payment Proof submission if pending */}

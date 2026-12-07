@@ -89,6 +89,7 @@ import { LaunchCatalogueService } from '@/domain/catalog/LaunchCatalogueService'
 import { CatalogueRolloutService } from '@/domain/catalog/CatalogueRolloutService';
 import { CommercialConfigurationService } from '@/domain/commercial/CommercialConfigurationService';
 import { PricingEngine } from '@/domain/commercial/PricingEngine';
+import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
 import { TaxEngine } from '@/domain/commercial/TaxEngine';
 import { CurrencyConversionService } from '@/domain/commercial/CurrencyConversionService';
 import { DestinationEngine } from '@/domain/shipping/DestinationEngine';
@@ -7215,6 +7216,175 @@ export class DomainTestSuite {
       PublicationReadinessService.resetForTests();
       if (LaunchCatalogueService.selectedSlugs().length !== 0 || CommercialConfigurationService.taxReadiness().state !== 'TAX_CONFIGURATION_REQUIRED') throw new Error('Fixture launch state leaked');
       if (JSON.stringify(firstBatchState) !== beforeBatch || JSON.stringify(specialistExecution) !== beforeSpecialist) throw new Error('Launch catalogue changed the pilot files');
+    });
+
+    // ----------------------------------------------------
+    // AREA: WHOLESALE & BULK ORDERING ENGINE + SEO SMOKE
+    // ----------------------------------------------------
+    await run('Wholesale Engine', 'Tier boundaries, minor-unit math, overrides, sale/coupon stacking, variants, and stock limits', async () => {
+      WholesalePricingService.resetForTests();
+      const prod = {
+        id: 'prod-ws-bar',
+        slug: 'ws-chocolate-bar',
+        categorySlug: 'artisan-chocolate-bars',
+        unitPriceMinor: 2000,
+        stockLevel: 120,
+      };
+
+      // Boundary checks: 1, 9 -> 0%; 10, 49 -> 5%; 50, 99 -> 10%; 100, 120 -> 15%
+      const t1 = WholesalePricingService.getUnitPrice(prod, 1, 'EUR');
+      const t9 = WholesalePricingService.getUnitPrice(prod, 9, 'EUR');
+      const t10 = WholesalePricingService.getUnitPrice(prod, 10, 'EUR');
+      const t49 = WholesalePricingService.getUnitPrice(prod, 49, 'EUR');
+      const t50 = WholesalePricingService.getUnitPrice(prod, 50, 'EUR');
+      const t99 = WholesalePricingService.getUnitPrice(prod, 99, 'EUR');
+      const t100 = WholesalePricingService.getUnitPrice(prod, 100, 'EUR');
+      if (t1.unitPrice !== 2000 || t9.unitPrice !== 2000) throw new Error(`Expected 2000 at qty 1-9, got ${t1.unitPrice}/${t9.unitPrice}`);
+      if (t10.unitPrice !== 1900 || t49.unitPrice !== 1900) throw new Error(`Expected 1900 (5% off) at qty 10-49, got ${t10.unitPrice}/${t49.unitPrice}`);
+      if (t50.unitPrice !== 1800 || t99.unitPrice !== 1800) throw new Error(`Expected 1800 (10% off) at qty 50-99, got ${t50.unitPrice}/${t99.unitPrice}`);
+      if (t100.unitPrice !== 1700) throw new Error(`Expected 1700 (15% off) at qty 100, got ${t100.unitPrice}`);
+
+      // getNextTier & getLineTotal
+      const next = WholesalePricingService.getNextTier(prod, 45, 'EUR');
+      if (!next || next.unitsNeeded !== 5 || next.potentialDiscountPercent !== 10 || next.potentialUnitPrice !== 1800) {
+        throw new Error(`getNextTier mismatch at qty 45: ${JSON.stringify(next)}`);
+      }
+      const line = WholesalePricingService.getLineTotal(prod, 10, 'EUR');
+      if (line.lineTotal !== 19000 || line.savingsTotal !== 1000) {
+        throw new Error(`getLineTotal mismatch at qty 10: ${JSON.stringify(line)}`);
+      }
+
+      // Stock limit detection
+      const overStock = WholesalePricingService.getUnitPrice(prod, 150, 'EUR');
+      if (!overStock.stockExceeded || overStock.availableStock !== 120) {
+        throw new Error('Expected stockExceeded=true when qty exceeds stockLevel');
+      }
+
+      // Sale price interaction: stack OFF takes lower of salePrice vs tier-on-regular; stack ON discounts salePrice
+      const saleProd = {
+        ...prod,
+        regularPriceMinor: 2000,
+        salePriceMinor: 1850,
+      };
+      const noStackBulk1 = WholesalePricingService.getUnitPrice(saleProd, 10, 'EUR'); // 5% off 2000 = 1900 > 1850 -> 1850
+      const noStackBulk2 = WholesalePricingService.getUnitPrice(saleProd, 50, 'EUR'); // 10% off 2000 = 1800 < 1850 -> 1800
+      if (noStackBulk1.unitPrice !== 1850 || noStackBulk2.unitPrice !== 1800) {
+        throw new Error(`Sale price interaction failed (stack OFF): ${noStackBulk1.unitPrice}, ${noStackBulk2.unitPrice}`);
+      }
+      const stackCfg = WholesalePricingService.normalizeConfig({ stackWithSalePrice: true });
+      const stackBulk1 = WholesalePricingService.getUnitPrice(saleProd, 10, 'EUR', stackCfg); // 5% off 1850 = 1850 - 93 = 1757
+      if (stackBulk1.unitPrice !== 1757) {
+        throw new Error(`Expected stacked sale price 1757, got ${stackBulk1.unitPrice}`);
+      }
+
+      // Precedence: product override > category rule > global default, and opt-out
+      const overrideCfg = WholesalePricingService.normalizeConfig({
+        categoryRules: {
+          'artisan-chocolate-bars': {
+            tiers: [
+              { id: 'r', name: 'Retail', minQty: 1, maxQty: 9, discountPercent: 0 },
+              { id: 'c1', name: 'Cat Bulk', minQty: 10, maxQty: null, discountPercent: 20 },
+            ],
+          },
+        },
+        productOverrides: {
+          'ws-chocolate-bar': {
+            tiers: [
+              { id: 'r', name: 'Retail', minQty: 1, maxQty: 4, discountPercent: 0 },
+              { id: 'p1', name: 'VIP Bulk', minQty: 5, maxQty: null, discountPercent: 25 },
+            ],
+          },
+          'opted-out-bar': { optedOut: true },
+        },
+      });
+      const prodOverrideRes = WholesalePricingService.getUnitPrice(prod, 5, 'EUR', overrideCfg);
+      const catRuleRes = WholesalePricingService.getUnitPrice({ ...prod, slug: 'other-bar' }, 10, 'EUR', overrideCfg);
+      const optOutEligible = WholesalePricingService.isWholesaleEligible({ ...prod, slug: 'opted-out-bar' }, overrideCfg);
+      if (prodOverrideRes.unitPrice !== 1500 || catRuleRes.unitPrice !== 1600 || optOutEligible) {
+        throw new Error('Wholesale precedence/opt-out failed');
+      }
+
+      // CartPricingService variant aggregation & server-side tamper protection & coupon stacking OFF
+      const wsVariants: CartProductVariantRecord[] = [
+        {
+          id: 'ws-v1',
+          sku: 'WS-V1',
+          name: 'Flavor A',
+          priceEUR: 2000,
+          priceGBP: 1750,
+          stockLevel: 100,
+          product: { id: 'p-ws', slug: 'fusion-artisan-mushroom-chocolate-bar', categorySlug: 'artisan-chocolate-bars', status: 'PUBLISHED', availabilityType: 'REGION' },
+        },
+        {
+          id: 'ws-v2',
+          sku: 'WS-V2',
+          name: 'Flavor B',
+          priceEUR: 2000,
+          priceGBP: 1750,
+          stockLevel: 100,
+          product: { id: 'p-ws', slug: 'fusion-artisan-mushroom-chocolate-bar', categorySlug: 'artisan-chocolate-bars', status: 'PUBLISHED', availabilityType: 'REGION' },
+        },
+      ];
+      // 6 + 5 = 11 units across variants of same product -> both lines get 5% off (€19.00 each) -> subtotal 20900
+      const cartCalc = await CartPricingService.calculateCart({
+        items: [
+          { variantId: 'ws-v1', quantity: 6, unitPrice: 1 } as any,
+          { variantId: 'ws-v2', quantity: 5, unitPrice: 1 } as any,
+        ],
+        currency: 'EUR',
+        destinationCountry: 'DE',
+        coupon: { code: 'WELCOME10', discount: 10, isPercent: true, minSpendEUR: 5000, isActive: true },
+        fetchVariantsByIds: async (ids) => wsVariants.filter((v) => ids.includes(v.id)),
+      });
+      if (cartCalc.subtotal !== 20900 || cartCalc.wholesaleSavingsTotal !== 1100 || cartCalc.discountAmount !== 0) {
+        throw new Error(`Expected subtotal 20900, savings 1100, coupon discount 0 (stacking OFF), got ${JSON.stringify(cartCalc)}`);
+      }
+      // Verify stock exceedance rejects in CartPricingService
+      let stockRejected = false;
+      try {
+        await CartPricingService.calculateCart({
+          items: [{ variantId: 'ws-v1', quantity: 101 }],
+          currency: 'EUR',
+          destinationCountry: 'DE',
+          fetchVariantsByIds: async (ids) => wsVariants.filter((v) => ids.includes(v.id)),
+        });
+      } catch {
+        stockRejected = true;
+      }
+      if (!stockRejected) throw new Error('CartPricingService must reject quantity exceeding stockLevel');
+    });
+
+    await run('Wholesale Smoke', 'Wholesale page metadata, sitemap inclusion, and inquiry validation', async () => {
+      const urls = (await sitemap()).map((entry) => entry.url);
+      if (!urls.includes('https://fusionbars.eu/en/wholesale')) {
+        throw new Error('Wholesale page missing from sitemap.xml');
+      }
+      const { buildWholesaleMetadata } = await import('@/lib/wholesale-metadata');
+      const meta = buildWholesaleMetadata('en');
+      if (!meta.title || !meta.description || !meta.alternates?.languages) {
+        throw new Error('Wholesale page metadata or hreflang languages missing');
+      }
+      const { wholesaleInquirySchema } = await import('@/validation/schemas');
+      const invalidParsed = wholesaleInquirySchema.safeParse({
+        name: 'A',
+        email: 'not-an-email',
+        phone: '12',
+        productInterest: 'Bars',
+        estimatedQuantity: 0,
+        message: 'short',
+        locale: 'en',
+      });
+      if (invalidParsed.success) throw new Error('Invalid wholesale inquiry must fail validation');
+      const validParsed = wholesaleInquirySchema.safeParse({
+        name: 'Wholesale Buyer',
+        email: 'buyer@example.eu',
+        phone: '+31612345678',
+        productInterest: 'Artisan Chocolate Bars',
+        estimatedQuantity: 500,
+        message: 'Requesting quote for 500 bars delivered to Amsterdam.',
+        locale: 'en',
+      });
+      if (!validParsed.success) throw new Error('Valid wholesale inquiry failed schema validation');
     });
 
     const passedCount = results.filter((r) => r.passed).length;

@@ -119,8 +119,9 @@ model Category {
   products     Product[]
   translations CategoryTranslation[]
   sourceLinks  CategorySourceLink[]
-  displayOrder Int                   @default(0)
-  createdAt    DateTime              @default(now())
+  displayOrder       Int                   @default(0)
+  wholesaleTiersJson String?
+  createdAt          DateTime              @default(now())
   updatedAt    DateTime              @updatedAt
 
   @@index([slug])
@@ -157,6 +158,8 @@ model Product {
   complianceNotes  String?
   coaDocumentUrl   String?
   ageRequired      Int              @default(18)
+  wholesaleOptOut  Boolean          @default(false)
+  wholesaleTiersJson String?
 
   variants            ProductVariant[]
   images              ProductImage[]
@@ -360,10 +363,11 @@ model Order {
   currency    String    @default("EUR") // "EUR" or "GBP"
 
   // Stored in Integer Cents
-  subtotalAmount Int
-  discountAmount Int @default(0)
-  shippingAmount Int @default(0)
-  totalAmount    Int
+  subtotalAmount        Int
+  discountAmount        Int @default(0)
+  wholesaleSavingsTotal Int @default(0)
+  shippingAmount        Int @default(0)
+  totalAmount           Int
 
   status            OrderStatus    @default(PENDING_PAYMENT)
   shippingOriginHub String? // "NL", "ES", "DE", "FR"
@@ -403,9 +407,12 @@ model OrderItem {
   productName String
   variantName String
   sku         String
-  unitPrice   Int // Price in Cents at checkout
-  quantity    Int
-  lineTotal   Int // unitPrice * quantity in Cents
+  unitPrice               Int // Price in Cents at checkout
+  retailUnitPrice         Int? // Retail unit price in Cents before wholesale tier discount
+  wholesaleDiscountAmount Int @default(0) // Total wholesale savings on this line in Cents
+  wholesaleTierSnapshot   String? // JSON snapshot of applied tier rule at checkout
+  quantity                Int
+  lineTotal               Int // unitPrice * quantity in Cents
 
   @@index([orderId])
   @@index([variantId])
@@ -719,6 +726,26 @@ model SiteSetting {
   description String?
   isPublic    Boolean  @default(false)
   updatedAt   DateTime @updatedAt
+}
+
+model WholesaleInquiry {
+  id                String   @id @default(cuid())
+  name              String
+  email             String
+  phone             String
+  company           String?
+  productInterest   String
+  estimatedQuantity Int
+  message           String
+  locale            String   @default("en")
+  status            String   @default("NEW") // "NEW", "CONTACTED", "QUOTED", "CLOSED"
+  ipAddress         String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
 }
 
 // ==========================================
