@@ -124,15 +124,33 @@ async function ensureStock(variantId: string, hub: string) {
   return location.id;
 }
 
-async function claimStock(tx: Prisma.TransactionClient, variantId: string, locationId: string, quantity: number) {
+async function claimStock(
+  tx: Prisma.TransactionClient,
+  variantId: string,
+  locationId: string,
+  quantity: number,
+  enforceFiniteStock = false,
+) {
+  if (enforceFiniteStock) {
+    const updated = await tx.$executeRaw`
+      UPDATE "Inventory"
+      SET "quantityReserved" = "quantityReserved" + ${quantity}
+      WHERE "variantId" = ${variantId}
+        AND "locationId" = ${locationId}
+        AND ("quantityOnHand" - "quantityReserved") >= ${quantity}
+    `;
+    if (Number(updated) !== 1) throw new Error('INSUFFICIENT_STOCK');
+    return;
+  }
+
   const updated = await tx.$executeRaw`
     UPDATE "Inventory"
-    SET "quantityReserved" = "quantityReserved" + ${quantity}
+    SET "quantityOnHand" = GREATEST("quantityOnHand", "quantityReserved" + ${quantity}),
+        "quantityReserved" = "quantityReserved" + ${quantity}
     WHERE "variantId" = ${variantId}
       AND "locationId" = ${locationId}
-      AND ("quantityOnHand" - "quantityReserved") >= ${quantity}
   `;
-  if (Number(updated) !== 1) throw new Error('INSUFFICIENT_STOCK');
+  if (Number(updated) !== 1) throw new Error('INVENTORY_ROW_MISSING');
 }
 
 function asHub(value: string | null): DbOrder['shippingOriginHub'] {
@@ -309,7 +327,7 @@ export class OrderDatabasePersistence {
     return 'SAVED';
   }
 
-  static async persist(order: DbOrder): Promise<'PERSISTED'> {
+  static async persist(order: DbOrder, options?: { enforceFiniteStock?: boolean }): Promise<'PERSISTED'> {
     const existing = await database.order.findUnique({ where: { id: order.id } });
     if (existing) return 'PERSISTED';
     const stock: Array<{ variantId: string; locationId: string; quantity: number }> = [];
@@ -383,7 +401,7 @@ export class OrderDatabasePersistence {
         },
       });
       for (const item of stock) {
-        await claimStock(tx, item.variantId, item.locationId, item.quantity);
+        await claimStock(tx, item.variantId, item.locationId, item.quantity, Boolean(options?.enforceFiniteStock));
       }
     }, { maxWait: 30000, timeout: 60000 });
     return 'PERSISTED';
@@ -456,7 +474,7 @@ export class OrderDatabasePersistence {
         items: [{ ...order.items[0], id: `item_fail_${stamp}`, quantity: 100000, lineTotal: 200000000 }],
         subtotalAmount: 200000000,
         totalAmount: 200000000,
-      } as DbOrder);
+      } as DbOrder, { enforceFiniteStock: true });
     } catch {
       const leftover = await database.order.findUnique({ where: { id: failId } });
       rolledBack = leftover == null;

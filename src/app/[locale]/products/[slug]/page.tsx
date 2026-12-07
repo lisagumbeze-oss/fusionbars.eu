@@ -93,14 +93,14 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           lowPrice: (lowPriceMinor / 100).toFixed(2),
           highPrice: (baseEurMinor / 100).toFixed(2),
           offerCount: tierOffers.length,
-          availability: offerAvailability(offerVariant?.stockStatus),
+          availability: offerAvailability('IN_STOCK'),
           url: canonical,
           offers: tierOffers.map((tier) => ({
             '@type': 'Offer',
             name: `${tier.name} (${tier.maxQty ? `${tier.minQty}-${tier.maxQty}` : `${tier.minQty}+`} units)`,
             priceCurrency: 'EUR',
             price: (tier.unitPriceMinor / 100).toFixed(2),
-            availability: offerAvailability(offerVariant?.stockStatus),
+            availability: offerAvailability('IN_STOCK'),
             url: canonical,
             eligibleQuantity: {
               '@type': 'QuantitativeValue',
@@ -113,7 +113,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           '@type': 'Offer',
           priceCurrency: 'EUR',
           price: (baseEurMinor / 100).toFixed(2),
-          availability: offerAvailability(offerVariant?.stockStatus),
+          availability: offerAvailability('IN_STOCK'),
           url: canonical,
         }
     : null;

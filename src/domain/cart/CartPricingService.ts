@@ -55,6 +55,7 @@ export interface CartCalculationParams {
   selectedShippingMethod?: 'STANDARD' | 'EXPRESS';
   coupon?: CouponRule | null;
   wholesaleConfig?: WholesaleConfig;
+  enforceStockLimit?: boolean;
   
   // Database lookup function injected for dependency isolation and testability
   fetchVariantsByIds: (ids: string[]) => Promise<CartProductVariantRecord[]>;
@@ -71,7 +72,7 @@ export class CartPricingService {
    * 6. Returns tamper-proof price breakdown
    */
   static async calculateCart(params: CartCalculationParams): Promise<CartCalculationResult> {
-    const { items, currency, destinationCountry, selectedShippingMethod, coupon, wholesaleConfig, fetchVariantsByIds } = params;
+    const { items, currency, destinationCountry, selectedShippingMethod, coupon, wholesaleConfig, enforceStockLimit = false, fetchVariantsByIds } = params;
     const activeWholesaleConfig = wholesaleConfig || WholesalePricingService.getConfig();
 
     if (!items || items.length === 0) {
@@ -109,10 +110,10 @@ export class CartPricingService {
         typeof item.quantity !== 'number' ||
         !Number.isInteger(item.quantity) ||
         item.quantity <= 0 ||
-        item.quantity > 999 ||
+        item.quantity > 1000000 ||
         Number.isNaN(item.quantity)
       ) {
-        throw new Error(`Invalid item quantity specified: ${item.quantity}. Quantity must be a positive integer between 1 and 999.`);
+        throw new Error(`Invalid item quantity specified: ${item.quantity}. Quantity must be a positive integer between 1 and 1000000.`);
       }
 
       const variant = variantMap.get(item.variantId);
@@ -120,7 +121,7 @@ export class CartPricingService {
         throw new Error(`Variant ${item.variantId} was not found in catalog.`);
       }
 
-      if (variant.stockLevel < item.quantity) {
+      if (enforceStockLimit && variant.stockLevel < item.quantity) {
         throw new Error(
           `Requested quantity (${item.quantity}) for "${variant.name}" exceeds available stock (${variant.stockLevel}).`
         );
@@ -134,7 +135,7 @@ export class CartPricingService {
           availabilityType: variant.product.availabilityType,
           allowedCountries: variant.product.allowedCountries,
           countryOverrides: variant.product.countryOverrides,
-          stockLevel: variant.stockLevel,
+          stockLevel: enforceStockLimit ? variant.stockLevel : undefined,
         },
         destinationCountry
       );

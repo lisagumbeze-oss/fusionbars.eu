@@ -10,7 +10,6 @@ import {
   Minus,
   ClipboardList,
   CheckCircle2,
-  AlertCircle,
   Truck,
   Sparkles,
 } from 'lucide-react';
@@ -83,9 +82,8 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
     return WholesalePricingService.aggregateProductQuantities(entries, wholesaleConfig);
   }, [allRows, quantities, wholesaleConfig]);
 
-  const setRowQty = (variantId: string, stockLevel: number, nextRaw: number) => {
-    const maxAllowed = stockLevel > 0 ? Math.min(999, stockLevel) : 999;
-    const clean = Number.isFinite(nextRaw) ? Math.max(0, Math.min(maxAllowed, Math.floor(nextRaw))) : 0;
+  const setRowQty = (variantId: string, nextRaw: number) => {
+    const clean = Number.isFinite(nextRaw) ? Math.max(0, Math.min(1000000, Math.floor(nextRaw))) : 0;
     setQuantities((prev) => {
       if (clean === 0) {
         const copy = { ...prev };
@@ -187,12 +185,11 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
       const sku = parts[0].toUpperCase();
       const qty = parseInt(parts[1], 10);
       const row = bySku.get(sku);
-      if (!row || !Number.isInteger(qty) || qty <= 0 || row.variant.stockStatus === 'OUT_OF_STOCK') {
+      if (!row || !Number.isInteger(qty) || qty <= 0) {
         unmatched.push(sku);
         continue;
       }
-      const capped = row.variant.stockLevel > 0 ? Math.min(qty, row.variant.stockLevel) : Math.min(qty, 999);
-      next[row.key] = capped;
+      next[row.key] = Math.min(qty, 1000000);
       matched += 1;
     }
 
@@ -349,7 +346,6 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                         wholesaleConfig
                       );
                       const lineTotal = qty > 0 ? MoneyEngine.multiply(unitInfo.unitPrice, qty) : 0;
-                      const outOfStock = variant.stockStatus === 'OUT_OF_STOCK' || variant.stockLevel <= 0;
 
                       return (
                         <tr key={key} className={qty > 0 ? 'bg-[#F0F4F1]/40' : 'hover:bg-[#FBFBF9]'}>
@@ -378,8 +374,8 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                               </div>
                             </div>
                           </td>
-                          <td className="py-3 px-2 font-mono text-[11px] text-[#5C5852]">
-                            {outOfStock ? <span className="text-rose-700">Out</span> : variant.stockLevel}
+                          <td className="py-3 px-2 text-xs text-[#4A5D4E] font-medium">
+                            Unlimited
                           </td>
                           <td className="py-3 px-2 font-mono">
                             <span className="font-bold text-[#121212] block">{formatMoney(unitInfo.unitPrice)}</span>
@@ -394,8 +390,8 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                               <div className="inline-flex items-center border border-[#E5E3DD] rounded-lg bg-white overflow-hidden">
                                 <button
                                   type="button"
-                                  disabled={outOfStock || qty <= 0}
-                                  onClick={() => setRowQty(key, variant.stockLevel, qty - 1)}
+                                  disabled={qty <= 0}
+                                  onClick={() => setRowQty(key, qty - 1)}
                                   aria-label={`Decrease ${variant.flavor} quantity`}
                                   className="p-2 hover:bg-[#F0F4F1] disabled:opacity-30 cursor-pointer"
                                 >
@@ -404,18 +400,15 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                                 <input
                                   type="number"
                                   min={0}
-                                  max={variant.stockLevel > 0 ? variant.stockLevel : 999}
-                                  disabled={outOfStock}
                                   value={qty || ''}
                                   placeholder="0"
                                   aria-label={`Quantity for ${product.name} - ${variant.flavor}`}
-                                  onChange={(e) => setRowQty(key, variant.stockLevel, parseInt(e.target.value, 10))}
-                                  className="w-12 text-center font-mono text-xs font-semibold outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                  onChange={(e) => setRowQty(key, parseInt(e.target.value, 10))}
+                                  className="w-14 text-center font-mono text-xs font-semibold outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                 />
                                 <button
                                   type="button"
-                                  disabled={outOfStock}
-                                  onClick={() => setRowQty(key, variant.stockLevel, qty + 1)}
+                                  onClick={() => setRowQty(key, qty + 1)}
                                   aria-label={`Increase ${variant.flavor} quantity`}
                                   className="p-2 hover:bg-[#F0F4F1] disabled:opacity-30 cursor-pointer"
                                 >
@@ -424,8 +417,7 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                               </div>
                               <button
                                 type="button"
-                                disabled={outOfStock}
-                                onClick={() => setRowQty(key, variant.stockLevel, wholesaleConfig.moq)}
+                                onClick={() => setRowQty(key, wholesaleConfig.moq)}
                                 className="px-2 py-1 rounded border border-[#E5E3DD] text-[10px] font-semibold text-[#4A5D4E] hover:bg-[#F0F4F1] cursor-pointer"
                                 title={`Set quantity to ${wholesaleConfig.moq}`}
                               >
@@ -464,7 +456,6 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                     wholesaleConfig
                   );
                   const lineTotal = qty > 0 ? MoneyEngine.multiply(unitInfo.unitPrice, qty) : 0;
-                  const outOfStock = variant.stockStatus === 'OUT_OF_STOCK' || variant.stockLevel <= 0;
 
                   return (
                     <div key={key} className={`p-4 space-y-3 ${qty > 0 ? 'bg-[#F0F4F1]/40' : ''}`}>
@@ -484,7 +475,9 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                             {product.name}
                           </Link>
                           <p className="text-xs text-[#5C5852] mt-0.5">{variant.flavor}</p>
-                          <p className="text-[11px] font-mono text-[#8E8B85]">{variant.sku} &middot; Stock: {variant.stockLevel}</p>
+                          <p className="text-[11px] font-mono text-[#8E8B85]">
+                            {variant.sku} &middot; <span className="font-sans text-[#4A5D4E] font-medium">Unlimited stock</span>
+                          </p>
                         </div>
                       </div>
 
@@ -507,8 +500,8 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                         <div className="inline-flex items-center border border-[#E5E3DD] rounded-lg bg-white overflow-hidden">
                           <button
                             type="button"
-                            disabled={outOfStock || qty <= 0}
-                            onClick={() => setRowQty(key, variant.stockLevel, qty - 1)}
+                            disabled={qty <= 0}
+                            onClick={() => setRowQty(key, qty - 1)}
                             aria-label={`Decrease ${variant.flavor} quantity`}
                             className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#F0F4F1] disabled:opacity-30"
                           >
@@ -517,18 +510,15 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                           <input
                             type="number"
                             min={0}
-                            max={variant.stockLevel > 0 ? variant.stockLevel : 999}
-                            disabled={outOfStock}
                             value={qty || ''}
                             placeholder="0"
                             aria-label={`Quantity for ${product.name} - ${variant.flavor}`}
-                            onChange={(e) => setRowQty(key, variant.stockLevel, parseInt(e.target.value, 10))}
-                            className="w-14 min-h-[44px] text-center font-mono text-sm font-semibold outline-none bg-transparent"
+                            onChange={(e) => setRowQty(key, parseInt(e.target.value, 10))}
+                            className="w-16 min-h-[44px] text-center font-mono text-sm font-semibold outline-none bg-transparent"
                           />
                           <button
                             type="button"
-                            disabled={outOfStock}
-                            onClick={() => setRowQty(key, variant.stockLevel, qty + 1)}
+                            onClick={() => setRowQty(key, qty + 1)}
                             aria-label={`Increase ${variant.flavor} quantity`}
                             className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-[#F0F4F1] disabled:opacity-30"
                           >
@@ -537,8 +527,7 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                         </div>
                         <button
                           type="button"
-                          disabled={outOfStock}
-                          onClick={() => setRowQty(key, variant.stockLevel, wholesaleConfig.moq)}
+                          onClick={() => setRowQty(key, wholesaleConfig.moq)}
                           className="min-h-[44px] px-3 rounded-lg border border-[#E5E3DD] text-xs font-semibold text-[#4A5D4E] bg-white"
                         >
                           Set {wholesaleConfig.moq}

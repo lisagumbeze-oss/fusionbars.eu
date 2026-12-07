@@ -10,7 +10,7 @@ export const localeSchema = z.enum(['en', 'de', 'fr', 'es', 'it', 'nl']);
 
 export const clientCartItemSchema = z.object({
   variantId: z.string().min(1, 'Variant ID is required'),
-  quantity: z.number().int().positive('Quantity must be an integer greater than 0').max(999),
+  quantity: z.number().int().positive('Quantity must be an integer greater than 0').max(1000000),
 });
 
 export const cartCalculationRequestSchema = z.object({

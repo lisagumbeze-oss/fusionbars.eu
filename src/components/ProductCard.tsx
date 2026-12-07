@@ -23,7 +23,6 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
   const [quantity, setQuantity] = useState(wholesaleFocus ? Math.max(1, wholesaleConfig.moq) : 1);
   const [isHovered, setIsHovered] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
-  const [stockError, setStockError] = useState<string | null>(null);
 
   const selectedVariant: NormalizedVariant = product.variants[selectedVariantIndex] || product.variants[0];
   const baseUnitPrice = currency === 'EUR' ? selectedVariant.priceEUR : selectedVariant.priceGBP;
@@ -48,23 +47,13 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
   const wishlisted = isWishlisted(selectedVariant.id);
 
   const updateQty = (next: number) => {
-    const clean = Math.max(1, Math.min(999, Math.floor(next || 1)));
-    if (selectedVariant.stockLevel > 0 && clean > selectedVariant.stockLevel) {
-      setStockError(`Only ${selectedVariant.stockLevel} in stock`);
-      setQuantity(selectedVariant.stockLevel);
-      return;
-    }
-    setStockError(null);
+    const clean = Math.max(1, Math.min(1000000, Math.floor(Number.isFinite(next) ? next : 1)));
     setQuantity(clean);
   };
 
   const handleQuickAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (selectedVariant.stockLevel > 0 && quantity > selectedVariant.stockLevel) {
-      setStockError(`Only ${selectedVariant.stockLevel} available`);
-      return;
-    }
     addToCart(
       {
         id: selectedVariant.id,
@@ -137,16 +126,10 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
 
         {/* Stock Status Label */}
         <div className="absolute bottom-3 left-3 text-[11px] font-medium text-[#5C5852] bg-white/90 px-2 py-0.5 rounded border border-[#E5E3DD] backdrop-blur-xs">
-          {selectedVariant.stockStatus === 'IN_STOCK' ? (
-            <span className="text-[#4A5D4E] font-semibold">
-              <span className="sm:hidden">In Stock</span>
-              <span className="hidden sm:inline">In Stock · EU Hubs</span>
-            </span>
-          ) : selectedVariant.stockStatus === 'LOW_STOCK' ? (
-            <span className="text-amber-700 font-semibold">Low Stock</span>
-          ) : (
-            <span className="text-neutral-500 font-semibold">Reserved</span>
-          )}
+          <span className="text-[#4A5D4E] font-semibold">
+            <span className="sm:hidden">In Stock</span>
+            <span className="hidden sm:inline">In Stock · EU Hubs</span>
+          </span>
         </div>
       </Link>
 
@@ -171,14 +154,13 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
               value={selectedVariantIndex}
               onChange={(e) => {
                 setSelectedVariantIndex(Number(e.target.value));
-                setStockError(null);
               }}
               aria-label={`Select flavor for ${product.name}`}
               className="w-full min-h-[40px] text-xs bg-[#FBFBF9] border border-[#E5E3DD] text-[#121212] rounded-md px-2.5 py-1.5 outline-none font-medium focus:border-[#4A5D4E]"
             >
               {product.variants.map((v, i) => (
                 <option key={v.id} value={i}>
-                  {v.flavor} {v.stockStatus === 'LOW_STOCK' ? '(Low Stock)' : ''}
+                  {v.flavor}
                 </option>
               ))}
             </select>
@@ -186,7 +168,7 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
         )}
 
         {/* Quick Quantity Stepper for Bulk Pricing */}
-        {isBulkEligible && selectedVariant.stockStatus !== 'OUT_OF_STOCK' && (
+        {isBulkEligible && (
           <div className="flex items-center justify-between gap-2 pt-1 text-xs">
             <div className="inline-flex items-center border border-[#E5E3DD] rounded-lg bg-[#FBFBF9] overflow-hidden">
               <button
@@ -201,11 +183,10 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
               <input
                 type="number"
                 min={1}
-                max={selectedVariant.stockLevel > 0 ? selectedVariant.stockLevel : 999}
                 value={quantity}
                 onChange={(e) => updateQty(parseInt(e.target.value, 10))}
                 aria-label={`Quantity for ${product.name}`}
-                className="w-10 text-center font-mono text-xs font-semibold text-[#121212] bg-transparent outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="w-12 text-center font-mono text-xs font-semibold text-[#121212] bg-transparent outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
               <button
                 type="button"
@@ -232,12 +213,6 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
             )}
           </div>
         )}
-        {stockError && (
-          <p role="alert" className="text-[11px] font-medium text-amber-700">
-            {stockError}
-          </p>
-        )}
-
         {/* Pricing & Quick Add Button */}
         <div className="pt-2 border-t border-[#E5E3DD]/60 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div aria-live="polite">

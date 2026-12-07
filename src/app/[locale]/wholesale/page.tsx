@@ -80,7 +80,7 @@ export default async function WholesalePage({ params }: WholesalePageProps) {
     {
       question: 'What are typical dispatch and transit lead times?',
       answer:
-        'In-stock wholesale quantities up to 100 units typically dispatch within 24 business hours, with 2–4 business day standard transit or 1–2 business day express courier across Europe. For 500+ unit allocations, use the custom quote form below to confirm hub stock and pallet scheduling.',
+        'All wholesale SKUs are open for unlimited quantity ordering. Orders typically dispatch within 24 business hours, with 2–4 business day standard transit or 1–2 business day express courier across Europe. For 500+ unit allocations, you may also use the custom quote form below for dedicated pallet scheduling.',
     },
     {
       question: 'Which payment methods are accepted for bulk orders?',

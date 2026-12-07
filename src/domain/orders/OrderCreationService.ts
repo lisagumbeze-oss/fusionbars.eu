@@ -85,7 +85,7 @@ export class OrderCreationService {
       throw new Error('Cannot create an order with an empty cart.');
     }
     for (const item of items) {
-      if (!Number.isInteger(item.quantity) || item.quantity <= 0 || item.quantity > 999) {
+      if (!Number.isInteger(item.quantity) || item.quantity <= 0 || item.quantity > 1000000) {
         throw new Error(`Invalid item quantity for variant ${item.variantId}. Must be positive integer.`);
       }
     }
@@ -128,7 +128,6 @@ export class OrderCreationService {
           availabilityType: product.availabilityType,
           allowedCountries: product.allowedCountries,
           complianceClassification: product.complianceClassification,
-          stockLevel: variant.stockLevel,
           variantId: variant.id,
         },
         destinationCountry
@@ -424,9 +423,11 @@ export class OrderCreationService {
       await CommerceRepository.incrementCouponUsage(couponCode);
     }
 
-    // Reserve stock in selected hub
+    // Reserve stock in selected hub (open/unlimited storefront allocation)
     for (const it of items) {
-      await CommerceRepository.reserveInventory(it.variantId, chosenHub, it.quantity, orderId);
+      await CommerceRepository.reserveInventory(it.variantId, chosenHub, it.quantity, orderId, {
+        allowOpenStock: true,
+      });
     }
 
     const paymentMethodLabel =

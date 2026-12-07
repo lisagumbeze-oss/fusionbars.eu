@@ -136,11 +136,11 @@ export function CommerceProvider({
   };
 
   const addToCart = (item: Omit<CartItem, 'quantity'>, qty = 1) => {
-    const safeQty = Math.max(1, Math.min(999, Math.floor(qty)));
+    const safeQty = Math.max(1, Math.min(1000000, Math.floor(qty)));
     const existing = cart.find((i) => i.id === item.id);
     let updated: CartItem[];
     if (existing) {
-      updated = cart.map((i) => (i.id === item.id ? { ...i, quantity: Math.min(999, i.quantity + safeQty) } : i));
+      updated = cart.map((i) => (i.id === item.id ? { ...i, quantity: Math.min(1000000, i.quantity + safeQty) } : i));
     } else {
       updated = [...cart, { ...item, quantity: safeQty }];
     }
@@ -183,11 +183,11 @@ export function CommerceProvider({
     if (!entries.length) return;
     let updated = [...cart];
     for (const { item, quantity } of entries) {
-      const safeQty = Math.max(1, Math.min(999, Math.floor(quantity)));
+      const safeQty = Math.max(1, Math.min(1000000, Math.floor(quantity)));
       const existingIndex = updated.findIndex((i) => i.id === item.id);
       if (existingIndex >= 0) {
         const existing = updated[existingIndex];
-        updated[existingIndex] = { ...existing, quantity: Math.min(999, existing.quantity + safeQty) };
+        updated[existingIndex] = { ...existing, quantity: Math.min(1000000, existing.quantity + safeQty) };
       } else {
         updated.push({ ...item, quantity: safeQty });
       }

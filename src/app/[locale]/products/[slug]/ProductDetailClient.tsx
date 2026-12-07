@@ -14,7 +14,6 @@ import {
   ChevronDown,
   Layers,
   ArrowRight,
-  AlertCircle,
 } from 'lucide-react';
 import { NormalizedProduct, NormalizedVariant } from '@/types';
 import { useCommerce } from '@/context/CommerceContext';
@@ -37,7 +36,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
     product.variants[0]?.image || product.primaryImage,
   );
   const [isAdded, setIsAdded] = useState(false);
-  const [stockError, setStockError] = useState<string | null>(null);
 
   const selectedVariant: NormalizedVariant = product.variants[selectedVariantIndex] || product.variants[0];
   const baseUnitPrice = currency === 'EUR' ? selectedVariant.priceEUR : selectedVariant.priceGBP;
@@ -64,24 +62,11 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   const allImages = Array.from(new Set([selectedVariant.image, product.primaryImage, ...(product.galleryImages || [])])).filter(Boolean);
 
   const updateQuantitySafely = (nextQty: number) => {
-    const clean = Math.max(1, Math.min(999, Math.floor(Number.isFinite(nextQty) ? nextQty : 1)));
-    if (selectedVariant.stockLevel > 0 && clean > selectedVariant.stockLevel) {
-      setStockError(
-        `Requested ${clean} units exceeds available stock (${selectedVariant.stockLevel} in stock for ${selectedVariant.flavor}).`
-      );
-      setQuantity(selectedVariant.stockLevel);
-      return;
-    }
-    setStockError(null);
+    const clean = Math.max(1, Math.min(1000000, Math.floor(Number.isFinite(nextQty) ? nextQty : 1)));
     setQuantity(clean);
   };
 
   const handleAddToCart = () => {
-    if (selectedVariant.stockStatus === 'OUT_OF_STOCK') return;
-    if (selectedVariant.stockLevel > 0 && quantity > selectedVariant.stockLevel) {
-      setStockError(`Only ${selectedVariant.stockLevel} units are available in stock.`);
-      return;
-    }
     addToCart(
       {
         id: selectedVariant.id,
@@ -195,15 +180,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             ) : null}
 
             <div className="ml-auto text-xs font-medium">
-              {selectedVariant.stockStatus === 'IN_STOCK' ? (
-                <span className="text-[#4A5D4E] flex items-center gap-1 font-semibold">
-                  <CheckCircle2 className="w-4 h-4" /> In Stock ({selectedVariant.stockLevel} avail.) &bull; Dispatches 24h
-                </span>
-              ) : selectedVariant.stockStatus === 'LOW_STOCK' ? (
-                <span className="text-amber-700 font-semibold">Low Stock &bull; Only {selectedVariant.stockLevel} left</span>
-              ) : (
-                <span className="text-neutral-500 font-semibold">Temporarily Allocated</span>
-              )}
+              <span className="text-[#4A5D4E] flex items-center gap-1 font-semibold">
+                <CheckCircle2 className="w-4 h-4" /> In Stock &bull; Dispatches 24h
+              </span>
             </div>
           </div>
 
@@ -230,7 +209,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                     const nextIndex = Number(event.target.value);
                     const nextVariant = product.variants[nextIndex];
                     setSelectedVariantIndex(nextIndex);
-                    setStockError(null);
                     if (nextVariant?.image) {
                       setActiveImage(nextVariant.image);
                     }
@@ -240,8 +218,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   {product.variants.map((variant, index) => (
                     <option key={variant.id} value={index}>
                       {variant.flavor}
-                      {variant.stockStatus === 'LOW_STOCK' ? ' (Low Stock)' : ''}
-                      {variant.stockStatus === 'OUT_OF_STOCK' ? ' (Unavailable)' : ''}
                     </option>
                   ))}
                 </select>
@@ -380,13 +356,6 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             </div>
           )}
 
-          {stockError && (
-            <div role="alert" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{stockError}</span>
-            </div>
-          )}
-
           {/* Quantity and Add to Cart Section */}
           <div className="flex flex-col gap-3 border-t border-[#E5E3DD] pt-4 sm:flex-row sm:items-center">
             <div className="flex items-center border border-[#E5E3DD] rounded-lg bg-white overflow-hidden shrink-0">
@@ -404,10 +373,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                 id="product-qty-input"
                 type="number"
                 min={1}
-                max={selectedVariant.stockLevel > 0 ? selectedVariant.stockLevel : 999}
                 value={quantity}
                 onChange={(e) => updateQuantitySafely(parseInt(e.target.value, 10))}
-                className="w-14 min-h-[44px] font-mono text-sm font-semibold text-[#121212] text-center outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="w-16 min-h-[44px] font-mono text-sm font-semibold text-[#121212] text-center outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
               <button
                 type="button"
@@ -423,12 +391,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
               <button
                 type="button"
                 onClick={handleAddToCart}
-                disabled={selectedVariant.stockStatus === 'OUT_OF_STOCK'}
                 className={`flex-1 min-h-[44px] py-3.5 px-6 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-sm motion-safe:active:scale-[0.98] ${
                   isAdded
                     ? 'bg-emerald-600 text-white'
-                    : selectedVariant.stockStatus === 'OUT_OF_STOCK'
-                    ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
                     : 'bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white'
                 }`}
               >
@@ -494,8 +459,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
           <button
             type="button"
             onClick={handleAddToCart}
-            disabled={selectedVariant.stockStatus === 'OUT_OF_STOCK'}
-            className="min-h-[44px] px-4 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] disabled:bg-neutral-200 disabled:text-neutral-400 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
+            className="min-h-[44px] px-4 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>{isAdded ? 'Added' : 'Add to Bag'}</span>

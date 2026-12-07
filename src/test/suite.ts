@@ -781,8 +781,8 @@ export class DomainTestSuite {
     // ----------------------------------------------------
     // AREA 17: SECURITY & QUANTITY TAMPER DEFENSE (PHASE 2.5)
     // ----------------------------------------------------
-    await run('Security & Tamper Defense', 'Should reject negative, zero, float, or NaN quantities in cart calculation', async () => {
-      const invalidQuantities = [-1, 0, 1.5, NaN, 1000];
+    await run('Security & Tamper Defense', 'Should reject negative, zero, float, NaN, or excessive overflow quantities in cart calculation', async () => {
+      const invalidQuantities = [-1, 0, 1.5, NaN, 1000001];
 
       for (const qty of invalidQuantities) {
         let threw = false;
@@ -7339,19 +7339,30 @@ export class DomainTestSuite {
       if (cartCalc.subtotal !== 20900 || cartCalc.wholesaleSavingsTotal !== 1100 || cartCalc.discountAmount !== 0) {
         throw new Error(`Expected subtotal 20900, savings 1100, coupon discount 0 (stacking OFF), got ${JSON.stringify(cartCalc)}`);
       }
-      // Verify stock exceedance rejects in CartPricingService
+      // Verify open stock allows high wholesale quantity (> legacy seeded stockLevel) by default
+      const openStockCalc = await CartPricingService.calculateCart({
+        items: [{ variantId: 'ws-v1', quantity: 250 }],
+        currency: 'EUR',
+        destinationCountry: 'DE',
+        fetchVariantsByIds: async (ids) => wsVariants.filter((v) => ids.includes(v.id)),
+      });
+      if (openStockCalc.items[0]?.quantity !== 250 || openStockCalc.subtotal !== 425000) {
+        throw new Error(`Expected open stock qty 250 -> 425000 subtotal, got ${JSON.stringify(openStockCalc)}`);
+      }
+      // Verify opt-in enforceStockLimit still guards finite inventory when requested
       let stockRejected = false;
       try {
         await CartPricingService.calculateCart({
           items: [{ variantId: 'ws-v1', quantity: 101 }],
           currency: 'EUR',
           destinationCountry: 'DE',
+          enforceStockLimit: true,
           fetchVariantsByIds: async (ids) => wsVariants.filter((v) => ids.includes(v.id)),
         });
       } catch {
         stockRejected = true;
       }
-      if (!stockRejected) throw new Error('CartPricingService must reject quantity exceeding stockLevel');
+      if (!stockRejected) throw new Error('CartPricingService must reject quantity exceeding stockLevel when enforceStockLimit is true');
     });
 
     await run('Wholesale Smoke', 'Wholesale page metadata, sitemap inclusion, and inquiry validation', async () => {

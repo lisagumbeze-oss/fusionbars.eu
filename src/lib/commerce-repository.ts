@@ -900,7 +900,8 @@ export class CommerceRepository {
     variantId: string,
     hub: FulfilmentHubCode,
     quantity: number,
-    orderId: string
+    orderId: string,
+    options?: { allowOpenStock?: boolean }
   ): Promise<DbInventoryRecord> {
     const key = `${variantId}_${hub}`;
     let record = store.inventory.get(key);
@@ -921,9 +922,13 @@ export class CommerceRepository {
 
     const available = record.quantityOnHand - record.quantityReserved;
     if (available < quantity) {
-      throw new Error(
-        `Insufficient available stock for variant ${variantId} at European Hub ${hub}. Available: ${available}, Requested: ${quantity}`
-      );
+      if (options?.allowOpenStock) {
+        record.quantityOnHand = record.quantityReserved + quantity;
+      } else {
+        throw new Error(
+          `Insufficient available stock for variant ${variantId} at European Hub ${hub}. Available: ${available}, Requested: ${quantity}`
+        );
+      }
     }
 
     record.quantityReserved += quantity;
