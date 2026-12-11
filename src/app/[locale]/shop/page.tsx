@@ -28,9 +28,9 @@ export async function generateMetadata({ params, searchParams }: ShopPageProps):
   return publicPageMetadata({
     locale: resolved.locale,
     path: `/${resolved.locale}/shop`,
-    title: 'Shop Artisan Chocolate & Gummies | Fusion EU',
+    title: 'Shop Fusion Bars, Chocolate & Gummies | Fusion EU',
     description:
-      'Single-origin Belgian chocolate bars, fruit pectin gummies, and curator boxes, dispatched from the Netherlands, Spain, Germany, and France.',
+      'Shop Fusion Bars, Belgian chocolate bars, fruit pectin gummies, and curator boxes with discreet European dispatch from NL, ES, DE, and FR.',
     robots: searching ? { index: false, follow: true } : undefined,
   });
 }

@@ -97,3 +97,28 @@
 | Organic Conversions & Wholesale Orders | GA4 + Order DB | Unspecified | Track post-GA4 setup |
 | AI Referral Sessions (`chatgpt.com`, `perplexity.ai`, etc.) | GA4 Channel Group | Unspecified | Track post-GA4 setup |
 | Brand Mention & Citation Rate (25-prompt set) | `docs/AI_CITATION_BASELINE.md` | Unspecified (0 / 25 tested so far) | Run monthly |
+
+---
+
+## 5. Semrush Organic Positions & Keyword Baseline (2026-12-10 / 2026-12-11)
+
+Recorded from Semrush exports for Germany (DE), Spain (ES), Italy (IT), and Italy Broad Match:
+
+### Observed Organic Positions (`fusionbars.eu`)
+| Market | Keyword | Pos | Search Vol | KD | Ranked URL | Est. Traffic |
+|---|---|---:|---:|---:|---|---:|
+| IT | `fusion bars` | 12 | 260 | 29 | `https://fusionbars.eu/en/shop` | 1 |
+| IT | `fusion bars` | 16 | 260 | 29 | `http://fusionbars.eu/` *(HTTP)* | 0 |
+| IT | `fusion bars` | 20 | 260 | 29 | `https://fusionbars.eu/en/products/fusion-mushroom-fruit-gummies` | 0 |
+| ES | `fusion bars` | 20 | 140 | 17 | `https://fusionbars.eu/` | 0 |
+| ES | `fusion chocolate` | 70 | 50 | 20 | `https://fusionbars.eu/` | 0 |
+| DE | `fusion bar` | 32 | 140 | 16 | `https://fusionbars.eu/` | 0 |
+
+### Italy Broad-Match Filtering (`fusion-bars_broad-match_it_2026-12-11`)
+- Out of **100** broad-match terms returned, **98 are irrelevant homonyms** and excluded from targeting: hospitality/sushi/cocktail venues (e.g., *the fusion bar firenze*, *66 fusion bar*), Italian geographic/financial terms (*bari fusione*, *banca popolare di bari fusione*), and vehicle/kitesurfing accessories (*ford fusion roof bars*, *flysurfer fusion bar*).
+- **2 valid commercial targets** remain: `fusion bars` (260/mo, KD 29 — currently #12) and `fusion bar` (210/mo, **KD 15** — quick-win opportunity triggering Image pack and People Also Ask SERP features).
+
+### Cannibalization & Consolidation Actions
+1. **HTTP / Bare Root `/` Split:** Signals for `fusion bars` in Italy were split across `/en/shop` (#12), `http://fusionbars.eu/` (#16), and gummies (#20), while DE and ES ranked the bare `/` URL. Switching `src/app/page.tsx` to `permanentRedirect('/en')` (308) and verifying HTTP → HTTPS permanent consolidation on Vercel Domains resolves this split.
+2. **Shop Title Alignment (`src/app/[locale]/shop/page.tsx`):** Updated the shop `<title>` to `Shop Fusion Bars, Chocolate & Gummies | Fusion EU` (49 chars) so `/en/shop` explicitly aligns with `fusion bars` and `fusion bar` commercial intent without competing with the gummies product page.
+3. **Striking-Distance Targets:** Push `fusion bars` (IT #12 → Top 10, ES #20 → Top 10) and capture `fusion bar` (IT KD 15, DE #32 → Top 20) using server-rendered `QuickAnswer` / FAQ blocks, `CollectionPage` + `Product` schema, and clean image alt text/filenames.
