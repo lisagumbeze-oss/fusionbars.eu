@@ -18,6 +18,11 @@ export const metadata: Metadata = {
   description:
     'Official European storefront for Fusion Mushroom Bars. Gourmet Belgian couverture chocolate bars, fruit pectin gummies, and curator boxes. Temperature-controlled discreet European dispatch from NL, ES, DE, FR.',
   metadataBase: new URL('https://fusionbars.eu'),
+  alternates: {
+    types: {
+      'application/rss+xml': 'https://fusionbars.eu/rss.xml',
+    },
+  },
   openGraph: {
     title: 'Fusion Mushroom Bars EU | Gourmet Artisan Botanical Chocolates',
     description:

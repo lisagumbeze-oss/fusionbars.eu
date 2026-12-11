@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { NEWS_POSTS, type NewsPost } from '@/domain/content/news-posts';
+import { BlogContentStore } from '@/domain/blog/BlogContentStore';
+import type { UnifiedNewsPost } from '@/domain/blog/types';
 
 export default function NewsShell({
   locale,
@@ -11,7 +12,9 @@ export default function NewsShell({
   currentSlug?: string;
   children: ReactNode;
 }) {
-  const recent = NEWS_POSTS.filter((post) => post.slug !== currentSlug).slice(0, 6);
+  const recent = BlogContentStore.getAllPublishedPosts()
+    .filter((post) => post.slug !== currentSlug)
+    .slice(0, 6);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
@@ -62,8 +65,6 @@ export default function NewsShell({
   );
 }
 
-export function relatedPosts(currentSlug: string): NewsPost[] {
-  const index = NEWS_POSTS.findIndex((post) => post.slug === currentSlug);
-  if (index < 0) return NEWS_POSTS.slice(0, 3);
-  return [1, 2, 3].map((step) => NEWS_POSTS[(index + step) % NEWS_POSTS.length]);
+export function relatedPosts(currentSlug: string): UnifiedNewsPost[] {
+  return BlogContentStore.getRelatedPosts(currentSlug, 3);
 }

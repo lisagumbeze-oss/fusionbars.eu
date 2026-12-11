@@ -1,0 +1,116 @@
+{
+  "mode": "provided",
+  "sourceFile": "keywords.csv + Semrush DE/ES/IT 2026-12-10",
+  "updatedAt": "2026-12-11T03:21:00.000Z",
+  "excludedHomonyms": [
+    "artisan schokolade",
+    "disco chocolate bar",
+    "magic chocolate",
+    "fuse bar",
+    "fusion barre",
+    "molecular fusion",
+    "luxury chocolate box",
+    "fusion restaurant & cocktail bar",
+    "fusion sushi lab & lounge bar",
+    "ford fusion roof bars",
+    "flysurfer fusion bar"
+  ],
+  "keywords": [
+    {
+      "keyword": "fusion bars",
+      "variants": ["Fusion Bars", "Fusion Mushroom Bars", "Fusion Bars EU"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/en/shop",
+      "source": "semrush_it_es_keywords_csv"
+    },
+    {
+      "keyword": "fusion bar",
+      "variants": ["Fusion Bar", "single Fusion bar", "6g Fusion bar"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "source": "semrush_de_it_keywords_csv"
+    },
+    {
+      "keyword": "fusion chocolate",
+      "variants": ["Fusion chocolate", "Fusion Belgian chocolate"],
+      "priority": 1,
+      "intent": "commercial",
+      "target": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "source": "semrush_es_keywords_csv"
+    },
+    {
+      "keyword": "fusion chocolate bars",
+      "variants": ["Fusion chocolate bars", "Fusion bulk bars", "Fusion 10-bar box"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/en/wholesale",
+      "source": "page_link_index"
+    },
+    {
+      "keyword": "fusion chocolates",
+      "variants": ["Fusion chocolates", "European Fusion chocolates"],
+      "priority": 2,
+      "intent": "commercial",
+      "target": "/en/shop?category=artisan-chocolate-bars",
+      "source": "keywords_csv"
+    },
+    {
+      "keyword": "chocolate fusion",
+      "variants": ["chocolate fusion", "couverture chocolate fusion"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/en/shop?category=artisan-chocolate-bars",
+      "source": "keywords_csv"
+    },
+    {
+      "keyword": "artisan chocolate",
+      "variants": ["artisan chocolate", "Belgian artisan chocolate"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/en/shop?category=artisan-chocolate-bars",
+      "source": "keywords_csv"
+    },
+    {
+      "keyword": "craft chocolate bars",
+      "variants": ["craft chocolate bars", "hand-tempered chocolate bars"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/en/shop?category=bundles-collections",
+      "source": "keywords_csv"
+    },
+    {
+      "keyword": "mushroom bar",
+      "variants": ["mushroom bar", "functional botanical chocolate bar"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "source": "keywords_csv"
+    },
+    {
+      "keyword": "mushroom bars",
+      "variants": ["mushroom bars", "European mushroom bars"],
+      "priority": 2,
+      "intent": "informational",
+      "target": "/en/compare",
+      "source": "page_link_index"
+    },
+    {
+      "keyword": "mushrooms bar",
+      "variants": ["mushrooms bar", "Fusion chocolate confection"],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/en/compare",
+      "source": "keywords_csv"
+    },
+    {
+      "keyword": "bar mushroom",
+      "variants": ["bar mushroom", "chocolate format comparison"],
+      "priority": 3,
+      "intent": "informational",
+      "target": "/en/compare",
+      "source": "keywords_csv"
+    }
+  ]
+}

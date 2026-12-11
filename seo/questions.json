@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "topic": "pricing",
+      "question": "How much does a single Fusion chocolate bar cost in Europe?",
+      "answer": "A single 6g Fusion chocolate bar is priced at €20.00, or £17.50 when pounds are selected in the announcement bar."
+    },
+    {
+      "topic": "wholesale",
+      "question": "How do automatic wholesale and bulk tier discounts work on fusionbars.eu?",
+      "answer": "Wholesale quantity tiers unlock automatically from 10+ units with no account approval required: 10–49 units save 5%, 50–99 units save 10%, and 100+ units save 15%, mixing flavors within a product line."
+    },
+    {
+      "topic": "shipping",
+      "question": "Which hubs dispatch Fusion Mushroom Bars across Europe and when is shipping free?",
+      "answer": "Orders leave discreetly in plain cartons from four hubs in the Netherlands, Spain, Germany, and France. Standard European courier is €15.00 (£13.00) and becomes free from €300.00 (£260.00) of merchandise."
+    },
+    {
+      "topic": "payments",
+      "question": "Which payment methods are accepted on fusionbars.eu?",
+      "answer": "Customers pay by SEPA / IBAN bank transfer (from €100.00 or £100.00 merchandise) or cryptocurrency (Bitcoin, Ethereum, and Bitcoin Cash, which take 10% off the merchandise subtotal before shipping)."
+    },
+    {
+      "topic": "ingredients",
+      "question": "What are Fusion chocolate bars and fruit pectin gummies made from?",
+      "answer": "Bars use Belgian couverture chocolate and cocoa butter without palm oil or synthetic stabilisers, while gummies use fruit pectin rather than gelatin. Full flavour specifics sit on each published product page."
+    },
+    {
+      "topic": "formats",
+      "question": "How do chocolate bars, gummies, and curator boxes differ in the shop?",
+      "answer": "Single chocolate bars suit sampling one flavour at €20.00, fruit pectin gummies offer a dairy-free confection format, and curator boxes bundle multiple pieces—such as the 10-bar tasting box at €150.00."
+    },
+    {
+      "topic": "returns",
+      "question": "What is the refund and damaged-parcel window?",
+      "answer": "Damaged, defective, or incorrect items must be reported to sales@fusionbars.eu within 7 days of delivery before returning anything; approved refunds process in 5 to 7 business days after payment confirmation."
+    },
+    {
+      "topic": "availability",
+      "question": "Can I order mixed flavors across European countries without stock quantity caps?",
+      "answer": "Yes. Public ordering across the European checkout country list is open with unlimited stock allocation, and mixed flavors combine within each product line toward wholesale tier discounts."
+    }
+  ]
+}

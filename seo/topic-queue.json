@@ -1,0 +1,807 @@
+{
+  "keywordHash": "3f0a6ad563e566ac",
+  "updatedAt": "2026-12-11T02:30:41.434Z",
+  "topics": [
+    {
+      "id": "topic-fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "fusion bars",
+      "secondaryKeywords": [
+        "Fusion Bars",
+        "Fusion Mushroom Bars",
+        "Fusion Bars EU"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for fusion bars linking cleanly to /en/shop.",
+      "questionsToAnswer": [
+        "What does a fusion bars cost in euros and pounds?",
+        "Which bulk discounts apply to fusion bars from 10 units?",
+        "Which European hub dispatches fusion bars orders?"
+      ],
+      "targetPage": "/en/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-14",
+      "url": "/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+      "keyword": "fusion bars",
+      "secondaryKeywords": [
+        "Fusion Bars",
+        "Fusion Mushroom Bars",
+        "Fusion Bars EU"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Fusion Bars Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for fusion bars.",
+      "questionsToAnswer": [
+        "How should fusion bars be stored after European delivery?",
+        "What should buyers check on the outer parcel for fusion bars?",
+        "Within how many days must damaged fusion bars deliveries be reported?"
+      ],
+      "targetPage": "/en/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-16",
+      "url": "/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe"
+    },
+    {
+      "id": "topic-fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+      "keyword": "fusion bars",
+      "secondaryKeywords": [
+        "Fusion Bars",
+        "Fusion Mushroom Bars",
+        "Fusion Bars EU"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing fusion bars across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single fusion bars pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate fusion bars?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/shop",
+      "priority": 1,
+      "status": "scheduled",
+      "publishAt": "2026-12-18",
+      "url": "/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes"
+    },
+    {
+      "id": "topic-fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "fusion bar",
+      "secondaryKeywords": [
+        "Fusion Bar",
+        "single Fusion bar",
+        "6g Fusion bar"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Fusion Bar Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for fusion bar linking cleanly to /en/products/fusion-artisan-mushroom-chocolate-bar.",
+      "questionsToAnswer": [
+        "What does a fusion bar cost in euros and pounds?",
+        "Which bulk discounts apply to fusion bar from 10 units?",
+        "Which European hub dispatches fusion bar orders?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2026-12-21",
+      "url": "/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+      "keyword": "fusion bar",
+      "secondaryKeywords": [
+        "Fusion Bar",
+        "single Fusion bar",
+        "6g Fusion bar"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Fusion Bar Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for fusion bar.",
+      "questionsToAnswer": [
+        "How should fusion bar be stored after European delivery?",
+        "What should buyers check on the outer parcel for fusion bar?",
+        "Within how many days must damaged fusion bar deliveries be reported?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2026-12-23",
+      "url": "/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe"
+    },
+    {
+      "id": "topic-fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+      "keyword": "fusion bar",
+      "secondaryKeywords": [
+        "Fusion Bar",
+        "single Fusion bar",
+        "6g Fusion bar"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Fusion Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing fusion bar across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single fusion bar pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate fusion bar?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2026-12-25",
+      "url": "/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes"
+    },
+    {
+      "id": "topic-fusion-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "fusion chocolate",
+      "secondaryKeywords": [
+        "Fusion chocolate",
+        "Fusion Belgian chocolate"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Fusion Chocolate Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for fusion chocolate linking cleanly to /en/products/fusion-artisan-mushroom-chocolate-bar.",
+      "questionsToAnswer": [
+        "What does a fusion chocolate cost in euros and pounds?",
+        "Which bulk discounts apply to fusion chocolate from 10 units?",
+        "Which European hub dispatches fusion chocolate orders?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2026-12-28",
+      "url": "/en/news/fusion-chocolate-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-fusion-chocolate-parcels-in-europe",
+      "keyword": "fusion chocolate",
+      "secondaryKeywords": [
+        "Fusion chocolate",
+        "Fusion Belgian chocolate"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Fusion Chocolate Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for fusion chocolate.",
+      "questionsToAnswer": [
+        "How should fusion chocolate be stored after European delivery?",
+        "What should buyers check on the outer parcel for fusion chocolate?",
+        "Within how many days must damaged fusion chocolate deliveries be reported?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2026-12-30",
+      "url": "/en/news/how-to-store-order-inspect-fusion-chocolate-parcels-in-europe"
+    },
+    {
+      "id": "topic-fusion-chocolate-formats-compared-single-bars-gummies-10-bar-box",
+      "keyword": "fusion chocolate",
+      "secondaryKeywords": [
+        "Fusion chocolate",
+        "Fusion Belgian chocolate"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Fusion Chocolate Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing fusion chocolate across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single fusion chocolate pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate fusion chocolate?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 1,
+      "status": "queued",
+      "publishAt": "2027-01-01",
+      "url": "/en/news/fusion-chocolate-formats-compared-single-bars-gummies-10-bar-box"
+    },
+    {
+      "id": "topic-fusion-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "Fusion chocolate bars",
+        "Fusion bulk bars",
+        "Fusion 10-bar box"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Fusion Chocolate Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for fusion chocolate bars linking cleanly to /en/wholesale.",
+      "questionsToAnswer": [
+        "What does a fusion chocolate bars cost in euros and pounds?",
+        "Which bulk discounts apply to fusion chocolate bars from 10 units?",
+        "Which European hub dispatches fusion chocolate bars orders?"
+      ],
+      "targetPage": "/en/wholesale",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-04",
+      "url": "/en/news/fusion-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-fusion-chocolate-bars-parcels-in-euro",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "Fusion chocolate bars",
+        "Fusion bulk bars",
+        "Fusion 10-bar box"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Fusion Chocolate Bars Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for fusion chocolate bars.",
+      "questionsToAnswer": [
+        "How should fusion chocolate bars be stored after European delivery?",
+        "What should buyers check on the outer parcel for fusion chocolate bars?",
+        "Within how many days must damaged fusion chocolate bars deliveries be reported?"
+      ],
+      "targetPage": "/en/wholesale",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-06",
+      "url": "/en/news/how-to-store-order-inspect-fusion-chocolate-bars-parcels-in-euro"
+    },
+    {
+      "id": "topic-fusion-chocolate-bars-formats-compared-single-bars-gummies-10-ba",
+      "keyword": "fusion chocolate bars",
+      "secondaryKeywords": [
+        "Fusion chocolate bars",
+        "Fusion bulk bars",
+        "Fusion 10-bar box"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Fusion Chocolate Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing fusion chocolate bars across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single fusion chocolate bars pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate fusion chocolate bars?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/wholesale",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-08",
+      "url": "/en/news/fusion-chocolate-bars-formats-compared-single-bars-gummies-10-ba"
+    },
+    {
+      "id": "topic-fusion-chocolates-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "fusion chocolates",
+      "secondaryKeywords": [
+        "Fusion chocolates",
+        "European Fusion chocolates"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Fusion Chocolates Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for fusion chocolates linking cleanly to /en/shop?category=artisan-chocolate-bars.",
+      "questionsToAnswer": [
+        "What does a fusion chocolates cost in euros and pounds?",
+        "Which bulk discounts apply to fusion chocolates from 10 units?",
+        "Which European hub dispatches fusion chocolates orders?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-11",
+      "url": "/en/news/fusion-chocolates-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-fusion-chocolates-parcels-in-europe",
+      "keyword": "fusion chocolates",
+      "secondaryKeywords": [
+        "Fusion chocolates",
+        "European Fusion chocolates"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Fusion Chocolates Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for fusion chocolates.",
+      "questionsToAnswer": [
+        "How should fusion chocolates be stored after European delivery?",
+        "What should buyers check on the outer parcel for fusion chocolates?",
+        "Within how many days must damaged fusion chocolates deliveries be reported?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-13",
+      "url": "/en/news/how-to-store-order-inspect-fusion-chocolates-parcels-in-europe"
+    },
+    {
+      "id": "topic-fusion-chocolates-formats-compared-single-bars-gummies-10-bar-bo",
+      "keyword": "fusion chocolates",
+      "secondaryKeywords": [
+        "Fusion chocolates",
+        "European Fusion chocolates"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Fusion Chocolates Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing fusion chocolates across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single fusion chocolates pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate fusion chocolates?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-15",
+      "url": "/en/news/fusion-chocolates-formats-compared-single-bars-gummies-10-bar-bo"
+    },
+    {
+      "id": "topic-chocolate-fusion-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "chocolate fusion",
+      "secondaryKeywords": [
+        "chocolate fusion",
+        "couverture chocolate fusion"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Chocolate Fusion Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for chocolate fusion linking cleanly to /en/shop?category=artisan-chocolate-bars.",
+      "questionsToAnswer": [
+        "What does a chocolate fusion cost in euros and pounds?",
+        "Which bulk discounts apply to chocolate fusion from 10 units?",
+        "Which European hub dispatches chocolate fusion orders?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-18",
+      "url": "/en/news/chocolate-fusion-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-chocolate-fusion-parcels-in-europe",
+      "keyword": "chocolate fusion",
+      "secondaryKeywords": [
+        "chocolate fusion",
+        "couverture chocolate fusion"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Chocolate Fusion Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for chocolate fusion.",
+      "questionsToAnswer": [
+        "How should chocolate fusion be stored after European delivery?",
+        "What should buyers check on the outer parcel for chocolate fusion?",
+        "Within how many days must damaged chocolate fusion deliveries be reported?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-20",
+      "url": "/en/news/how-to-store-order-inspect-chocolate-fusion-parcels-in-europe"
+    },
+    {
+      "id": "topic-chocolate-fusion-formats-compared-single-bars-gummies-10-bar-box",
+      "keyword": "chocolate fusion",
+      "secondaryKeywords": [
+        "chocolate fusion",
+        "couverture chocolate fusion"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Chocolate Fusion Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing chocolate fusion across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single chocolate fusion pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate chocolate fusion?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-22",
+      "url": "/en/news/chocolate-fusion-formats-compared-single-bars-gummies-10-bar-box"
+    },
+    {
+      "id": "topic-artisan-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "artisan chocolate",
+      "secondaryKeywords": [
+        "artisan chocolate",
+        "Belgian artisan chocolate"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Artisan Chocolate Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for artisan chocolate linking cleanly to /en/shop?category=artisan-chocolate-bars.",
+      "questionsToAnswer": [
+        "What does a artisan chocolate cost in euros and pounds?",
+        "Which bulk discounts apply to artisan chocolate from 10 units?",
+        "Which European hub dispatches artisan chocolate orders?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-25",
+      "url": "/en/news/artisan-chocolate-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-artisan-chocolate-parcels-in-europe",
+      "keyword": "artisan chocolate",
+      "secondaryKeywords": [
+        "artisan chocolate",
+        "Belgian artisan chocolate"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Artisan Chocolate Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for artisan chocolate.",
+      "questionsToAnswer": [
+        "How should artisan chocolate be stored after European delivery?",
+        "What should buyers check on the outer parcel for artisan chocolate?",
+        "Within how many days must damaged artisan chocolate deliveries be reported?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-27",
+      "url": "/en/news/how-to-store-order-inspect-artisan-chocolate-parcels-in-europe"
+    },
+    {
+      "id": "topic-artisan-chocolate-formats-compared-single-bars-gummies-10-bar-bo",
+      "keyword": "artisan chocolate",
+      "secondaryKeywords": [
+        "artisan chocolate",
+        "Belgian artisan chocolate"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Artisan Chocolate Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing artisan chocolate across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single artisan chocolate pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate artisan chocolate?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/shop?category=artisan-chocolate-bars",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-01-29",
+      "url": "/en/news/artisan-chocolate-formats-compared-single-bars-gummies-10-bar-bo"
+    },
+    {
+      "id": "topic-craft-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "craft chocolate bars",
+      "secondaryKeywords": [
+        "craft chocolate bars",
+        "hand-tempered chocolate bars"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Craft Chocolate Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for craft chocolate bars linking cleanly to /en/shop?category=bundles-collections.",
+      "questionsToAnswer": [
+        "What does a craft chocolate bars cost in euros and pounds?",
+        "Which bulk discounts apply to craft chocolate bars from 10 units?",
+        "Which European hub dispatches craft chocolate bars orders?"
+      ],
+      "targetPage": "/en/shop?category=bundles-collections",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-01",
+      "url": "/en/news/craft-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-craft-chocolate-bars-parcels-in-europ",
+      "keyword": "craft chocolate bars",
+      "secondaryKeywords": [
+        "craft chocolate bars",
+        "hand-tempered chocolate bars"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Craft Chocolate Bars Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for craft chocolate bars.",
+      "questionsToAnswer": [
+        "How should craft chocolate bars be stored after European delivery?",
+        "What should buyers check on the outer parcel for craft chocolate bars?",
+        "Within how many days must damaged craft chocolate bars deliveries be reported?"
+      ],
+      "targetPage": "/en/shop?category=bundles-collections",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-03",
+      "url": "/en/news/how-to-store-order-inspect-craft-chocolate-bars-parcels-in-europ"
+    },
+    {
+      "id": "topic-craft-chocolate-bars-formats-compared-single-bars-gummies-10-bar",
+      "keyword": "craft chocolate bars",
+      "secondaryKeywords": [
+        "craft chocolate bars",
+        "hand-tempered chocolate bars"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Craft Chocolate Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing craft chocolate bars across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single craft chocolate bars pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate craft chocolate bars?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/shop?category=bundles-collections",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-05",
+      "url": "/en/news/craft-chocolate-bars-formats-compared-single-bars-gummies-10-bar"
+    },
+    {
+      "id": "topic-mushroom-bar-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "mushroom bar",
+      "secondaryKeywords": [
+        "mushroom bar",
+        "functional botanical chocolate bar"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Mushroom Bar Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for mushroom bar linking cleanly to /en/products/fusion-artisan-mushroom-chocolate-bar.",
+      "questionsToAnswer": [
+        "What does a mushroom bar cost in euros and pounds?",
+        "Which bulk discounts apply to mushroom bar from 10 units?",
+        "Which European hub dispatches mushroom bar orders?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-08",
+      "url": "/en/news/mushroom-bar-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-mushroom-bar-parcels-in-europe",
+      "keyword": "mushroom bar",
+      "secondaryKeywords": [
+        "mushroom bar",
+        "functional botanical chocolate bar"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Mushroom Bar Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for mushroom bar.",
+      "questionsToAnswer": [
+        "How should mushroom bar be stored after European delivery?",
+        "What should buyers check on the outer parcel for mushroom bar?",
+        "Within how many days must damaged mushroom bar deliveries be reported?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-10",
+      "url": "/en/news/how-to-store-order-inspect-mushroom-bar-parcels-in-europe"
+    },
+    {
+      "id": "topic-mushroom-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+      "keyword": "mushroom bar",
+      "secondaryKeywords": [
+        "mushroom bar",
+        "functional botanical chocolate bar"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Mushroom Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing mushroom bar across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single mushroom bar pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate mushroom bar?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-12",
+      "url": "/en/news/mushroom-bar-formats-compared-single-bars-gummies-10-bar-boxes"
+    },
+    {
+      "id": "topic-mushroom-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "mushroom bars",
+      "secondaryKeywords": [
+        "mushroom bars",
+        "European mushroom bars"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Mushroom Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for mushroom bars linking cleanly to /en/compare.",
+      "questionsToAnswer": [
+        "What does a mushroom bars cost in euros and pounds?",
+        "Which bulk discounts apply to mushroom bars from 10 units?",
+        "Which European hub dispatches mushroom bars orders?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-15",
+      "url": "/en/news/mushroom-bars-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-mushroom-bars-parcels-in-europe",
+      "keyword": "mushroom bars",
+      "secondaryKeywords": [
+        "mushroom bars",
+        "European mushroom bars"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Mushroom Bars Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for mushroom bars.",
+      "questionsToAnswer": [
+        "How should mushroom bars be stored after European delivery?",
+        "What should buyers check on the outer parcel for mushroom bars?",
+        "Within how many days must damaged mushroom bars deliveries be reported?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-17",
+      "url": "/en/news/how-to-store-order-inspect-mushroom-bars-parcels-in-europe"
+    },
+    {
+      "id": "topic-mushroom-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+      "keyword": "mushroom bars",
+      "secondaryKeywords": [
+        "mushroom bars",
+        "European mushroom bars"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Mushroom Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing mushroom bars across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single mushroom bars pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate mushroom bars?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 2,
+      "status": "queued",
+      "publishAt": "2027-02-19",
+      "url": "/en/news/mushroom-bars-formats-compared-single-bars-gummies-10-bar-boxes"
+    },
+    {
+      "id": "topic-mushrooms-bar-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "mushrooms bar",
+      "secondaryKeywords": [
+        "mushrooms bar",
+        "Fusion chocolate confection"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Mushrooms Bar Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for mushrooms bar linking cleanly to /en/compare.",
+      "questionsToAnswer": [
+        "What does a mushrooms bar cost in euros and pounds?",
+        "Which bulk discounts apply to mushrooms bar from 10 units?",
+        "Which European hub dispatches mushrooms bar orders?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-22",
+      "url": "/en/news/mushrooms-bar-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-mushrooms-bar-parcels-in-europe",
+      "keyword": "mushrooms bar",
+      "secondaryKeywords": [
+        "mushrooms bar",
+        "Fusion chocolate confection"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Mushrooms Bar Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for mushrooms bar.",
+      "questionsToAnswer": [
+        "How should mushrooms bar be stored after European delivery?",
+        "What should buyers check on the outer parcel for mushrooms bar?",
+        "Within how many days must damaged mushrooms bar deliveries be reported?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-24",
+      "url": "/en/news/how-to-store-order-inspect-mushrooms-bar-parcels-in-europe"
+    },
+    {
+      "id": "topic-mushrooms-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+      "keyword": "mushrooms bar",
+      "secondaryKeywords": [
+        "mushrooms bar",
+        "Fusion chocolate confection"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Mushrooms Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing mushrooms bar across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single mushrooms bar pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate mushrooms bar?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-02-26",
+      "url": "/en/news/mushrooms-bar-formats-compared-single-bars-gummies-10-bar-boxes"
+    },
+    {
+      "id": "topic-bar-mushroom-buying-guide-pricing-flavours-hub-dispatch",
+      "keyword": "bar mushroom",
+      "secondaryKeywords": [
+        "bar mushroom",
+        "chocolate format comparison"
+      ],
+      "intent": "commercial",
+      "contentType": "buying-guide",
+      "workingTitle": "Bar Mushroom Buying Guide: Pricing, Flavours & Hub Dispatch",
+      "angle": "Compare single-unit, 10-bar tasting box, and automatic wholesale tier pricing for bar mushroom linking cleanly to /en/compare.",
+      "questionsToAnswer": [
+        "What does a bar mushroom cost in euros and pounds?",
+        "Which bulk discounts apply to bar mushroom from 10 units?",
+        "Which European hub dispatches bar mushroom orders?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-03-01",
+      "url": "/en/news/bar-mushroom-buying-guide-pricing-flavours-hub-dispatch"
+    },
+    {
+      "id": "topic-how-to-store-order-inspect-bar-mushroom-parcels-in-europe",
+      "keyword": "bar mushroom",
+      "secondaryKeywords": [
+        "bar mushroom",
+        "chocolate format comparison"
+      ],
+      "intent": "informational",
+      "contentType": "how-to",
+      "workingTitle": "How to Store, Order & Inspect Bar Mushroom Parcels in Europe",
+      "angle": "Step-by-step confectionery storage, discreet carton inspection, and the 7-day return procedure for bar mushroom.",
+      "questionsToAnswer": [
+        "How should bar mushroom be stored after European delivery?",
+        "What should buyers check on the outer parcel for bar mushroom?",
+        "Within how many days must damaged bar mushroom deliveries be reported?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-03-03",
+      "url": "/en/news/how-to-store-order-inspect-bar-mushroom-parcels-in-europe"
+    },
+    {
+      "id": "topic-bar-mushroom-formats-compared-single-bars-gummies-10-bar-boxes",
+      "keyword": "bar mushroom",
+      "secondaryKeywords": [
+        "bar mushroom",
+        "chocolate format comparison"
+      ],
+      "intent": "informational",
+      "contentType": "comparison",
+      "workingTitle": "Bar Mushroom Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+      "angle": "Side-by-side price per unit, wholesale breakdown, and dietary format table comparing bar mushroom across shop formats.",
+      "questionsToAnswer": [
+        "When does a 10-bar tasting box beat single bar mushroom pricing?",
+        "How do fruit pectin gummies compare with Belgian chocolate bar mushroom?",
+        "How does the 10% cryptocurrency discount apply across formats?"
+      ],
+      "targetPage": "/en/compare",
+      "priority": 3,
+      "status": "queued",
+      "publishAt": "2027-03-05",
+      "url": "/en/news/bar-mushroom-formats-compared-single-bars-gummies-10-bar-boxes"
+    }
+  ]
+}

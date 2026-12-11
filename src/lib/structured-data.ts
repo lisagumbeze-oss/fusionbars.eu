@@ -82,15 +82,23 @@ export function siteGraphJsonLd() {
   };
 }
 
-export function articleJsonLd(post: { title: string; summary: string; date: string; slug: string }) {
+export function articleJsonLd(post: {
+  title: string;
+  summary: string;
+  date: string;
+  slug: string;
+  image?: string;
+  dateModified?: string;
+}) {
   const published = isoDate(post.date);
+  const modified = post.dateModified ? post.dateModified.slice(0, 10) : published;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.summary,
-    image: absoluteAssetUrl('/opengraph-image'),
-    ...(published ? { datePublished: published, dateModified: published } : {}),
+    image: absoluteAssetUrl(post.image || '/opengraph-image'),
+    ...(published ? { datePublished: published, dateModified: modified || published } : {}),
     inLanguage: 'en',
     author: {
       '@type': 'Organization',

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { CatalogService } from '@/lib/catalog';
 import { NEWS_POSTS } from '@/domain/content/news-posts';
+import { BlogContentStore } from '@/domain/blog/BlogContentStore';
 import { LegalGovernanceService } from '@/domain/legal/LegalGovernanceService';
 import { INDEXABLE_LOCALE, SITE_ORIGIN, isPublishedLegalTranslation } from '@/lib/search-indexing';
 import { isoDate } from '@/lib/structured-data';
@@ -55,6 +56,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: postLastMod(post.date),
       changeFrequency: 'monthly',
       priority: 0.4,
+    });
+  }
+
+  for (const autoPost of BlogContentStore.getAutomatedPublishedPosts()) {
+    const modDate = new Date(autoPost.dateModified || autoPost.isoPublishedAt);
+    sitemapEntries.push({
+      url: `${SITE_ORIGIN}/${INDEXABLE_LOCALE}/news/${autoPost.slug}`,
+      lastModified: Number.isNaN(modDate.getTime()) ? SITE_LASTMOD : modDate,
+      changeFrequency: 'weekly',
+      priority: 0.65,
     });
   }
 

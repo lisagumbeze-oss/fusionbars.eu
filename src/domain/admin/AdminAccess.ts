@@ -17,6 +17,7 @@ export type AdminSection =
   | 'compliance'
   | 'countries'
   | 'content-review'
+  | 'blog-automation'
   | 'audit'
   | 'notifications'
   | 'email-templates'
@@ -35,7 +36,7 @@ export type AdminSection =
 const ALL: AdminSection[] = [
   'dashboard', 'orders', 'payments', 'customers', 'promotions', 'inventory',
   'products', 'catalogue-review', 'publication', 'specialist-review', 'media-review', 'translation-review',
-  'compliance', 'countries', 'content-review', 'audit',
+  'compliance', 'countries', 'content-review', 'blog-automation', 'audit',
   'notifications', 'email-templates', 'email-delivery',
   'sales-reports', 'catalogue-reports', 'ops-reports',
   'settings', 'pricing', 'wholesale', 'commercial-settings', 'shipping', 'roles', 'launch',
@@ -48,10 +49,10 @@ const ROLE_SECTIONS: Record<RoleName, AdminSection[] | '*'> = {
   FINANCE_MANAGER: ['dashboard', 'orders', 'payments', 'customers', 'notifications', 'sales-reports', 'email-delivery', 'pricing', 'wholesale', 'commercial-settings', 'shipping'],
   CATALOG_MANAGER: [
     'dashboard', 'products', 'catalogue-review', 'publication', 'specialist-review', 'media-review',
-    'inventory', 'notifications', 'catalogue-reports', 'audit', 'pricing', 'wholesale', 'commercial-settings', 'shipping',
+    'inventory', 'notifications', 'catalogue-reports', 'audit', 'pricing', 'wholesale', 'commercial-settings', 'shipping', 'blog-automation',
   ],
   CONTENT_MANAGER: [
-    'dashboard', 'products', 'content-review', 'translation-review', 'specialist-review', 'publication',
+    'dashboard', 'products', 'content-review', 'blog-automation', 'translation-review', 'specialist-review', 'publication',
     'email-templates', 'notifications', 'catalogue-reports',
   ],
   COMPLIANCE_MANAGER: [

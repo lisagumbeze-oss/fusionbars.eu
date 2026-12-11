@@ -1,0 +1,87 @@
+name: Auto Blog Engine (3x Weekly Scheduler)
+
+on:
+  schedule:
+    # Weekly planner sync & calendar refresh (Sunday 20:00 UTC)
+    - cron: '0 20 * * 0'
+    # Auto-publish 1 scheduled post per slot (Monday, Wednesday, Friday 08:00 UTC / ~09:00 CET)
+    - cron: '0 8 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Blog engine action to run'
+        required: true
+        default: 'publish'
+        type: choice
+        options:
+          - plan
+          - generate-dry-run
+          - publish
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-blog-engine
+  cancel-in-progress: false
+
+jobs:
+  run-blog-engine:
+    if: vars.BLOG_AUTOMATION_ENABLED != 'false'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run planner (schedule & keyword diff check)
+        if: github.event.inputs.action == 'plan' || github.event.schedule == '0 20 * * 0'
+        run: npm run blog:plan
+
+      - name: Run dry-run generator
+        if: github.event.inputs.action == 'generate-dry-run'
+        env:
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+          BLOG_LLM_PROVIDER: ${{ vars.BLOG_LLM_PROVIDER || 'gemini' }}
+          BLOG_LLM_MODEL: ${{ vars.BLOG_LLM_MODEL || 'gemini-2.5-flash' }}
+          BLOG_LLM_API_KEY: ${{ secrets.BLOG_LLM_API_KEY }}
+        run: npm run blog:generate -- --dry-run --count=3
+
+      - name: Run generate & publish pipeline
+        if: github.event.inputs.action == 'publish' || github.event.schedule == '0 8 * * 1,3,5'
+        env:
+          BLOG_AUTOMATION_ENABLED: ${{ vars.BLOG_AUTOMATION_ENABLED || 'true' }}
+          BLOG_LLM_PROVIDER: ${{ vars.BLOG_LLM_PROVIDER || 'gemini' }}
+          BLOG_LLM_MODEL: ${{ vars.BLOG_LLM_MODEL || 'gemini-2.5-flash' }}
+          BLOG_LLM_API_KEY: ${{ secrets.BLOG_LLM_API_KEY }}
+          BLOG_IMAGE_PROVIDER: ${{ vars.BLOG_IMAGE_PROVIDER || 'gemini' }}
+          BLOG_IMAGE_MODEL: ${{ vars.BLOG_IMAGE_MODEL || 'imagen-3.0-generate-002' }}
+          BLOG_IMAGE_API_KEY: ${{ secrets.BLOG_IMAGE_API_KEY }}
+          BLOG_SEARCH_API_KEY: ${{ secrets.BLOG_SEARCH_API_KEY }}
+          BLOG_INDEXNOW_KEY: ${{ secrets.BLOG_INDEXNOW_KEY }}
+        run: npm run blog:publish
+
+      - name: Verify gates and type safety
+        run: npm run blog:check && npm run lint
+
+      - name: Commit published posts & updated calendar
+        run: |
+          git config user.name "Auto Blog Engine"
+          git config user.email "bot@fusionbars.eu"
+          git add content/blog public/images/blog seo/topic-queue.json seo/content-calendar.json seo/image-manifest.json seo/keyword-changes.log seo/run-history.json seo/quarantine CONTENT_CALENDAR.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(blog): scheduled auto-blog update"
+            git push origin HEAD:main
+          else
+            echo "No blog changes to commit."
+          fi

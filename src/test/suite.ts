@@ -7457,6 +7457,104 @@ export class DomainTestSuite {
       }
     });
 
+    await run('Auto Blog Engine', '12-week topic planning, keyword reconciliation, quality gates quarantine, RSS XML, and RBAC', async () => {
+      const { BlogPlannerCore } = await import('@/domain/blog/BlogPlannerCore');
+      const { BlogQualityGates } = await import('@/domain/blog/BlogQualityGates');
+      const { buildRssFeedXml } = await import('@/domain/blog/rss');
+
+      const sampleRegistry = {
+        mode: 'provided' as const,
+        sourceFile: 'seo/keywords.json',
+        updatedAt: '2026-12-11T00:00:00.000Z',
+        keywords: [
+          { keyword: 'fusion bars', variants: ['Fusion Bars'], priority: 1, intent: 'commercial' as const, target: '/en/shop', source: 'keywords_csv' },
+          { keyword: 'fusion bar', variants: ['Fusion Bar'], priority: 2, intent: 'informational' as const, target: '/en/wholesale', source: 'keywords_csv' },
+        ],
+      };
+      const cfg = { postsPerWeek: 3, publishDays: ['Monday', 'Wednesday', 'Friday'], minWords: 120, maxWords: 2000 };
+      const plan = BlogPlannerCore.buildInitialTopics(sampleRegistry, cfg, new Date('2026-12-14T00:00:00.000Z'), 12);
+      if (plan.length !== 36) {
+        throw new Error(`Expected 36 topics for 12 weeks at 3/week, got ${plan.length}`);
+      }
+      plan[0].status = 'published';
+      const updatedRegistry = {
+        ...sampleRegistry,
+        keywords: [
+          sampleRegistry.keywords[0],
+          { keyword: 'fusion chocolate', variants: ['Fusion chocolate'], priority: 1, intent: 'commercial' as const, target: '/en/shop', source: 'semrush' },
+        ],
+      };
+      const reconciled = BlogPlannerCore.reconcileKeywordQueue(plan, updatedRegistry, cfg);
+      if (reconciled.queue.find((t) => t.id === plan[0].id)?.status !== 'published') {
+        throw new Error('Published topic was altered during keyword update');
+      }
+      if (!reconciled.addedKeywords.includes('fusion chocolate')) {
+        throw new Error('New keyword was not inserted into topic queue');
+      }
+
+      const validPost = {
+        slug: 'fusion-bars-european-buying-guide',
+        topicId: 'topic-fusion-bars',
+        kicker: 'Buying Guide',
+        title: 'Fusion Bars Buying Guide for European Buyers | Fusion EU',
+        metaDescription: 'Factual European guide to Fusion Bars: €20 single bars, 5%-15% wholesale tiers, SEPA & crypto checkout, and NL/ES/DE/FR dispatch.',
+        summary: 'Complete store guide for ordering Fusion Bars in Europe.',
+        answer: 'Fusion Mushroom Bars EU lists Belgian couverture chocolate bars at €20.00 each and 10-bar tasting boxes at €150.00, with 5% to 15% bulk tiers from 10+ units and discreet courier dispatch from hubs in the Netherlands, Spain, Germany, and France.',
+        date: '14 December 2026',
+        isoPublishedAt: '2026-12-14T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
+        locale: 'en',
+        primaryKeyword: 'fusion bars',
+        intent: 'commercial' as const,
+        targetPage: '/en/shop',
+        readingMinutes: 2,
+        wordCount: 220,
+        sections: [
+          { heading: 'Pricing overview', paragraphs: ['Single units are priced at €20.00 (£17.50) across all listed Belgian couverture flavours. Wholesale savings begin automatically at ten units without account approval across all variants of a product line, and ten-bar boxes list at €150.00.'] },
+          { heading: 'Shipping hubs across Europe', paragraphs: ['Parcels leave temperature-regulated hubs in the Netherlands, Spain, Germany, and France in plain unmarked cartons with generic commercial sender details and no external botanical markings. Standard courier is €15.00 and drops to zero from €300.00 of merchandise.'] },
+          { heading: 'Accepted payment methods', paragraphs: ['Buyers complete European checkout via SEPA bank transfer starting from €100.00 of merchandise or select Bitcoin, Ethereum, or Bitcoin Cash for an automatic ten percent merchandise discount before courier fees are added to the total.'] },
+          { heading: 'Returns and inspection policy', paragraphs: ['Damaged, defective, or incorrect deliveries are reported within seven days via sales@fusionbars.eu and reviewed before any return parcel leaves your address. Approved refunds settle within five to seven business days after payment confirmation.'] },
+        ],
+        faq: [
+          { question: 'How much are single chocolate bars in euro?', answer: '€20.00 (£17.50) per single 6g bar across European destinations.' },
+          { question: 'When do wholesale quantity discounts start?', answer: 'Bulk tiers start at 10 units (5% off), 50 units (10% off), and 100+ units (15% off).' },
+          { question: 'Where do courier parcels dispatch from?', answer: 'Discreet courier hubs in the Netherlands, Spain, Germany, and France.' },
+        ],
+        internalLinks: [{ label: 'European Shop', href: '/en/shop' }],
+        sources: [
+          { label: 'ISO 17025', url: 'https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html' },
+          { label: 'ICCO', url: 'https://www.icco.org/' },
+        ],
+        featuredImage: { role: 'featured' as const, src: '/images/blog/test.svg', alt: 'Belgian couverture squares representing Fusion Bars', width: 1200, height: 630, aiGenerated: false, generator: 'branded-svg-fallback' },
+        inPostImages: [],
+        claimsToVerify: [],
+        author: { name: 'Fusion Mushroom Bars EU', role: 'Shop desk', url: '/en/about#shop-desk' },
+      };
+
+      const passReport = BlogQualityGates.evaluate(validPost, cfg, []);
+      if (!passReport.passed) {
+        throw new Error(`Expected valid sample post to pass gates: ${passReport.failures.join('; ')}`);
+      }
+
+      const medPost = {
+        ...validPost,
+        sections: [{ heading: 'Bad', paragraphs: ['These chocolate bars cure insomnia and treat severe anxiety daily.'] }, ...validPost.sections.slice(1)],
+      };
+      const failReport = BlogQualityGates.evaluate(medPost, cfg, []);
+      if (failReport.passed) {
+        throw new Error('Sensitive claims gate failed to quarantine medical claim');
+      }
+
+      const rssXml = buildRssFeedXml([{ ...validPost, isAutomated: true }]);
+      if (!rssXml.includes('<rss version="2.0"') || !rssXml.includes(validPost.slug)) {
+        throw new Error('Generated RSS XML missing post entry');
+      }
+
+      if (!AdminAccess.can('CONTENT_MANAGER', 'blog-automation') || AdminAccess.can('CUSTOMER', 'blog-automation')) {
+        throw new Error('Auto Blog Engine RBAC permissions misconfigured');
+      }
+    });
+
     const passedCount = results.filter((r) => r.passed).length;
     const failedCount = results.filter((r) => !r.passed).length;
 

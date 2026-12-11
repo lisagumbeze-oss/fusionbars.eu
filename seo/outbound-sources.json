@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "label": "ISO/IEC 17025 testing and calibration laboratories",
+      "url": "https://www.iso.org/ISO-IEC-17025-testing-and-calibration-laboratories.html",
+      "topic": "laboratory testing standard"
+    },
+    {
+      "label": "International Cocoa Organization",
+      "url": "https://www.icco.org/",
+      "topic": "cacao and cocoa standards"
+    },
+    {
+      "label": "EU food information to consumers legislation",
+      "url": "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation_en",
+      "topic": "European food labelling rules"
+    },
+    {
+      "label": "Wikipedia overview of couverture chocolate",
+      "url": "https://en.wikipedia.org/wiki/Couverture_chocolate",
+      "topic": "couverture chocolate"
+    },
+    {
+      "label": "Wikipedia overview of cocoa butter",
+      "url": "https://en.wikipedia.org/wiki/Cocoa_butter",
+      "topic": "cocoa butter"
+    }
+  ]
+}

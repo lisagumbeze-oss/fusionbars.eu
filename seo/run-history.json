@@ -1,0 +1,26 @@
+[
+  {
+    "runId": "gen_1796956245719",
+    "action": "generate",
+    "timestamp": "2026-12-11T02:30:45.719Z",
+    "dryRun": true,
+    "postsPublished": [],
+    "postsQuarantined": [],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "plan_1796956241692",
+    "action": "plan",
+    "timestamp": "2026-12-11T02:30:41.692Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  }
+]

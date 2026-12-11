@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "postsPerWeek": 3,
+  "publishDays": ["Monday", "Wednesday", "Friday"],
+  "publishTime": "09:00",
+  "timezone": "Europe/Amsterdam",
+  "generateLeadDays": 2,
+  "requireApproval": false,
+  "minWords": 900,
+  "maxWords": 2000,
+  "languages": ["en"],
+  "author": {
+    "name": "Fusion Mushroom Bars EU",
+    "role": "Shop desk",
+    "url": "/en/about#shop-desk"
+  },
+  "llmProvider": "gemini",
+  "llmModel": "gemini-2.5-flash",
+  "imageProvider": "gemini",
+  "imageModel": "imagen-3.0-generate-002",
+  "searchProvider": "none",
+  "maxPostsPerRun": 1,
+  "weeklyTokenCap": 150000,
+  "weeklyImageCap": 9,
+  "weeklyCostCapUsd": 15,
+  "refreshAfterDays": 270,
+  "aiDisclosure": false,
+  "weeklyMix": ["commercial", "informational", "guide"],
+  "editorialStandardsUrl": "/en/about"
+}

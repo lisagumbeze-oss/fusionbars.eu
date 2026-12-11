@@ -1,0 +1,69 @@
+{
+  "brandName": "Fusion Mushroom Bars EU",
+  "domain": "https://fusionbars.eu",
+  "email": "sales@fusionbars.eu",
+  "addresses": {
+    "store": "Avinguda Alcora 412, 12006 Castelló de la Plana, Castelló, Spain",
+    "ukBranch": "519 Beverley Dr, Stoke-on-Trent ST2 0QB, UK"
+  },
+  "pricing": {
+    "currencies": ["EUR", "GBP"],
+    "singleBarEUR": "€20.00",
+    "singleBarGBP": "£17.50",
+    "tastingBox10EUR": "€150.00",
+    "tastingBox10GBP": "£128.00",
+    "wholesaleTiers": [
+      { "name": "Retail", "minQty": 1, "maxQty": 9, "discountPercent": 0 },
+      { "name": "Bulk 1", "minQty": 10, "maxQty": 49, "discountPercent": 5 },
+      { "name": "Bulk 2", "minQty": 50, "maxQty": 99, "discountPercent": 10 },
+      { "name": "Bulk 3", "minQty": 100, "maxQty": null, "discountPercent": 15 }
+    ],
+    "countAcrossVariants": true,
+    "stockPolicy": "Open unlimited stock without public stock caps or approval gates",
+    "allowCouponStacking": false
+  },
+  "payments": {
+    "methods": ["SEPA / IBAN bank transfer", "Bitcoin (BTC)", "Ethereum (ETH)", "Bitcoin Cash (BCH)"],
+    "bankTransferMinEUR": "€100.00",
+    "bankTransferMinGBP": "£100.00",
+    "cryptoDiscountPercent": 10,
+    "cryptoAppliesTo": "Merchandise subtotal only; shipping is not discounted",
+    "cardsCollected": false
+  },
+  "shipping": {
+    "standardEUR": "€15.00",
+    "standardGBP": "£13.00",
+    "expressEUR": "€20.00",
+    "expressGBP": "£17.50",
+    "freeStandardThresholdEUR": "€300.00",
+    "freeStandardThresholdGBP": "£260.00",
+    "hubs": ["NL (Netherlands)", "ES (Spain)", "DE (Germany)", "FR (France)"],
+    "hubRoutingCode": {
+      "NL": ["NL", "BE", "LU", "GB", "IE", "DK", "SE", "NO", "FI", "IS", "EE", "LV", "LT"],
+      "DE": ["DE", "AT", "CH", "PL", "CZ", "SK", "HU", "SI", "HR", "RO", "BG", "LI"],
+      "ES": ["ES", "PT", "IT", "GR", "CY", "MT", "AD", "SM", "VA", "GI"],
+      "FR": ["FR", "MC"]
+    },
+    "packaging": "Plain, unmarked, temperature-regulated cartons with generic sender details",
+    "excludedRegions": ["United States", "Canada", "countries outside the European checkout list"]
+  },
+  "returns": {
+    "reportWindowDays": 7,
+    "eligible": "Damaged, defective, or incorrect unopened items (pre-approval required via sales@fusionbars.eu)",
+    "refundProcessingBusinessDays": "5 to 7 business days after payment confirmation"
+  },
+  "productionStandards": {
+    "baseIngredients": "Belgian couverture chocolate and cocoa butter without palm oil or synthetic stabilisers; vegan fruit pectin in gummies",
+    "ateliers": "Finished in European ateliers in Barcelona and Amsterdam",
+    "qualityStandards": ["European GMP practice", "ISO/IEC 17025 laboratory batch checks"],
+    "claimsPolicy": "Confectionery only. Zero medical, therapeutic, vitamin/mineral panel, daily dose, or curing claims."
+  },
+  "catalogImages": {
+    "chocolateBar": "/images/products/chocolate-bar.png",
+    "almondCrush": "/images/products/almond-crush.png",
+    "birthdayCake": "/images/products/birthday-cake.webp",
+    "gummies": "/images/products/berry-citrus-gummies.jpg",
+    "tastingBox": "/images/products/fusion-100-bars-boutique-box.png",
+    "heroSplash": "/images/campaign/fusion-bars-splash.png"
+  }
+}

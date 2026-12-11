@@ -1,0 +1,614 @@
+[
+  {
+    "week": 1,
+    "date": "2026-12-14",
+    "topicId": "topic-fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "fusion bars",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/shop",
+    "status": "scheduled",
+    "url": "/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop renders and tracks properly"
+    ]
+  },
+  {
+    "week": 1,
+    "date": "2026-12-16",
+    "topicId": "topic-how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Fusion Bars Parcels in Europe",
+    "primaryKeyword": "fusion bars",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/shop",
+    "status": "scheduled",
+    "url": "/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop renders and tracks properly"
+    ]
+  },
+  {
+    "week": 1,
+    "date": "2026-12-18",
+    "topicId": "topic-fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+    "topic": "Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "fusion bars",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/shop",
+    "status": "scheduled",
+    "url": "/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop renders and tracks properly"
+    ]
+  },
+  {
+    "week": 2,
+    "date": "2026-12-21",
+    "topicId": "topic-fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Fusion Bar Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "fusion bar",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 2,
+    "date": "2026-12-23",
+    "topicId": "topic-how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Fusion Bar Parcels in Europe",
+    "primaryKeyword": "fusion bar",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 2,
+    "date": "2026-12-25",
+    "topicId": "topic-fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+    "topic": "Fusion Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "fusion bar",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 3,
+    "date": "2026-12-28",
+    "topicId": "topic-fusion-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Fusion Chocolate Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "fusion chocolate",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/fusion-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 3,
+    "date": "2026-12-30",
+    "topicId": "topic-how-to-store-order-inspect-fusion-chocolate-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Fusion Chocolate Parcels in Europe",
+    "primaryKeyword": "fusion chocolate",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-fusion-chocolate-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-chocolate-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 3,
+    "date": "2027-01-01",
+    "topicId": "topic-fusion-chocolate-formats-compared-single-bars-gummies-10-bar-box",
+    "topic": "Fusion Chocolate Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "fusion chocolate",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/fusion-chocolate-formats-compared-single-bars-gummies-10-bar-box",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-chocolate-formats-compared-single-bars-gummies-10-bar-box",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 4,
+    "date": "2027-01-04",
+    "topicId": "topic-fusion-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Fusion Chocolate Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "fusion chocolate bars",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/wholesale",
+    "status": "queued",
+    "url": "/en/news/fusion-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/wholesale renders and tracks properly"
+    ]
+  },
+  {
+    "week": 4,
+    "date": "2027-01-06",
+    "topicId": "topic-how-to-store-order-inspect-fusion-chocolate-bars-parcels-in-euro",
+    "topic": "How to Store, Order & Inspect Fusion Chocolate Bars Parcels in Europe",
+    "primaryKeyword": "fusion chocolate bars",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/wholesale",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-fusion-chocolate-bars-parcels-in-euro",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-chocolate-bars-parcels-in-euro",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/wholesale renders and tracks properly"
+    ]
+  },
+  {
+    "week": 4,
+    "date": "2027-01-08",
+    "topicId": "topic-fusion-chocolate-bars-formats-compared-single-bars-gummies-10-ba",
+    "topic": "Fusion Chocolate Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "fusion chocolate bars",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/wholesale",
+    "status": "queued",
+    "url": "/en/news/fusion-chocolate-bars-formats-compared-single-bars-gummies-10-ba",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-chocolate-bars-formats-compared-single-bars-gummies-10-ba",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/wholesale renders and tracks properly"
+    ]
+  },
+  {
+    "week": 5,
+    "date": "2027-01-11",
+    "topicId": "topic-fusion-chocolates-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Fusion Chocolates Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "fusion chocolates",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/fusion-chocolates-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-chocolates-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 5,
+    "date": "2027-01-13",
+    "topicId": "topic-how-to-store-order-inspect-fusion-chocolates-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Fusion Chocolates Parcels in Europe",
+    "primaryKeyword": "fusion chocolates",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-fusion-chocolates-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-chocolates-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 5,
+    "date": "2027-01-15",
+    "topicId": "topic-fusion-chocolates-formats-compared-single-bars-gummies-10-bar-bo",
+    "topic": "Fusion Chocolates Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "fusion chocolates",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/fusion-chocolates-formats-compared-single-bars-gummies-10-bar-bo",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/fusion-chocolates-formats-compared-single-bars-gummies-10-bar-bo",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 6,
+    "date": "2027-01-18",
+    "topicId": "topic-chocolate-fusion-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Chocolate Fusion Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "chocolate fusion",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/chocolate-fusion-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/chocolate-fusion-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 6,
+    "date": "2027-01-20",
+    "topicId": "topic-how-to-store-order-inspect-chocolate-fusion-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Chocolate Fusion Parcels in Europe",
+    "primaryKeyword": "chocolate fusion",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-chocolate-fusion-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-chocolate-fusion-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 6,
+    "date": "2027-01-22",
+    "topicId": "topic-chocolate-fusion-formats-compared-single-bars-gummies-10-bar-box",
+    "topic": "Chocolate Fusion Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "chocolate fusion",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/chocolate-fusion-formats-compared-single-bars-gummies-10-bar-box",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/chocolate-fusion-formats-compared-single-bars-gummies-10-bar-box",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 7,
+    "date": "2027-01-25",
+    "topicId": "topic-artisan-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Artisan Chocolate Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "artisan chocolate",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/artisan-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/artisan-chocolate-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 7,
+    "date": "2027-01-27",
+    "topicId": "topic-how-to-store-order-inspect-artisan-chocolate-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Artisan Chocolate Parcels in Europe",
+    "primaryKeyword": "artisan chocolate",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-artisan-chocolate-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-artisan-chocolate-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 7,
+    "date": "2027-01-29",
+    "topicId": "topic-artisan-chocolate-formats-compared-single-bars-gummies-10-bar-bo",
+    "topic": "Artisan Chocolate Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "artisan chocolate",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=artisan-chocolate-bars",
+    "status": "queued",
+    "url": "/en/news/artisan-chocolate-formats-compared-single-bars-gummies-10-bar-bo",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/artisan-chocolate-formats-compared-single-bars-gummies-10-bar-bo",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=artisan-chocolate-bars renders and tracks properly"
+    ]
+  },
+  {
+    "week": 8,
+    "date": "2027-02-01",
+    "topicId": "topic-craft-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Craft Chocolate Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "craft chocolate bars",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/shop?category=bundles-collections",
+    "status": "queued",
+    "url": "/en/news/craft-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/craft-chocolate-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=bundles-collections renders and tracks properly"
+    ]
+  },
+  {
+    "week": 8,
+    "date": "2027-02-03",
+    "topicId": "topic-how-to-store-order-inspect-craft-chocolate-bars-parcels-in-europ",
+    "topic": "How to Store, Order & Inspect Craft Chocolate Bars Parcels in Europe",
+    "primaryKeyword": "craft chocolate bars",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=bundles-collections",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-craft-chocolate-bars-parcels-in-europ",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-craft-chocolate-bars-parcels-in-europ",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=bundles-collections renders and tracks properly"
+    ]
+  },
+  {
+    "week": 8,
+    "date": "2027-02-05",
+    "topicId": "topic-craft-chocolate-bars-formats-compared-single-bars-gummies-10-bar",
+    "topic": "Craft Chocolate Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "craft chocolate bars",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/shop?category=bundles-collections",
+    "status": "queued",
+    "url": "/en/news/craft-chocolate-bars-formats-compared-single-bars-gummies-10-bar",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/craft-chocolate-bars-formats-compared-single-bars-gummies-10-bar",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/shop?category=bundles-collections renders and tracks properly"
+    ]
+  },
+  {
+    "week": 9,
+    "date": "2027-02-08",
+    "topicId": "topic-mushroom-bar-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Mushroom Bar Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "mushroom bar",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/mushroom-bar-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/mushroom-bar-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 9,
+    "date": "2027-02-10",
+    "topicId": "topic-how-to-store-order-inspect-mushroom-bar-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Mushroom Bar Parcels in Europe",
+    "primaryKeyword": "mushroom bar",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-mushroom-bar-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-mushroom-bar-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 9,
+    "date": "2027-02-12",
+    "topicId": "topic-mushroom-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+    "topic": "Mushroom Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "mushroom bar",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
+    "status": "queued",
+    "url": "/en/news/mushroom-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/mushroom-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/products/fusion-artisan-mushroom-chocolate-bar renders and tracks properly"
+    ]
+  },
+  {
+    "week": 10,
+    "date": "2027-02-15",
+    "topicId": "topic-mushroom-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Mushroom Bars Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "mushroom bars",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/mushroom-bars-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/mushroom-bars-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 10,
+    "date": "2027-02-17",
+    "topicId": "topic-how-to-store-order-inspect-mushroom-bars-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Mushroom Bars Parcels in Europe",
+    "primaryKeyword": "mushroom bars",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-mushroom-bars-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-mushroom-bars-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 10,
+    "date": "2027-02-19",
+    "topicId": "topic-mushroom-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+    "topic": "Mushroom Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "mushroom bars",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/mushroom-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/mushroom-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 11,
+    "date": "2027-02-22",
+    "topicId": "topic-mushrooms-bar-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Mushrooms Bar Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "mushrooms bar",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/mushrooms-bar-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/mushrooms-bar-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 11,
+    "date": "2027-02-24",
+    "topicId": "topic-how-to-store-order-inspect-mushrooms-bar-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Mushrooms Bar Parcels in Europe",
+    "primaryKeyword": "mushrooms bar",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-mushrooms-bar-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-mushrooms-bar-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 11,
+    "date": "2027-02-26",
+    "topicId": "topic-mushrooms-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+    "topic": "Mushrooms Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "mushrooms bar",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/mushrooms-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/mushrooms-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 12,
+    "date": "2027-03-01",
+    "topicId": "topic-bar-mushroom-buying-guide-pricing-flavours-hub-dispatch",
+    "topic": "Bar Mushroom Buying Guide: Pricing, Flavours & Hub Dispatch",
+    "primaryKeyword": "bar mushroom",
+    "contentType": "buying-guide",
+    "intent": "commercial",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/bar-mushroom-buying-guide-pricing-flavours-hub-dispatch",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/bar-mushroom-buying-guide-pricing-flavours-hub-dispatch",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 12,
+    "date": "2027-03-03",
+    "topicId": "topic-how-to-store-order-inspect-bar-mushroom-parcels-in-europe",
+    "topic": "How to Store, Order & Inspect Bar Mushroom Parcels in Europe",
+    "primaryKeyword": "bar mushroom",
+    "contentType": "how-to",
+    "intent": "informational",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/how-to-store-order-inspect-bar-mushroom-parcels-in-europe",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-bar-mushroom-parcels-in-europe",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  },
+  {
+    "week": 12,
+    "date": "2027-03-05",
+    "topicId": "topic-bar-mushroom-formats-compared-single-bars-gummies-10-bar-boxes",
+    "topic": "Bar Mushroom Formats Compared: Single Bars, Gummies & 10-Bar Boxes",
+    "primaryKeyword": "bar mushroom",
+    "contentType": "comparison",
+    "intent": "informational",
+    "targetPage": "/en/compare",
+    "status": "queued",
+    "url": "/en/news/bar-mushroom-formats-compared-single-bars-gummies-10-bar-boxes",
+    "promotionChecklist": [
+      "Verify live URL https://fusionbars.eu/en/news/bar-mushroom-formats-compared-single-bars-gummies-10-bar-boxes",
+      "Share 2-sentence takeaway with link in customer email digest / WhatsApp channel",
+      "Cross-check link to /en/compare renders and tracks properly"
+    ]
+  }
+]
