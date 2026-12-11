@@ -8,6 +8,7 @@ Fusion Mushroom Bars EU sells confectionery. Product pages are the published des
 ## Key pages
 - https://fusionbars.eu/en : Homepage
 - https://fusionbars.eu/en/shop : Catalogue
+- https://fusionbars.eu/en/wholesale : Wholesale and bulk tier ordering
 - https://fusionbars.eu/en/about : How the bars are made and where parcels leave
 - https://fusionbars.eu/en/faq : Ordering, payment, and dispatch
 - https://fusionbars.eu/en/shipping : Shipping, delivery, and returns
@@ -32,6 +33,7 @@ Product URLs use https://fusionbars.eu/en/products/{slug}. English is the indexa
 - Bank transfer is offered from €100, or £100 when prices are shown in pounds.
 - Bitcoin, Ethereum, and Bitcoin Cash take 10% off the merchandise subtotal. Shipping is not discounted.
 - Standard shipping is free once merchandise reaches €300, or £260 in pounds.
+- Wholesale quantity tiers apply automatically without account approval: 10–49 units save 5%, 50–99 units save 10%, and 100+ units save 15% (mixed flavors across a product combine toward tiers, open unlimited stock).
 - Parcels leave from hubs in the Netherlands, Spain, Germany, and France.
 - Support: sales@fusionbars.eu
 - Store address: Avinguda Alcora 412, 12006 Castelló de la Plana, Castelló, Spain

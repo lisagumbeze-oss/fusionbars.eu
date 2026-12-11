@@ -43,6 +43,13 @@ export function siteGraphJsonLd() {
         url: SITE_ORIGIN,
         email: 'sales@fusionbars.eu',
         logo: absoluteAssetUrl('/images/brand/fusion-logo.jpg'),
+        contactPoint: {
+          '@type': 'ContactPoint',
+          email: 'sales@fusionbars.eu',
+          contactType: 'customer support',
+          areaServed: 'Europe',
+          availableLanguage: ['en', 'de', 'fr', 'es', 'it', 'nl'],
+        },
         address: [
           {
             '@type': 'PostalAddress',
@@ -82,6 +89,7 @@ export function articleJsonLd(post: { title: string; summary: string; date: stri
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.summary,
+    image: absoluteAssetUrl('/opengraph-image'),
     ...(published ? { datePublished: published, dateModified: published } : {}),
     inLanguage: 'en',
     author: {
@@ -92,5 +100,90 @@ export function articleJsonLd(post: { title: string; summary: string; date: stri
     },
     publisher: { '@id': `${SITE_ORIGIN}/#organization` },
     mainEntityOfPage: indexableUrl(`/en/news/${post.slug}`),
+  };
+}
+
+export function collectionPageJsonLd(input: {
+  name: string;
+  description: string;
+  path: string;
+  items: Array<{ name: string; url: string; image?: string }>;
+}) {
+  const pageUrl = indexableUrl(input.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#collection`,
+    url: pageUrl,
+    name: input.name,
+    description: input.description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        url: item.url,
+        name: item.name,
+        ...(item.image ? { image: absoluteAssetUrl(item.image) } : {}),
+      })),
+    },
+  };
+}
+
+export function aboutPageJsonLd() {
+  const pageUrl = indexableUrl('/en/about');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${pageUrl}#aboutpage`,
+    url: pageUrl,
+    name: `About ${SITE_NAME}`,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    mainEntity: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function contactPageJsonLd() {
+  const pageUrl = indexableUrl('/en/contact');
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': `${pageUrl}#contactpage`,
+    url: pageUrl,
+    name: `Customer Support | ${SITE_NAME}`,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
+    mainEntity: { '@id': `${SITE_ORIGIN}/#organization` },
+  };
+}
+
+export function merchantShippingDetailsJsonLd(priceMinorEUR: number) {
+  const isFreeStandard = priceMinorEUR >= 30000;
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: isFreeStandard ? '0.00' : '15.00',
+      currency: 'EUR',
+    },
+    shippingDestination: {
+      '@type': 'DefinedRegion',
+      addressCountry: ['NL', 'DE', 'ES', 'FR', 'BE', 'IT', 'PT', 'AT', 'IE', 'GB', 'SE', 'DK', 'PL'],
+    },
+  };
+}
+
+export function merchantReturnPolicyJsonLd() {
+  return {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: ['NL', 'DE', 'ES', 'FR', 'BE', 'IT', 'PT', 'AT', 'IE', 'GB'],
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 7,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/ReturnShippingFees',
   };
 }

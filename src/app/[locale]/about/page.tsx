@@ -6,7 +6,7 @@ import { AdminOverrides } from '@/domain/admin/AdminOverrides';
 import { LocaleCode } from '@/types';
 import JsonLd from '@/components/seo/JsonLd';
 import { publicPageMetadata } from '@/lib/page-metadata';
-import { breadcrumbList } from '@/lib/structured-data';
+import { aboutPageJsonLd, breadcrumbList } from '@/lib/structured-data';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import { GOOGLE_BUSINESS_PROFILE, SHOP_DESK, mapsSearchUrl } from '@/domain/content/public-trust';
 import { STORE_ADDRESS_LINE, UK_BRANCH_OFFICE_LINE } from '@/lib/store-address';
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
     path: `/${resolved.locale}/about`,
     title: 'About Us | Fusion Mushroom Bars EU',
     description:
-      'About Fusion Mushroom Bars EU. How to buy craft chocolate bars in France, what artisan chocolate costs in the United Kingdom, and discreet dispatch from the Netherlands, Spain, Germany, and France.',
+      'About Fusion Mushroom Bars EU: Belgian couverture chocolate bars, European GMP & ISO 17025 standards, and discreet dispatch from NL, ES, DE, and FR.',
   });
 }
 
@@ -57,6 +57,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   return (
     <div className="pb-16">
       <JsonLd data={breadcrumbList([{ name: 'Home', path: '/en' }, { name: 'About', path: '/en/about' }])} />
+      <JsonLd data={aboutPageJsonLd()} />
       <section className="border-b border-[#E5E3DD]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#5C5852]">

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import ContactDesk from './ContactDesk';
 import JsonLd from '@/components/seo/JsonLd';
 import { publicPageMetadata } from '@/lib/page-metadata';
-import { breadcrumbList } from '@/lib/structured-data';
+import { breadcrumbList, contactPageJsonLd } from '@/lib/structured-data';
 
 interface ContactPageProps {
   params: Promise<{ locale: string }> | { locale: string };
@@ -23,6 +23,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbList([{ name: 'Home', path: '/en' }, { name: 'Customer Support', path: '/en/contact' }])} />
+      <JsonLd data={contactPageJsonLd()} />
       <ContactDesk />
     </>
   );

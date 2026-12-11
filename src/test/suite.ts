@@ -7398,6 +7398,65 @@ export class DomainTestSuite {
       if (!validParsed.success) throw new Error('Valid wholesale inquiry failed schema validation');
     });
 
+    await run('SEO & GEO Technical Guard', 'AI retrieval bots in robots.txt, manifest, valid hreflang, and JSON-LD builders', async () => {
+      const { default: robots } = await import('@/app/robots');
+      const robotsCfg = robots();
+      const rules = Array.isArray(robotsCfg.rules) ? robotsCfg.rules : [robotsCfg.rules];
+      const agents = new Set(rules.map((r) => String(r.userAgent)));
+      for (const expectedAgent of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', '*']) {
+        if (!agents.has(expectedAgent)) {
+          throw new Error(`robots.txt missing rule for ${expectedAgent}`);
+        }
+      }
+      if (robotsCfg.sitemap !== 'https://fusionbars.eu/sitemap.xml') {
+        throw new Error(`Unexpected sitemap in robots.txt: ${robotsCfg.sitemap}`);
+      }
+
+      const { default: manifest } = await import('@/app/manifest');
+      const webManifest = manifest();
+      if (!webManifest.name || webManifest.start_url !== '/en' || !webManifest.icons?.length) {
+        throw new Error('Manifest missing name, /en start_url, or icons');
+      }
+
+      const privacyMeta = publicPageMetadata({
+        locale: 'en',
+        path: '/en/privacy',
+        title: 'Privacy | Fusion Mushroom Bars EU',
+        description: 'Privacy notice for Fusion Mushroom Bars EU.',
+      });
+      const privacyLanguages = privacyMeta.alternates?.languages as Record<string, string> | undefined;
+      if (!privacyLanguages || !privacyLanguages['x-default'] || !privacyLanguages.de || !privacyLanguages.fr || !privacyLanguages.nl) {
+        throw new Error('Multi-locale storefront legal page missing reciprocal hreflang languages');
+      }
+
+      const { buildWholesaleMetadata } = await import('@/lib/wholesale-metadata');
+      const wholesaleMeta = buildWholesaleMetadata('en');
+      const wholesaleLanguages = wholesaleMeta.alternates?.languages as Record<string, string> | undefined;
+      if (!wholesaleLanguages?.en || !wholesaleLanguages['x-default'] || wholesaleLanguages.de) {
+        throw new Error('Wholesale hreflang must only reference indexable canonical en + x-default');
+      }
+
+      const { aboutPageJsonLd, collectionPageJsonLd, contactPageJsonLd } = await import('@/lib/structured-data');
+      const collection = collectionPageJsonLd({
+        name: 'Shop',
+        description: 'European collection',
+        path: '/en/shop',
+        items: [{ name: 'Bar A', url: 'https://fusionbars.eu/en/products/bar-a', image: '/images/products/chocolate-bar.png' }],
+      });
+      const about = aboutPageJsonLd();
+      const contact = contactPageJsonLd();
+      const article = articleJsonLd({ title: 'Guide', summary: 'Summary', date: '3 October 2026', slug: 'guide' });
+      if (collection['@type'] !== 'CollectionPage' || collection.mainEntity.numberOfItems !== 1) {
+        throw new Error('CollectionPage schema invalid');
+      }
+      if (about['@type'] !== 'AboutPage' || contact['@type'] !== 'ContactPage') {
+        throw new Error('AboutPage or ContactPage schema invalid');
+      }
+      if (!article.image) {
+        throw new Error('BlogPosting JSON-LD missing image');
+      }
+    });
+
     const passedCount = results.filter((r) => r.passed).length;
     const failedCount = results.filter((r) => !r.passed).length;
 

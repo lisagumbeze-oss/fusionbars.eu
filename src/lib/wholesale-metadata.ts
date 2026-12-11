@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { SUPPORTED_LOCALES } from '@/i18n';
 import { publicPageMetadata } from '@/lib/page-metadata';
-import { SITE_ORIGIN } from '@/lib/search-indexing';
+import { INDEXABLE_LOCALE, SITE_ORIGIN } from '@/lib/search-indexing';
 
 export function buildWholesaleMetadata(locale: string): Metadata {
   const baseMeta = publicPageMetadata({
@@ -12,18 +11,15 @@ export function buildWholesaleMetadata(locale: string): Metadata {
       'Order Fusion Mushroom Bars in bulk across Europe. Automatic 5% to 15% tier discounts from 10+ units with discreet dispatch from NL, ES, DE, and FR hubs.',
   });
 
-  const languages: Record<string, string> = {
-    'x-default': `${SITE_ORIGIN}/en/wholesale`,
-  };
-  for (const loc of SUPPORTED_LOCALES) {
-    languages[loc] = `${SITE_ORIGIN}/${loc}/wholesale`;
-  }
-
+  const canonicalWholesale = `${SITE_ORIGIN}/${INDEXABLE_LOCALE}/wholesale`;
   return {
     ...baseMeta,
     alternates: {
       ...baseMeta.alternates,
-      languages,
+      languages: {
+        en: canonicalWholesale,
+        'x-default': canonicalWholesale,
+      },
     },
   };
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: FaqPageProps): Promise<Metada
     path: `/${resolved.locale}/faq`,
     title: 'FAQs | Fusion Mushroom Bars EU',
     description:
-      'How to buy Fusion Bars in the United Kingdom, where to buy fusion chocolate in Austria, what a mushroom bar costs in Portugal, and how European dispatch works.',
+      'Answers on ordering Fusion Mushroom Bars in Europe: euro and pound prices, bank transfer and crypto payments, returns, and discreet EU dispatch.',
   });
 }
 

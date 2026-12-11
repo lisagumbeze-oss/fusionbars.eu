@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: ShippingPageProps): Promise<M
     path: `/${resolved.locale}/shipping`,
     title: 'Shipping & Returns | Fusion Mushroom Bars EU',
     description:
-      'Where to buy Fusion Bars in the Netherlands, how to buy a mushroom bar in Italy, and what delivery to Germany costs. Parcels leave the Netherlands, Spain, Germany, and France.',
+      'European shipping and returns for Fusion Mushroom Bars EU. Discreet dispatch from NL, ES, DE, and FR hubs, €15 standard, free over €300.',
   });
 }
 

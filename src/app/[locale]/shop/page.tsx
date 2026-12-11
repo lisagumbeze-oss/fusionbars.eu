@@ -10,7 +10,8 @@ import ShopFilters from '@/components/ShopFilters';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
 import JsonLd from '@/components/seo/JsonLd';
 import { publicPageMetadata } from '@/lib/page-metadata';
-import { breadcrumbList } from '@/lib/structured-data';
+import { breadcrumbList, collectionPageJsonLd } from '@/lib/structured-data';
+import { indexableUrl } from '@/lib/search-indexing';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
 import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
@@ -77,6 +78,20 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
           { name: 'Home', path: '/en' },
           { name: 'Shop', path: '/en/shop' },
         ])}
+      />
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: activeCategory ? activeCategory.name : 'European Artisan Collection',
+          description: activeCategory
+            ? activeCategory.description
+            : 'Single-origin Belgian chocolate bars, fruit pectin gummies, botanical vaporizers, and curated tasting boxes.',
+          path: '/en/shop',
+          items: products.map((product) => ({
+            name: product.name,
+            url: indexableUrl(`/en/products/${product.slug}`),
+            image: product.primaryImage,
+          })),
+        })}
       />
       {/* Breadcrumb & Title */}
       <div className="motion-rise border-b border-[#E5E3DD] pb-6 space-y-2">

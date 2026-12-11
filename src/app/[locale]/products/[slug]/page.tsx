@@ -9,9 +9,14 @@ import ProductDetailClient from './ProductDetailClient';
 import ProductCard from '@/components/ProductCard';
 import { LocaleCode } from '@/types';
 import type { Metadata } from 'next';
-import { INDEXABLE_LOCALE, indexableUrl, indexingRobots, offerAvailability } from '@/lib/search-indexing';
+import { INDEXABLE_LOCALE, SITE_ORIGIN, indexableUrl, indexingRobots, offerAvailability } from '@/lib/search-indexing';
 import JsonLd from '@/components/seo/JsonLd';
-import { absoluteAssetUrl, breadcrumbList } from '@/lib/structured-data';
+import {
+  absoluteAssetUrl,
+  breadcrumbList,
+  merchantReturnPolicyJsonLd,
+  merchantShippingDetailsJsonLd,
+} from '@/lib/structured-data';
 import { journalLinksForCategory } from '@/lib/page-link-index';
 
 interface ProductDetailPageProps {
@@ -85,6 +90,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     ? tierOffers.reduce((min, t) => Math.min(min, t.unitPriceMinor), baseEurMinor)
     : baseEurMinor;
 
+  const shippingDetails = merchantShippingDetailsJsonLd(baseEurMinor);
+  const returnPolicy = merchantReturnPolicyJsonLd();
+  const seller = { '@id': `${SITE_ORIGIN}/#organization` };
+
   const offersJsonLd = baseEurMinor > 0
     ? tierOffers.length > 1
       ? {
@@ -95,6 +104,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           offerCount: tierOffers.length,
           availability: offerAvailability('IN_STOCK'),
           url: canonical,
+          seller,
+          shippingDetails,
+          hasMerchantReturnPolicy: returnPolicy,
           offers: tierOffers.map((tier) => ({
             '@type': 'Offer',
             name: `${tier.name} (${tier.maxQty ? `${tier.minQty}-${tier.maxQty}` : `${tier.minQty}+`} units)`,
@@ -102,6 +114,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             price: (tier.unitPriceMinor / 100).toFixed(2),
             availability: offerAvailability('IN_STOCK'),
             url: canonical,
+            seller,
+            shippingDetails: merchantShippingDetailsJsonLd(tier.unitPriceMinor * tier.minQty),
+            hasMerchantReturnPolicy: returnPolicy,
             eligibleQuantity: {
               '@type': 'QuantitativeValue',
               minValue: tier.minQty,
@@ -115,6 +130,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
           price: (baseEurMinor / 100).toFixed(2),
           availability: offerAvailability('IN_STOCK'),
           url: canonical,
+          seller,
+          shippingDetails,
+          hasMerchantReturnPolicy: returnPolicy,
         }
     : null;
 

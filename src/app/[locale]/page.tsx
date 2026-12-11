@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
     path: `/${resolved.locale}`,
     title: 'Fusion Mushroom Bars EU | European Artisan Botanical Confections',
     description:
-      'Official European storefront for Fusion Mushroom Bars. How to buy Fusion Bars in the Netherlands, Germany, Italy, France, Spain, and the United Kingdom, with euro prices and discreet dispatch from NL, ES, DE, and FR.',
+      'Official European storefront for Fusion Mushroom Bars. Belgian chocolate bars, fruit gummies, and curator boxes with discreet dispatch from NL, ES, DE, and FR.',
   });
 }
 
