@@ -7,9 +7,10 @@ import Script from 'next/script';
  * The back-to-top control is placed on the opposite side.
  * Offset clears the mobile bottom navigation.
  */
+const DEFAULT_SMARTSUPP_KEY = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
+
 export default function SmartsuppChat() {
-  const key = process.env.NEXT_PUBLIC_SMARTSUPP_KEY?.trim();
-  if (!key) return null;
+  const key = process.env.NEXT_PUBLIC_SMARTSUPP_KEY?.trim() || DEFAULT_SMARTSUPP_KEY;
 
   const bootstrap = `
     var _smartsupp = window._smartsupp || {};
@@ -60,8 +61,16 @@ export default function SmartsuppChat() {
   `;
 
   return (
-    <Script id="smartsupp-chat" strategy="afterInteractive">
-      {bootstrap}
-    </Script>
+    <>
+      <Script id="smartsupp-chat" strategy="afterInteractive">
+        {bootstrap}
+      </Script>
+      <noscript>
+        Powered by{' '}
+        <a href="https://www.smartsupp.com" target="_blank" rel="noopener noreferrer">
+          Smartsupp
+        </a>
+      </noscript>
+    </>
   );
 }
