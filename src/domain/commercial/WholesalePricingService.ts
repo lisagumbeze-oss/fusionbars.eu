@@ -100,7 +100,7 @@ export function defaultWholesaleConfig(): WholesaleConfig {
     allowCouponStacking: false,
     countAcrossVariants: true,
     notificationEmail: 'sales@fusionbars.eu',
-    whatsappNumber: '447447412559',
+    whatsappNumber: '447456046099',
     categoryRules: {},
     productOverrides: {},
   };

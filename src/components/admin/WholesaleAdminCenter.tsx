@@ -207,7 +207,7 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
               disabled={!canWrite}
               value={config.whatsappNumber}
               onChange={(e) => setConfig({ ...config, whatsappNumber: e.target.value })}
-              placeholder="e.g. 447447412559"
+              placeholder="e.g. 447456046099"
               className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm font-mono"
             />
           </label>

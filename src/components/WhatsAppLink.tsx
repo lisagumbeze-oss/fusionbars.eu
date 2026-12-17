@@ -1,6 +1,6 @@
 import React from 'react';
 
-const WHATSAPP_URL = 'https://wa.me/447447412559';
+const WHATSAPP_URL = 'https://wa.me/447456046099';
 
 export function whatsAppHref(message?: string): string {
   const text = message?.trim();
