@@ -31,9 +31,11 @@ import { bucketFor, OPERATOR_CONFIGURATION_CHECKLIST } from '@/domain/launch/ope
 import { bicFormat, ibanFormat, receivingAddressFormat } from '@/domain/payments/payment-format';
 import {
   CRYPTO_PAYMENT_DISCOUNT_PERCENT,
+  amountNeededForMinimumOrder,
   calculateCryptoPaymentDiscount,
   isBankTransferAvailable,
   isCryptocurrencyPayment,
+  isMinimumOrderMet,
 } from '@/domain/payments/CryptoPaymentDiscount';
 import { fiatMinorToCryptoAmount, setCryptoPriceLoader } from '@/domain/payments/CryptoAmountQuote';
 import { FileUploadSecurityService } from '@/lib/file-upload-security';
@@ -1045,6 +1047,9 @@ export class DomainTestSuite {
       if (!isBankTransferAvailable(10000) || isBankTransferAvailable(9999)) {
         throw new Error('Bank transfer must be available only from 100.00');
       }
+      if (!isMinimumOrderMet(10000) || isMinimumOrderMet(9999) || amountNeededForMinimumOrder(6500) !== 3500) {
+        throw new Error('Minimum order helper mismatch for 100.00 threshold');
+      }
 
       let sepaRejected = false;
       try {
@@ -1056,10 +1061,48 @@ export class DomainTestSuite {
           paymentMethodCode: 'SEPA_IBAN',
         });
       } catch (error: any) {
-        sepaRejected = /100 and above/.test(error.message || '');
+        sepaRejected = /Minimum order amount is €100\.00/.test(error.message || '');
       }
       if (!sepaRejected) {
-        throw new Error('Orders under 100 must reject bank transfer');
+        throw new Error('Orders under €100.00 must be rejected');
+      }
+
+      let cryptoUnderMinEurRejected = false;
+      try {
+        await createConfiguredOrder({
+          items: [{ variantId: 'var_bar_1', quantity: 4 }],
+          currency: 'EUR',
+          shippingAddress: { ...address, email: `crypto.small.eur.${Date.now()}@fusionbars.eu` },
+          shippingMethodCode: 'STANDARD',
+          paymentMethodCode: 'CRYPTO_BTC',
+        });
+      } catch (error: any) {
+        cryptoUnderMinEurRejected = /Minimum order amount is €100\.00/.test(error.message || '');
+      }
+      if (!cryptoUnderMinEurRejected) {
+        throw new Error('EUR crypto orders under €100.00 must be rejected');
+      }
+
+      let gbpUnderMinRejected = false;
+      try {
+        await createConfiguredOrder({
+          items: [{ variantId: 'var_bar_1', quantity: 5 }], // 5 * £17.50 = £87.50 < £100.00
+          currency: 'GBP',
+          shippingAddress: {
+            ...address,
+            countryCode: 'GB',
+            city: 'London',
+            postalCode: 'SW1A 1AA',
+            email: `crypto.small.gbp.${Date.now()}@fusionbars.eu`,
+          },
+          shippingMethodCode: 'STANDARD',
+          paymentMethodCode: 'CRYPTO_BTC',
+        });
+      } catch (error: any) {
+        gbpUnderMinRejected = /Minimum order amount is £100\.00/.test(error.message || '');
+      }
+      if (!gbpUnderMinRejected) {
+        throw new Error('GBP orders under £100.00 must be rejected');
       }
 
       const sepa = await createConfiguredOrder({

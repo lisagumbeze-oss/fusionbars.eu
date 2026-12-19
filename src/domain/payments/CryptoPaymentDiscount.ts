@@ -9,8 +9,19 @@ export function isCryptocurrencyPayment(paymentMethodCode: string): boolean {
   return paymentMethodCode.startsWith('CRYPTO_');
 }
 
+/** Minimum merchandise subtotal required to place an order (100.00 EUR or 100.00 GBP). */
+export const MINIMUM_ORDER_AMOUNT_MINOR = 10_000;
+
+export function isMinimumOrderMet(merchandiseSubtotalMinor: MinorUnits): boolean {
+  return merchandiseSubtotalMinor >= MINIMUM_ORDER_AMOUNT_MINOR;
+}
+
+export function amountNeededForMinimumOrder(merchandiseSubtotalMinor: MinorUnits): MinorUnits {
+  return Math.max(0, MINIMUM_ORDER_AMOUNT_MINOR - merchandiseSubtotalMinor);
+}
+
 /** Bank transfer is offered only when merchandise is at least 100.00 in the order currency. */
-export const BANK_TRANSFER_MINIMUM_MINOR = 10_000;
+export const BANK_TRANSFER_MINIMUM_MINOR = MINIMUM_ORDER_AMOUNT_MINOR;
 
 export function isBankTransferAvailable(merchandiseSubtotalMinor: MinorUnits): boolean {
   return merchandiseSubtotalMinor >= BANK_TRANSFER_MINIMUM_MINOR;

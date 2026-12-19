@@ -21,10 +21,13 @@ import { listCustomerPaymentMethodsAction, listCheckoutCryptoWalletsAction, subm
 import { CountryRegistry } from '@/domain/countries/CountryRegistry';
 import { ShippingService } from '@/domain/shipping/ShippingService';
 import {
+  MINIMUM_ORDER_AMOUNT_MINOR,
+  amountNeededForMinimumOrder,
   applyCryptoDiscountCopy,
   calculateCryptoPaymentDiscount,
   isBankTransferAvailable,
   isCryptocurrencyPayment,
+  isMinimumOrderMet,
 } from '@/domain/payments/CryptoPaymentDiscount';
 import { getDictionary } from '@/i18n';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
@@ -64,6 +67,8 @@ export default function CheckoutPage() {
   const standardOption = shippingCalculation.methods.find((m) => m.code === 'STANDARD');
   const expressOption = shippingCalculation.methods.find((m) => m.code === 'EXPRESS');
   const dynamicShippingCost = shippingCalculation.selectedMethod.cost;
+  const minimumOrderMet = isMinimumOrderMet(subtotal);
+  const neededForMinimum = amountNeededForMinimumOrder(subtotal);
   const bankTransferAvailable = isBankTransferAvailable(subtotal);
 
   useEffect(() => {
@@ -136,6 +141,11 @@ export default function CheckoutPage() {
     try {
       if (cart.length === 0) {
         throw new Error('Your cart is empty.');
+      }
+      if (!minimumOrderMet) {
+        throw new Error(
+          `Minimum order amount is ${formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}. Add ${formatMoney(neededForMinimum)} more to proceed.`
+        );
       }
 
       const payload = {
@@ -679,7 +689,7 @@ export default function CheckoutPage() {
             <CryptoDiscountNotice locale={locale} compact />
             {!bankTransferAvailable && customerMethods?.some((code) => code.startsWith('CRYPTO_')) && (
               <p className="text-xs text-[#5C5852]">
-                Orders under {formatMoney(10000)} can be paid with cryptocurrency. Bank transfer is available from {formatMoney(10000)}.
+                Bank transfer and checkout require a minimum merchandise subtotal of {formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}.
               </p>
             )}
             <div className="space-y-3 text-xs">
@@ -843,10 +853,20 @@ export default function CheckoutPage() {
               <p>The server recalculates price, discount, and shipping before the order is saved. No card data is stored.</p>
             </div>
 
+            {!minimumOrderMet && (
+              <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+                Minimum order amount is <strong>{formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}</strong>. Add{' '}
+                <strong>{formatMoney(neededForMinimum)}</strong> more to place your order.{' '}
+                <Link href={`/${locale}/shop`} className="font-semibold underline">
+                  Browse shop
+                </Link>
+              </div>
+            )}
+
             <button
               type="submit"
-              disabled={isSubmitting}
-              className="w-full py-4 px-6 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] disabled:opacity-50 text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm cursor-pointer"
+              disabled={isSubmitting || !minimumOrderMet}
+              className="w-full py-4 px-6 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm cursor-pointer"
             >
               {isSubmitting ? (
                 <span>Authorizing Order...</span>

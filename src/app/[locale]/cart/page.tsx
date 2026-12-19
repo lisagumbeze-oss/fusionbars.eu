@@ -7,7 +7,13 @@ import { useCommerce } from '@/context/CommerceContext';
 import { ShoppingBag, Trash2, ArrowRight, ArrowLeft, ShieldCheck, Truck, Plus, Minus, Layers } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
-import { applyCryptoDiscountCopy, calculateCryptoPaymentDiscount } from '@/domain/payments/CryptoPaymentDiscount';
+import {
+  MINIMUM_ORDER_AMOUNT_MINOR,
+  amountNeededForMinimumOrder,
+  applyCryptoDiscountCopy,
+  calculateCryptoPaymentDiscount,
+  isMinimumOrderMet,
+} from '@/domain/payments/CryptoPaymentDiscount';
 
 export default function CartPage() {
   const {
@@ -33,6 +39,8 @@ export default function CartPage() {
   const dict = getDictionary(locale);
   const cryptoDiscount = calculateCryptoPaymentDiscount(subtotal);
   const cryptoTotal = Math.max(0, total - cryptoDiscount);
+  const minimumOrderMet = isMinimumOrderMet(subtotal);
+  const neededForMinimum = amountNeededForMinimumOrder(subtotal);
   const threshold = currency === 'EUR' ? 30000 : 26000;
   const progressPercent = Math.min(100, Math.round((subtotal / threshold) * 100));
 
@@ -308,12 +316,29 @@ export default function CartPage() {
                 <p>Odorless, plain packaging without branding. Shipped from NL, ES, DE, or FR.</p>
               </div>
 
-              <Link
-                href={`/${locale}/checkout`}
-                className="w-full py-3.5 px-4 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm"
-              >
-                Proceed to Checkout &bull; {formatMoney(total)} <ArrowRight className="w-4 h-4" />
-              </Link>
+              {!minimumOrderMet && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900">
+                  Minimum order amount is <strong>{formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}</strong>. Add{' '}
+                  <strong>{formatMoney(neededForMinimum)}</strong> more merchandise to unlock checkout.
+                </div>
+              )}
+
+              {minimumOrderMet ? (
+                <Link
+                  href={`/${locale}/checkout`}
+                  className="w-full py-3.5 px-4 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white font-semibold text-xs flex items-center justify-center gap-2 transition shadow-sm"
+                >
+                  Proceed to Checkout &bull; {formatMoney(total)} <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full py-3.5 px-4 rounded-lg bg-neutral-200 text-neutral-500 font-semibold text-xs flex items-center justify-center gap-2 cursor-not-allowed"
+                >
+                  Minimum Order {formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}
+                </button>
+              )}
             </div>
           </div>
         </div>

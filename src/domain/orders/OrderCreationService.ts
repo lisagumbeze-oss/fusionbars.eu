@@ -29,6 +29,7 @@ import {
   calculateCryptoPaymentDiscount,
   isBankTransferAvailable,
   isCryptocurrencyPayment,
+  isMinimumOrderMet,
 } from '@/domain/payments/CryptoPaymentDiscount';
 import { MoneyEngine } from '@/lib/money';
 import { CommercialConfigurationService } from '@/domain/commercial/CommercialConfigurationService';
@@ -201,6 +202,10 @@ export class OrderCreationService {
     });
 
     const merchandiseAfterCoupons = MoneyEngine.subtract(pricingQuote.subtotal, pricingQuote.discountAmount);
+    if (!isMinimumOrderMet(merchandiseAfterCoupons)) {
+      const minFormatted = currency === 'GBP' ? '£100.00' : '€100.00';
+      throw new Error(`Minimum order amount is ${minFormatted}. Please add more items to proceed.`);
+    }
     if (paymentMethodCode === 'SEPA_IBAN' && !isBankTransferAvailable(merchandiseAfterCoupons)) {
       throw new Error('Bank transfer is available for orders of 100 and above. Please pay with cryptocurrency.');
     }
