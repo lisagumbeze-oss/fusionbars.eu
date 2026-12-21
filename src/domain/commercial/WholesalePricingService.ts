@@ -23,6 +23,24 @@ export interface WholesaleOverrideRule {
   tiers?: WholesaleTierRule[];
 }
 
+export type TierCountingMode = 'wholeCart' | 'perCategory' | 'perProduct';
+
+export interface WholesaleInvoiceSettings {
+  enabled: boolean;
+  legalName: string;
+  vatNumber: string;
+  bankInstructions: string;
+  invoicePrefix: string;
+  nextSequence: number;
+  validityDays: number;
+  paperSize: 'A4' | 'LETTER';
+  showImages: boolean;
+  showSku: boolean;
+  spreadsheetExportEnabled: boolean;
+  emailCopyToStoreDefault: boolean;
+  retentionDays: number;
+}
+
 export interface WholesaleConfig {
   enabled: boolean;
   moq: number;
@@ -30,10 +48,12 @@ export interface WholesaleConfig {
   stackWithSalePrice: boolean;
   allowCouponStacking: boolean;
   countAcrossVariants: boolean;
+  tierCountingMode: TierCountingMode;
   notificationEmail: string;
   whatsappNumber: string;
   categoryRules: Record<string, WholesaleOverrideRule>;
   productOverrides: Record<string, WholesaleOverrideRule>;
+  invoiceSettings: WholesaleInvoiceSettings;
 }
 
 export interface WholesaleProductInput {
@@ -85,24 +105,46 @@ export interface WholesaleLineTotalResult extends WholesaleUnitPriceResult {
 }
 
 export const DEFAULT_WHOLESALE_TIERS: WholesaleTierRule[] = [
-  { id: 'retail', name: 'Retail', minQty: 1, maxQty: 9, discountPercent: 0 },
-  { id: 'bulk-1', name: 'Bulk 1', minQty: 10, maxQty: 49, discountPercent: 5 },
-  { id: 'bulk-2', name: 'Bulk 2', minQty: 50, maxQty: 99, discountPercent: 10 },
-  { id: 'bulk-3', name: 'Bulk 3', minQty: 100, maxQty: null, discountPercent: 15 },
+  { id: 'retail', name: 'Retail', minQty: 1, maxQty: 5, discountPercent: 0 },
+  { id: 'bulk-1', name: 'Bulk 1', minQty: 6, maxQty: 11, discountPercent: 10 },
+  { id: 'bulk-2', name: 'Bulk 2', minQty: 12, maxQty: 24, discountPercent: 15 },
+  { id: 'bulk-3', name: 'Bulk 3', minQty: 25, maxQty: 49, discountPercent: 20 },
+  { id: 'bulk-4', name: 'Bulk 4', minQty: 50, maxQty: 99, discountPercent: 25 },
+  { id: 'bulk-5', name: 'Bulk 5', minQty: 100, maxQty: null, discountPercent: 30 },
 ];
+
+export function defaultWholesaleInvoiceSettings(): WholesaleInvoiceSettings {
+  return {
+    enabled: true,
+    legalName: 'Fusion Mushroom Bars EU',
+    vatNumber: '',
+    bankInstructions: '',
+    invoicePrefix: 'PI',
+    nextSequence: 1001,
+    validityDays: 7,
+    paperSize: 'A4',
+    showImages: true,
+    showSku: true,
+    spreadsheetExportEnabled: true,
+    emailCopyToStoreDefault: false,
+    retentionDays: 90,
+  };
+}
 
 export function defaultWholesaleConfig(): WholesaleConfig {
   return {
     enabled: true,
-    moq: 10,
+    moq: 6,
     tiers: DEFAULT_WHOLESALE_TIERS.map((tier) => ({ ...tier })),
     stackWithSalePrice: false,
     allowCouponStacking: false,
     countAcrossVariants: true,
+    tierCountingMode: 'wholeCart',
     notificationEmail: 'sales@fusionbars.eu',
     whatsappNumber: '447456046099',
     categoryRules: {},
     productOverrides: {},
+    invoiceSettings: defaultWholesaleInvoiceSettings(),
   };
 }
 
@@ -146,6 +188,13 @@ export class WholesalePricingService {
       }))
       .sort((a, b) => a.minQty - b.minQty);
 
+    const inv = partial.invoiceSettings || ({} as Partial<WholesaleInvoiceSettings>);
+    const baseInv = defaultWholesaleInvoiceSettings();
+    const tierCountingMode: TierCountingMode =
+      partial.tierCountingMode === 'perCategory' || partial.tierCountingMode === 'perProduct' || partial.tierCountingMode === 'wholeCart'
+        ? partial.tierCountingMode
+        : base.tierCountingMode;
+
     return {
       enabled: typeof partial.enabled === 'boolean' ? partial.enabled : base.enabled,
       moq,
@@ -153,10 +202,26 @@ export class WholesalePricingService {
       stackWithSalePrice: typeof partial.stackWithSalePrice === 'boolean' ? partial.stackWithSalePrice : base.stackWithSalePrice,
       allowCouponStacking: typeof partial.allowCouponStacking === 'boolean' ? partial.allowCouponStacking : base.allowCouponStacking,
       countAcrossVariants: typeof partial.countAcrossVariants === 'boolean' ? partial.countAcrossVariants : base.countAcrossVariants,
+      tierCountingMode,
       notificationEmail: partial.notificationEmail?.trim() || base.notificationEmail,
       whatsappNumber: (partial.whatsappNumber ?? base.whatsappNumber).replace(/[^\d]/g, ''),
       categoryRules: partial.categoryRules ? cloneConfig({ ...base, categoryRules: partial.categoryRules }).categoryRules : {},
       productOverrides: partial.productOverrides ? cloneConfig({ ...base, productOverrides: partial.productOverrides }).productOverrides : {},
+      invoiceSettings: {
+        enabled: typeof inv.enabled === 'boolean' ? inv.enabled : baseInv.enabled,
+        legalName: inv.legalName?.trim() || baseInv.legalName,
+        vatNumber: (inv.vatNumber ?? baseInv.vatNumber).trim(),
+        bankInstructions: (inv.bankInstructions ?? baseInv.bankInstructions).trim(),
+        invoicePrefix: (inv.invoicePrefix || baseInv.invoicePrefix).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 8) || 'PI',
+        nextSequence: Number.isInteger(inv.nextSequence) && (inv.nextSequence as number) >= 1 ? (inv.nextSequence as number) : baseInv.nextSequence,
+        validityDays: Number.isInteger(inv.validityDays) && (inv.validityDays as number) >= 1 && (inv.validityDays as number) <= 90 ? (inv.validityDays as number) : baseInv.validityDays,
+        paperSize: inv.paperSize === 'LETTER' ? 'LETTER' : 'A4',
+        showImages: typeof inv.showImages === 'boolean' ? inv.showImages : baseInv.showImages,
+        showSku: typeof inv.showSku === 'boolean' ? inv.showSku : baseInv.showSku,
+        spreadsheetExportEnabled: typeof inv.spreadsheetExportEnabled === 'boolean' ? inv.spreadsheetExportEnabled : baseInv.spreadsheetExportEnabled,
+        emailCopyToStoreDefault: typeof inv.emailCopyToStoreDefault === 'boolean' ? inv.emailCopyToStoreDefault : baseInv.emailCopyToStoreDefault,
+        retentionDays: Number.isInteger(inv.retentionDays) && (inv.retentionDays as number) >= 7 ? (inv.retentionDays as number) : baseInv.retentionDays,
+      },
     };
   }
 
@@ -476,5 +541,49 @@ export class WholesalePricingService {
       totals.set(item.productSlug, (totals.get(item.productSlug) || 0) + item.quantity);
     }
     return totals;
+  }
+
+  /**
+   * Computes tier-qualifying quantities according to `tierCountingMode`:
+   * - `wholeCart`: total units across all wholesale-eligible items
+   * - `perCategory`: total units per categorySlug
+   * - `perProduct`: total units per productSlug (or individual line if countAcrossVariants is OFF)
+   */
+  static resolveTierQuantityMap(
+    items: Array<{
+      id?: string;
+      productSlug: string;
+      categorySlug?: string;
+      wholesaleOptOut?: boolean;
+      quantity: number;
+    }>,
+    config: WholesaleConfig = activeConfig
+  ): { totalEligibleUnits: number; getTierQty: (item: { id?: string; productSlug: string; categorySlug?: string; quantity: number }) => number } {
+    const eligibleItems = items.filter((item) =>
+      item.quantity > 0 &&
+      Number.isInteger(item.quantity) &&
+      this.isWholesaleEligible({ slug: item.productSlug, categorySlug: item.categorySlug, wholesaleOptOut: item.wholesaleOptOut }, config)
+    );
+
+    const totalEligibleUnits = eligibleItems.reduce((sum, item) => sum + item.quantity, 0);
+    const byCategory = new Map<string, number>();
+    const byProduct = new Map<string, number>();
+
+    for (const item of eligibleItems) {
+      const cat = item.categorySlug || 'uncategorized';
+      byCategory.set(cat, (byCategory.get(cat) || 0) + item.quantity);
+      byProduct.set(item.productSlug, (byProduct.get(item.productSlug) || 0) + item.quantity);
+    }
+
+    const mode = config.tierCountingMode || 'wholeCart';
+    return {
+      totalEligibleUnits,
+      getTierQty: (item) => {
+        if (mode === 'wholeCart') return totalEligibleUnits || item.quantity;
+        if (mode === 'perCategory') return byCategory.get(item.categorySlug || 'uncategorized') || item.quantity;
+        if (config.countAcrossVariants) return byProduct.get(item.productSlug) || item.quantity;
+        return item.quantity;
+      },
+    };
   }
 }

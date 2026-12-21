@@ -50,6 +50,11 @@ function applyEnvOverrides(config: WholesaleConfig): WholesaleConfig {
   const couponStackEnv = process.env.WHOLESALE_ALLOW_COUPON_STACKING?.trim().toLowerCase();
   if (couponStackEnv === 'true' || couponStackEnv === '1') next.allowCouponStacking = true;
 
+  const countingEnv = process.env.WHOLESALE_TIER_COUNTING_MODE?.trim();
+  if (countingEnv === 'wholeCart' || countingEnv === 'perCategory' || countingEnv === 'perProduct') {
+    next.tierCountingMode = countingEnv;
+  }
+
   return next;
 }
 

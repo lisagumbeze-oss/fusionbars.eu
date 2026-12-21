@@ -59,6 +59,9 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
           <p>
             The newsletter field stores an email address only when you submit it. That submission sends a confirmation to the address you entered and to the support desk.
           </p>
+          <p>
+            When you email or request a wholesale proforma invoice, the contact details and order selection you submit are stored for up to 90 days to issue the invoice, restore your order link, and follow up if you choose to share a copy with our wholesale desk.
+          </p>
         </section>
 
         <section className="space-y-3">

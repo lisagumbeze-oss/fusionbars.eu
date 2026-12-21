@@ -7274,26 +7274,30 @@ export class DomainTestSuite {
         stockLevel: 120,
       };
 
-      // Boundary checks: 1, 9 -> 0%; 10, 49 -> 5%; 50, 99 -> 10%; 100, 120 -> 15%
+      // Boundary checks for 6-tier default ladder (MOQ 6):
+      // 1-5 -> 0% (2000), 6-11 -> 10% (1800), 12-24 -> 15% (1700), 25-49 -> 20% (1600), 50-99 -> 25% (1500), 100+ -> 30% (1400)
       const t1 = WholesalePricingService.getUnitPrice(prod, 1, 'EUR');
-      const t9 = WholesalePricingService.getUnitPrice(prod, 9, 'EUR');
-      const t10 = WholesalePricingService.getUnitPrice(prod, 10, 'EUR');
-      const t49 = WholesalePricingService.getUnitPrice(prod, 49, 'EUR');
+      const t5 = WholesalePricingService.getUnitPrice(prod, 5, 'EUR');
+      const t6 = WholesalePricingService.getUnitPrice(prod, 6, 'EUR');
+      const t11 = WholesalePricingService.getUnitPrice(prod, 11, 'EUR');
+      const t12 = WholesalePricingService.getUnitPrice(prod, 12, 'EUR');
+      const t25 = WholesalePricingService.getUnitPrice(prod, 25, 'EUR');
       const t50 = WholesalePricingService.getUnitPrice(prod, 50, 'EUR');
-      const t99 = WholesalePricingService.getUnitPrice(prod, 99, 'EUR');
       const t100 = WholesalePricingService.getUnitPrice(prod, 100, 'EUR');
-      if (t1.unitPrice !== 2000 || t9.unitPrice !== 2000) throw new Error(`Expected 2000 at qty 1-9, got ${t1.unitPrice}/${t9.unitPrice}`);
-      if (t10.unitPrice !== 1900 || t49.unitPrice !== 1900) throw new Error(`Expected 1900 (5% off) at qty 10-49, got ${t10.unitPrice}/${t49.unitPrice}`);
-      if (t50.unitPrice !== 1800 || t99.unitPrice !== 1800) throw new Error(`Expected 1800 (10% off) at qty 50-99, got ${t50.unitPrice}/${t99.unitPrice}`);
-      if (t100.unitPrice !== 1700) throw new Error(`Expected 1700 (15% off) at qty 100, got ${t100.unitPrice}`);
+      if (t1.unitPrice !== 2000 || t5.unitPrice !== 2000) throw new Error(`Expected 2000 at qty 1-5, got ${t1.unitPrice}/${t5.unitPrice}`);
+      if (t6.unitPrice !== 1800 || t11.unitPrice !== 1800) throw new Error(`Expected 1800 (10% off) at qty 6-11, got ${t6.unitPrice}/${t11.unitPrice}`);
+      if (t12.unitPrice !== 1700) throw new Error(`Expected 1700 (15% off) at qty 12, got ${t12.unitPrice}`);
+      if (t25.unitPrice !== 1600) throw new Error(`Expected 1600 (20% off) at qty 25, got ${t25.unitPrice}`);
+      if (t50.unitPrice !== 1500) throw new Error(`Expected 1500 (25% off) at qty 50, got ${t50.unitPrice}`);
+      if (t100.unitPrice !== 1400) throw new Error(`Expected 1400 (30% off) at qty 100, got ${t100.unitPrice}`);
 
       // getNextTier & getLineTotal
       const next = WholesalePricingService.getNextTier(prod, 45, 'EUR');
-      if (!next || next.unitsNeeded !== 5 || next.potentialDiscountPercent !== 10 || next.potentialUnitPrice !== 1800) {
+      if (!next || next.unitsNeeded !== 5 || next.potentialDiscountPercent !== 25 || next.potentialUnitPrice !== 1500) {
         throw new Error(`getNextTier mismatch at qty 45: ${JSON.stringify(next)}`);
       }
       const line = WholesalePricingService.getLineTotal(prod, 10, 'EUR');
-      if (line.lineTotal !== 19000 || line.savingsTotal !== 1000) {
+      if (line.lineTotal !== 18000 || line.savingsTotal !== 2000) {
         throw new Error(`getLineTotal mismatch at qty 10: ${JSON.stringify(line)}`);
       }
 
@@ -7307,17 +7311,17 @@ export class DomainTestSuite {
       const saleProd = {
         ...prod,
         regularPriceMinor: 2000,
-        salePriceMinor: 1850,
+        salePriceMinor: 1750,
       };
-      const noStackBulk1 = WholesalePricingService.getUnitPrice(saleProd, 10, 'EUR'); // 5% off 2000 = 1900 > 1850 -> 1850
-      const noStackBulk2 = WholesalePricingService.getUnitPrice(saleProd, 50, 'EUR'); // 10% off 2000 = 1800 < 1850 -> 1800
-      if (noStackBulk1.unitPrice !== 1850 || noStackBulk2.unitPrice !== 1800) {
+      const noStackBulk1 = WholesalePricingService.getUnitPrice(saleProd, 6, 'EUR'); // 10% off 2000 = 1800 > 1750 -> 1750
+      const noStackBulk2 = WholesalePricingService.getUnitPrice(saleProd, 12, 'EUR'); // 15% off 2000 = 1700 < 1750 -> 1700
+      if (noStackBulk1.unitPrice !== 1750 || noStackBulk2.unitPrice !== 1700) {
         throw new Error(`Sale price interaction failed (stack OFF): ${noStackBulk1.unitPrice}, ${noStackBulk2.unitPrice}`);
       }
       const stackCfg = WholesalePricingService.normalizeConfig({ stackWithSalePrice: true });
-      const stackBulk1 = WholesalePricingService.getUnitPrice(saleProd, 10, 'EUR', stackCfg); // 5% off 1850 = 1850 - 93 = 1757
-      if (stackBulk1.unitPrice !== 1757) {
-        throw new Error(`Expected stacked sale price 1757, got ${stackBulk1.unitPrice}`);
+      const stackBulk1 = WholesalePricingService.getUnitPrice(saleProd, 6, 'EUR', stackCfg); // 10% off 1750 = 1750 - 175 = 1575
+      if (stackBulk1.unitPrice !== 1575) {
+        throw new Error(`Expected stacked sale price 1575, got ${stackBulk1.unitPrice}`);
       }
 
       // Precedence: product override > category rule > global default, and opt-out
@@ -7368,7 +7372,7 @@ export class DomainTestSuite {
           product: { id: 'p-ws', slug: 'fusion-artisan-mushroom-chocolate-bar', categorySlug: 'artisan-chocolate-bars', status: 'PUBLISHED', availabilityType: 'REGION' },
         },
       ];
-      // 6 + 5 = 11 units across variants of same product -> both lines get 5% off (€19.00 each) -> subtotal 20900
+      // 6 + 5 = 11 units across variants of same product -> both lines get 10% off (€18.00 each) -> subtotal 19800, savings 2200
       const cartCalc = await CartPricingService.calculateCart({
         items: [
           { variantId: 'ws-v1', quantity: 6, unitPrice: 1 } as any,
@@ -7379,18 +7383,28 @@ export class DomainTestSuite {
         coupon: { code: 'WELCOME10', discount: 10, isPercent: true, minSpendEUR: 5000, isActive: true },
         fetchVariantsByIds: async (ids) => wsVariants.filter((v) => ids.includes(v.id)),
       });
-      if (cartCalc.subtotal !== 20900 || cartCalc.wholesaleSavingsTotal !== 1100 || cartCalc.discountAmount !== 0) {
-        throw new Error(`Expected subtotal 20900, savings 1100, coupon discount 0 (stacking OFF), got ${JSON.stringify(cartCalc)}`);
+      if (cartCalc.subtotal !== 19800 || cartCalc.wholesaleSavingsTotal !== 2200 || cartCalc.discountAmount !== 0) {
+        throw new Error(`Expected subtotal 19800, savings 2200, coupon discount 0 (stacking OFF), got ${JSON.stringify(cartCalc)}`);
       }
-      // Verify open stock allows high wholesale quantity (> legacy seeded stockLevel) by default
+      // Verify open stock allows high wholesale quantity (> legacy seeded stockLevel) by default (250 units -> 30% off = €14.00/bar = 350000)
       const openStockCalc = await CartPricingService.calculateCart({
         items: [{ variantId: 'ws-v1', quantity: 250 }],
         currency: 'EUR',
         destinationCountry: 'DE',
         fetchVariantsByIds: async (ids) => wsVariants.filter((v) => ids.includes(v.id)),
       });
-      if (openStockCalc.items[0]?.quantity !== 250 || openStockCalc.subtotal !== 425000) {
-        throw new Error(`Expected open stock qty 250 -> 425000 subtotal, got ${JSON.stringify(openStockCalc)}`);
+      if (openStockCalc.items[0]?.quantity !== 250 || openStockCalc.subtotal !== 350000) {
+        throw new Error(`Expected open stock qty 250 -> 350000 subtotal, got ${JSON.stringify(openStockCalc)}`);
+      }
+      // Verify wholeCart tierCountingMode mixes across distinct products
+      const tierResolver = WholesalePricingService.resolveTierQuantityMap([
+        { id: 'line-a', productSlug: 'bar-a', categorySlug: 'cat-1', quantity: 3 },
+        { id: 'line-b', productSlug: 'bar-b', categorySlug: 'cat-2', quantity: 4 },
+      ]);
+      const qtyA = tierResolver.getTierQty({ id: 'line-a', productSlug: 'bar-a', categorySlug: 'cat-1', quantity: 3 });
+      const qtyB = tierResolver.getTierQty({ id: 'line-b', productSlug: 'bar-b', categorySlug: 'cat-2', quantity: 4 });
+      if (qtyA !== 7 || qtyB !== 7) {
+        throw new Error(`Expected wholeCart tier quantity 7 for both lines, got ${qtyA}/${qtyB}`);
       }
       // Verify opt-in enforceStockLimit still guards finite inventory when requested
       let stockRejected = false;

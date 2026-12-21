@@ -241,16 +241,24 @@ export function CommerceProvider({
   const STANDARD_SHIPPING_EUR = 1500; // €15.00
   const STANDARD_SHIPPING_GBP = 1300; // £13.00
 
-  const aggregatedProductQtys = WholesalePricingService.aggregateProductQuantities(
-    cart.map((it) => ({ productSlug: it.productSlug, quantity: it.quantity })),
+  const tierQtyResolver = WholesalePricingService.resolveTierQuantityMap(
+    cart.map((it) => ({
+      id: it.id,
+      productSlug: it.productSlug,
+      categorySlug: it.categorySlug,
+      quantity: it.quantity,
+    })),
     activeWholesaleConfig
   );
 
   const pricedCart: PricedCartItem[] = cart.map((it) => {
     const retailUnitPrice = currency === 'EUR' ? it.unitPriceEUR : it.unitPriceGBP;
-    const tierQty = activeWholesaleConfig.countAcrossVariants
-      ? (aggregatedProductQtys.get(it.productSlug) || it.quantity)
-      : it.quantity;
+    const tierQty = tierQtyResolver.getTierQty({
+      id: it.id,
+      productSlug: it.productSlug,
+      categorySlug: it.categorySlug,
+      quantity: it.quantity,
+    });
     const productInput = {
       id: it.productId,
       slug: it.productSlug,

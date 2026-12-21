@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Search,
   ShoppingBag,
@@ -12,10 +13,17 @@ import {
   CheckCircle2,
   Truck,
   Sparkles,
+  Download,
+  Mail,
+  FileSpreadsheet,
+  X,
+  ArrowRight,
 } from 'lucide-react';
 import { NormalizedProduct, NormalizedVariant } from '@/types';
 import { useCommerce } from '@/context/CommerceContext';
 import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
+import { isMinimumOrderMet, MINIMUM_ORDER_AMOUNT_MINOR } from '@/domain/payments/CryptoPaymentDiscount';
+import { trackWholesaleEvent } from '@/lib/analytics';
 import { MoneyEngine } from '@/lib/money';
 
 interface BuilderRow {
@@ -30,6 +38,8 @@ interface BulkOrderBuilderProps {
 }
 
 export default function BulkOrderBuilder({ products, categories }: BulkOrderBuilderProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const { currency, locale, wholesaleConfig, addManyToCart, formatMoney } = useCommerce();
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -38,6 +48,35 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
   const [csvText, setCsvText] = useState('');
   const [csvStatus, setCsvStatus] = useState<string | null>(null);
   const [addedBanner, setAddedBanner] = useState<string | null>(null);
+  const [resumedToken, setResumedToken] = useState<string | null>(null);
+
+  // Proforma invoice & buyer details state
+  const [showBuyerDetails, setShowBuyerDetails] = useState(false);
+  const [buyerName, setBuyerName] = useState('');
+  const [buyerCompany, setBuyerCompany] = useState('');
+  const [buyerVatId, setBuyerVatId] = useState('');
+  const [buyerEmail, setBuyerEmail] = useState('');
+  const [buyerPhone, setBuyerPhone] = useState('');
+  const [buyerNote, setBuyerNote] = useState('');
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [csvExportLoading, setCsvExportLoading] = useState(false);
+  const [invoiceStatus, setInvoiceStatus] = useState<string | null>(null);
+  const [invoiceError, setInvoiceError] = useState<string | null>(null);
+
+  // Email modal state
+  const [emailModalOpen, setEmailModalOpen] = useState(false);
+  const [emailRecipient, setEmailRecipient] = useState('');
+  const [emailName, setEmailName] = useState('');
+  const [emailCompany, setEmailCompany] = useState('');
+  const [emailNote, setEmailNote] = useState('');
+  const [emailCopyToStore, setEmailCopyToStore] = useState(
+    Boolean(wholesaleConfig.invoiceSettings?.emailCopyToStoreDefault)
+  );
+  const [emailWebsiteTrap, setEmailWebsiteTrap] = useState('');
+  const [emailSubmitting, setEmailSubmitting] = useState(false);
+  const [emailModalError, setEmailModalError] = useState<string | null>(null);
+  const emailTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const emailInputRef = useRef<HTMLInputElement | null>(null);
 
   const allRows: BuilderRow[] = useMemo(() => {
     const rows: BuilderRow[] = [];
@@ -75,11 +114,73 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
     });
   }, [allRows, search, selectedCategory]);
 
-  const aggregatedProductQtys = useMemo(() => {
+  useEffect(() => {
+    const token = searchParams?.get('invoice');
+    if (!token || resumedToken === token) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`/api/wholesale/invoice/resume?token=${encodeURIComponent(token)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (cancelled || !data?.ok || !Array.isArray(data.lines)) return;
+        const nextQty: Record<string, number> = {};
+        for (const line of data.lines) {
+          if (typeof line?.variantId === 'string' && Number.isInteger(line?.quantity) && line.quantity > 0) {
+            nextQty[line.variantId] = Math.min(line.quantity, 1000000);
+          }
+        }
+        setQuantities(nextQty);
+        if (data.buyer) {
+          if (data.buyer.name) setBuyerName(data.buyer.name);
+          if (data.buyer.company) setBuyerCompany(data.buyer.company);
+          if (data.buyer.vatId) setBuyerVatId(data.buyer.vatId);
+          if (data.buyer.email) {
+            setBuyerEmail(data.buyer.email);
+            setEmailRecipient(data.buyer.email);
+          }
+          if (data.buyer.phone) setBuyerPhone(data.buyer.phone);
+          if (data.buyer.note) setBuyerNote(data.buyer.note);
+        }
+        setResumedToken(token);
+        setAddedBanner('Restored your saved Proforma Invoice selection.');
+        trackWholesaleEvent('invoice_resume', { lineCount: data.lines.length });
+      } catch {
+        // Ignore invalid/expired token silently on load
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [searchParams, resumedToken]);
+
+  useEffect(() => {
+    if (!emailModalOpen) return;
+    const prevFocus = emailTriggerRef.current;
+    const t = setTimeout(() => emailInputRef.current?.focus(), 20);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setEmailModalOpen(false);
+        prevFocus?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [emailModalOpen]);
+
+  const tierQtyMap = useMemo(() => {
     const entries = allRows
-      .map((row) => ({ productSlug: row.product.slug, quantity: quantities[row.key] || 0 }))
+      .map((row) => ({
+        id: row.key,
+        productSlug: row.product.slug,
+        categorySlug: row.product.categorySlug,
+        quantity: quantities[row.key] || 0,
+      }))
       .filter((entry) => entry.quantity > 0);
-    return WholesalePricingService.aggregateProductQuantities(entries, wholesaleConfig);
+    return WholesalePricingService.resolveTierQuantityMap(entries, wholesaleConfig);
   }, [allRows, quantities, wholesaleConfig]);
 
   const setRowQty = (variantId: string, nextRaw: number) => {
@@ -113,9 +214,12 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
       const qty = quantities[row.key] || 0;
       if (qty <= 0) continue;
       const baseRetail = currency === 'EUR' ? row.variant.priceEUR : row.variant.priceGBP;
-      const tierQty = wholesaleConfig.countAcrossVariants
-        ? (aggregatedProductQtys.get(row.product.slug) || qty)
-        : qty;
+      const tierQty = tierQtyMap.getTierQty({
+        id: row.key,
+        productSlug: row.product.slug,
+        categorySlug: row.product.categorySlug,
+        quantity: qty,
+      });
       const unitInfo = WholesalePricingService.getUnitPrice(
         {
           id: row.product.id,
@@ -159,7 +263,7 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
       remainingForFreeShipping: Math.max(0, freeThreshold - netTotal),
       selectedEntries,
     };
-  }, [allRows, quantities, currency, wholesaleConfig, aggregatedProductQtys]);
+  }, [allRows, quantities, currency, wholesaleConfig, tierQtyMap]);
 
   const handleApplyCsv = () => {
     const lines = csvText
@@ -199,8 +303,12 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
     );
   };
 
-  const handleAddAll = () => {
+  const handleAddAll = (goToCheckout = false) => {
     if (!summary.selectedEntries.length) return;
+    if (goToCheckout && !isMinimumOrderMet(summary.netTotal)) {
+      setInvoiceError(`Minimum order for checkout is ${formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}.`);
+      return;
+    }
     addManyToCart(
       summary.selectedEntries.map(({ row, qty }) => ({
         item: {
@@ -219,8 +327,170 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
         quantity: qty,
       }))
     );
+    if (goToCheckout) {
+      if (resumedToken) {
+        trackWholesaleEvent('invoice_to_checkout', { totalUnits: summary.totalUnits, currency });
+      }
+      router.push(`/${locale}/checkout`);
+      return;
+    }
     setAddedBanner(`Added ${summary.totalUnits} units across ${summary.selectedEntries.length} line(s) to your bag.`);
     setTimeout(() => setAddedBanner(null), 4000);
+  };
+
+  const buildInvoicePayload = (overrideBuyer?: Partial<{ name: string; company: string; email: string; note: string }>) => ({
+    currency,
+    locale,
+    items: summary.selectedEntries.map(({ row, qty }) => ({
+      variantId: row.variant.id,
+      quantity: qty,
+    })),
+    buyer: {
+      name: overrideBuyer?.name ?? buyerName,
+      company: overrideBuyer?.company ?? buyerCompany,
+      vatId: buyerVatId,
+      email: overrideBuyer?.email ?? buyerEmail,
+      phone: buyerPhone,
+      note: overrideBuyer?.note ?? buyerNote,
+    },
+  });
+
+  const handleDownloadPdf = async () => {
+    if (summary.totalUnits < wholesaleConfig.moq || pdfLoading) return;
+    setInvoiceError(null);
+    setInvoiceStatus(null);
+    setPdfLoading(true);
+    trackWholesaleEvent('invoice_download_click', {
+      totalUnits: summary.totalUnits,
+      lineCount: summary.selectedEntries.length,
+      currency,
+    });
+    try {
+      const res = await fetch('/api/wholesale/invoice/pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildInvoicePayload()),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || 'Could not generate invoice PDF.');
+      }
+      const blob = await res.blob();
+      const disposition = res.headers.get('Content-Disposition') || '';
+      const match = disposition.match(/filename="?([^"]+)"?/i);
+      const filename = match?.[1] || 'fusionbars-proforma-invoice.pdf';
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      // Fallback for iOS/Safari browsers ignoring download attribute on blob URLs
+      if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
+        window.open(url, '_blank', 'noopener');
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+      setInvoiceStatus(`Proforma invoice ${filename.replace('.pdf', '')} downloaded.`);
+      trackWholesaleEvent('invoice_generated', { filename, currency });
+    } catch (err) {
+      setInvoiceError(err instanceof Error ? err.message : 'Unable to download invoice.');
+    } finally {
+      setPdfLoading(false);
+    }
+  };
+
+  const handleDownloadCsv = async () => {
+    if (!summary.selectedEntries.length || csvExportLoading) return;
+    setInvoiceError(null);
+    setCsvExportLoading(true);
+    try {
+      const res = await fetch('/api/wholesale/invoice/csv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currency,
+          locale,
+          items: summary.selectedEntries.map(({ row, qty }) => ({
+            variantId: row.variant.id,
+            quantity: qty,
+          })),
+        }),
+      });
+      if (!res.ok) throw new Error('Could not export spreadsheet.');
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fusionbars-bulk-items.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (err) {
+      setInvoiceError(err instanceof Error ? err.message : 'Spreadsheet export failed.');
+    } finally {
+      setCsvExportLoading(false);
+    }
+  };
+
+  const openEmailModal = () => {
+    if (summary.totalUnits < wholesaleConfig.moq) return;
+    setEmailRecipient((prev) => prev || buyerEmail);
+    setEmailName((prev) => prev || buyerName);
+    setEmailCompany((prev) => prev || buyerCompany);
+    setEmailNote((prev) => prev || buyerNote);
+    setEmailModalError(null);
+    setEmailModalOpen(true);
+  };
+
+  const handleSendInvoiceEmail = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (emailSubmitting) return;
+    setEmailModalError(null);
+    setInvoiceError(null);
+    setEmailSubmitting(true);
+    trackWholesaleEvent('invoice_email_submit', {
+      totalUnits: summary.totalUnits,
+      currency,
+      copyToStore: emailCopyToStore,
+    });
+    try {
+      const res = await fetch('/api/wholesale/invoice/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...buildInvoicePayload({
+            email: emailRecipient,
+            name: emailName,
+            company: emailCompany,
+            note: emailNote,
+          }),
+          recipientEmail: emailRecipient,
+          emailCopyToStore,
+          website: emailWebsiteTrap,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.ok) {
+        throw new Error(data?.error || 'Could not send invoice email.');
+      }
+      setBuyerEmail(emailRecipient);
+      setBuyerName(emailName);
+      setBuyerCompany(emailCompany);
+      setBuyerNote(emailNote);
+      setEmailModalOpen(false);
+      setInvoiceStatus(`Proforma invoice ${data.invoiceNumber} emailed to ${emailRecipient}.`);
+      trackWholesaleEvent('invoice_email_sent', {
+        invoiceNumber: data.invoiceNumber,
+        currency,
+      });
+      emailTriggerRef.current?.focus();
+    } catch (err) {
+      setEmailModalError(err instanceof Error ? err.message : 'Unable to send invoice email.');
+    } finally {
+      setEmailSubmitting(false);
+    }
   };
 
   return (
@@ -330,9 +600,14 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                     {filteredRows.map(({ key, product, variant }) => {
                       const qty = quantities[key] || 0;
                       const baseRetail = currency === 'EUR' ? variant.priceEUR : variant.priceGBP;
-                      const tierQty = wholesaleConfig.countAcrossVariants
-                        ? Math.max(qty, aggregatedProductQtys.get(product.slug) || 0)
-                        : Math.max(1, qty);
+                      const tierQty = qty > 0
+                        ? tierQtyMap.getTierQty({
+                            id: key,
+                            productSlug: product.slug,
+                            categorySlug: product.categorySlug,
+                            quantity: qty,
+                          })
+                        : Math.max(1, tierQtyMap.totalEligibleUnits > 0 && wholesaleConfig.tierCountingMode === 'wholeCart' ? tierQtyMap.totalEligibleUnits : 1);
                       const unitInfo = WholesalePricingService.getUnitPrice(
                         {
                           id: product.id,
@@ -440,9 +715,14 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                 {filteredRows.map(({ key, product, variant }) => {
                   const qty = quantities[key] || 0;
                   const baseRetail = currency === 'EUR' ? variant.priceEUR : variant.priceGBP;
-                  const tierQty = wholesaleConfig.countAcrossVariants
-                    ? Math.max(qty, aggregatedProductQtys.get(product.slug) || 0)
-                    : Math.max(1, qty);
+                  const tierQty = qty > 0
+                    ? tierQtyMap.getTierQty({
+                        id: key,
+                        productSlug: product.slug,
+                        categorySlug: product.categorySlug,
+                        quantity: qty,
+                      })
+                    : Math.max(1, tierQtyMap.totalEligibleUnits > 0 && wholesaleConfig.tierCountingMode === 'wholeCart' ? tierQtyMap.totalEligibleUnits : 1);
                   const unitInfo = WholesalePricingService.getUnitPrice(
                     {
                       id: product.id,
@@ -609,17 +889,143 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={handleAddAll}
-              disabled={summary.selectedEntries.length === 0}
-              className="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] disabled:bg-neutral-200 disabled:text-neutral-400 text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
-            >
-              <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-              <span>
-                Add all to cart {summary.totalUnits > 0 ? `(${summary.totalUnits} units · ${formatMoney(summary.netTotal)})` : ''}
-              </span>
-            </button>
+            <div aria-live="polite" className="sr-only">
+              {invoiceStatus || invoiceError || ''}
+            </div>
+
+            {invoiceStatus && (
+              <div role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{invoiceStatus}</span>
+              </div>
+            )}
+
+            {invoiceError && (
+              <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
+                {invoiceError}
+              </div>
+            )}
+
+            {summary.selectedEntries.length > 0 && !isMinimumOrderMet(summary.netTotal) && (
+              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                Minimum order amount for checkout is {formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}. Add{' '}
+                {formatMoney(MINIMUM_ORDER_AMOUNT_MINOR - summary.netTotal)} more to proceed.
+              </p>
+            )}
+
+            {/* Collapsible Optional Buyer Details for PDF Invoice */}
+            {wholesaleConfig.invoiceSettings?.enabled !== false && summary.selectedEntries.length > 0 && (
+              <div className="border-t border-[#E5E3DD] pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowBuyerDetails((v) => !v)}
+                  className="text-xs font-medium text-[#4A5D4E] hover:underline cursor-pointer"
+                >
+                  {showBuyerDetails ? 'Hide invoice buyer details' : '+ Add company / VAT details to invoice (optional)'}
+                </button>
+                {showBuyerDetails && (
+                  <div className="mt-2.5 grid grid-cols-1 gap-2 text-xs">
+                    <input
+                      type="text"
+                      value={buyerCompany}
+                      onChange={(e) => setBuyerCompany(e.target.value)}
+                      placeholder="Company name"
+                      aria-label="Company name"
+                      className="rounded-lg border border-[#E5E3DD] px-2.5 py-2 bg-[#FBFBF9]"
+                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        type="text"
+                        value={buyerName}
+                        onChange={(e) => setBuyerName(e.target.value)}
+                        placeholder="Contact name"
+                        aria-label="Contact name"
+                        className="rounded-lg border border-[#E5E3DD] px-2.5 py-2 bg-[#FBFBF9]"
+                      />
+                      <input
+                        type="text"
+                        value={buyerVatId}
+                        onChange={(e) => setBuyerVatId(e.target.value)}
+                        placeholder="VAT ID (optional)"
+                        aria-label="VAT ID"
+                        className="rounded-lg border border-[#E5E3DD] px-2.5 py-2 bg-[#FBFBF9] font-mono"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="space-y-2.5">
+              {/* Primary CTA: Checkout */}
+              <button
+                type="button"
+                onClick={() => handleAddAll(true)}
+                disabled={summary.selectedEntries.length === 0 || !isMinimumOrderMet(summary.netTotal)}
+                className="w-full min-h-[44px] py-3 px-4 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] disabled:bg-neutral-200 disabled:text-neutral-400 text-white text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer shadow-xs"
+              >
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                <span>
+                  Checkout {summary.totalUnits > 0 ? `(${summary.totalUnits} units · ${formatMoney(summary.netTotal)})` : ''}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+
+              {/* Secondary Proforma Invoice Actions */}
+              {wholesaleConfig.invoiceSettings?.enabled !== false && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleDownloadPdf}
+                    disabled={summary.totalUnits < wholesaleConfig.moq || pdfLoading}
+                    className="w-full min-h-[44px] py-2.5 px-4 rounded-lg border border-[#121212] text-[#121212] hover:bg-[#FBFBF9] disabled:border-neutral-200 disabled:text-neutral-400 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                  >
+                    <Download className="w-4 h-4" aria-hidden="true" />
+                    <span>{pdfLoading ? 'Generating PDF invoice...' : 'Download your invoice'}</span>
+                  </button>
+
+                  <button
+                    ref={emailTriggerRef}
+                    type="button"
+                    onClick={openEmailModal}
+                    disabled={summary.totalUnits < wholesaleConfig.moq}
+                    className="w-full min-h-[44px] py-2.5 px-4 rounded-lg border border-[#E5E3DD] text-[#121212] hover:bg-[#FBFBF9] disabled:border-neutral-200 disabled:text-neutral-400 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    <span>Send invoice by email</span>
+                  </button>
+
+                  {summary.selectedEntries.length > 0 && summary.totalUnits < wholesaleConfig.moq && (
+                    <p className="text-[11px] text-[#5C5852] text-center">
+                      Select at least {wholesaleConfig.moq} units to generate a Proforma Invoice.
+                    </p>
+                  )}
+                </>
+              )}
+
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleAddAll(false)}
+                  disabled={summary.selectedEntries.length === 0}
+                  className="text-xs font-medium text-[#4A5D4E] hover:underline disabled:text-neutral-400 cursor-pointer"
+                >
+                  Add all to bag
+                </button>
+
+                {wholesaleConfig.invoiceSettings?.spreadsheetExportEnabled !== false && summary.selectedEntries.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleDownloadCsv}
+                    disabled={csvExportLoading}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#5C5852] hover:text-[#121212] cursor-pointer"
+                  >
+                    <FileSpreadsheet className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{csvExportLoading ? 'Exporting...' : 'Export items as Excel'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
 
             {summary.totalUnits > 0 && (
               <button
@@ -633,6 +1039,146 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
           </div>
         </div>
       </div>
+
+      {/* Email Invoice Modal */}
+      {emailModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="email-invoice-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setEmailModalOpen(false);
+              emailTriggerRef.current?.focus();
+            }
+          }}
+        >
+          <div className="w-full max-w-md rounded-2xl border border-[#E5E3DD] bg-white p-6 shadow-xl space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 id="email-invoice-modal-title" className="font-serif text-xl font-bold text-[#121212]">
+                  Send Proforma Invoice by Email
+                </h3>
+                <p className="mt-1 text-xs text-[#5C5852]">
+                  We will email your itemized PDF proforma invoice ({summary.totalUnits} units &middot; {formatMoney(summary.netTotal)}) with a resume-to-checkout link.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmailModalOpen(false);
+                  emailTriggerRef.current?.focus();
+                }}
+                aria-label="Close modal"
+                className="rounded-lg p-1.5 text-[#5C5852] hover:bg-[#FBFBF9] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSendInvoiceEmail} className="space-y-3 text-xs">
+              <div className="hidden" aria-hidden="true">
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={emailWebsiteTrap}
+                    onChange={(e) => setEmailWebsiteTrap(e.target.value)}
+                  />
+                </label>
+              </div>
+
+              <label className="block font-medium text-[#121212]">
+                Email address *
+                <input
+                  ref={emailInputRef}
+                  type="email"
+                  required
+                  value={emailRecipient}
+                  onChange={(e) => setEmailRecipient(e.target.value)}
+                  placeholder="buyer@company.eu"
+                  className="mt-1 w-full min-h-[44px] rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm"
+                />
+              </label>
+
+              <div className="grid grid-cols-2 gap-2">
+                <label className="block font-medium text-[#121212]">
+                  Your name (optional)
+                  <input
+                    type="text"
+                    value={emailName}
+                    onChange={(e) => setEmailName(e.target.value)}
+                    placeholder="Alex Weber"
+                    className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm"
+                  />
+                </label>
+                <label className="block font-medium text-[#121212]">
+                  Company (optional)
+                  <input
+                    type="text"
+                    value={emailCompany}
+                    onChange={(e) => setEmailCompany(e.target.value)}
+                    placeholder="Retail GmbH"
+                    className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm"
+                  />
+                </label>
+              </div>
+
+              <label className="block font-medium text-[#121212]">
+                Note / PO reference (optional)
+                <textarea
+                  rows={2}
+                  value={emailNote}
+                  onChange={(e) => setEmailNote(e.target.value)}
+                  placeholder="PO-2026-104 or delivery schedule request"
+                  className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm"
+                />
+              </label>
+
+              <label className="flex items-start gap-2.5 pt-1 text-xs text-[#5C5852] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={emailCopyToStore}
+                  onChange={(e) => setEmailCopyToStore(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 accent-[#4A5D4E]"
+                />
+                <span>
+                  Send a copy of this request to Fusion Mushroom Bars EU so they can contact me about this order
+                </span>
+              </label>
+
+              {emailModalError && (
+                <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+                  {emailModalError}
+                </div>
+              )}
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmailModalOpen(false);
+                    emailTriggerRef.current?.focus();
+                  }}
+                  className="min-h-[44px] rounded-lg border border-[#E5E3DD] px-4 py-2 font-semibold text-[#121212] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={emailSubmitting}
+                  className="min-h-[44px] rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white px-4 py-2 font-semibold cursor-pointer disabled:opacity-50"
+                >
+                  {emailSubmitting ? 'Sending...' : 'Send Proforma Invoice'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -24,11 +24,20 @@ import WholesaleAnalyticsTracker from '@/components/wholesale/WholesaleAnalytics
 
 interface WholesalePageProps {
   params: Promise<{ locale: string }> | { locale: string };
+  searchParams?: Promise<{ invoice?: string }> | { invoice?: string };
 }
 
-export async function generateMetadata({ params }: WholesalePageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: WholesalePageProps): Promise<Metadata> {
   const resolved = await params;
-  return buildWholesaleMetadata(resolved.locale);
+  const resolvedSearch = searchParams ? await searchParams : undefined;
+  const base = buildWholesaleMetadata(resolved.locale);
+  if (resolvedSearch?.invoice) {
+    return {
+      ...base,
+      robots: { index: false, follow: true },
+    };
+  }
+  return base;
 }
 
 export default async function WholesalePage({ params }: WholesalePageProps) {
@@ -62,9 +71,17 @@ export default async function WholesalePage({ params }: WholesalePageProps) {
     },
     {
       question: 'Can I mix flavors or variants to reach a bulk discount tier?',
-      answer: config.countAcrossVariants
-        ? 'Yes. Quantities across variants of the same product combine automatically in your shopping bag and in the Bulk Order Builder to unlock higher tiers.'
-        : 'Tier quantities apply per individual variant SKU in your bag.',
+      answer:
+        config.tierCountingMode === 'wholeCart'
+          ? 'Yes. Quantities across your entire bulk order combine automatically in your shopping bag and in the Bulk Order Builder to unlock higher discount tiers.'
+          : config.countAcrossVariants
+            ? 'Yes. Quantities across variants of the same product combine automatically in your shopping bag and in the Bulk Order Builder to unlock higher tiers.'
+            : 'Tier quantities apply per individual variant SKU in your bag.',
+    },
+    {
+      question: 'Can I get an invoice before I pay?',
+      answer:
+        'Yes. Once your selection reaches the minimum wholesale quantity, use Download your invoice (PDF) or Send invoice by email directly inside the Bulk Order Builder summary before checkout. Each Proforma Invoice includes itemized line pricing, our SEPA / crypto payment options, and a QR code & resume link to return to checkout anytime.',
     },
     {
       question: 'How do quantity tiers work with sale prices and coupons?',
@@ -180,21 +197,38 @@ export default async function WholesalePage({ params }: WholesalePageProps) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {referenceTiers.map((tier, idx) => {
             const rangeLabel = tier.maxQty ? `${tier.minQty}–${tier.maxQty} units` : `${tier.minQty}+ units`;
-            const isHighlighted = idx === referenceTiers.length - 1;
+            const isMostPopular = tier.id === 'bulk-2';
+            const isBestValue = idx === referenceTiers.length - 1;
+            const exampleUnits = tier.minQty >= 100 ? 100 : tier.minQty;
+            const exampleSavings = Math.max(0, (referenceRetailMinor - tier.unitPriceMinor) * exampleUnits);
             return (
               <div
                 key={tier.id}
                 className={`rounded-2xl border p-5 space-y-3 transition ${
-                  isHighlighted
+                  isBestValue
                     ? 'border-[#4A5D4E] bg-[#F0F4F1] shadow-sm'
-                    : 'border-[#E5E3DD] bg-white shadow-xs'
+                    : isMostPopular
+                      ? 'border-[#4A5D4E]/60 bg-white shadow-sm'
+                      : 'border-[#E5E3DD] bg-white shadow-xs'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#121212]">{tier.name}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#121212]">{tier.name}</span>
+                    {isMostPopular && (
+                      <span className="rounded-full bg-[#F0F4F1] text-[#4A5D4E] border border-[#4A5D4E]/30 px-2 py-0.5 text-[10px] font-bold">
+                        Most popular
+                      </span>
+                    )}
+                    {isBestValue && (
+                      <span className="rounded-full bg-[#121212] text-white px-2 py-0.5 text-[10px] font-bold">
+                        Best value
+                      </span>
+                    )}
+                  </div>
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                       tier.effectiveDiscountPercent > 0
@@ -209,7 +243,14 @@ export default async function WholesalePage({ params }: WholesalePageProps) {
                   {MoneyEngine.format(tier.unitPriceMinor, 'EUR', locale)}
                   <span className="text-xs font-sans font-normal text-[#5C5852]"> / bar</span>
                 </p>
-                <p className="text-xs font-medium text-[#5C5852]">{rangeLabel}</p>
+                <div className="flex items-center justify-between text-xs text-[#5C5852]">
+                  <span className="font-medium">{rangeLabel}</span>
+                  {exampleSavings > 0 && (
+                    <span className="font-semibold text-[#4A5D4E]">
+                      Save {MoneyEngine.format(exampleSavings, 'EUR', locale)} on {exampleUnits}
+                    </span>
+                  )}
+                </div>
               </div>
             );
           })}

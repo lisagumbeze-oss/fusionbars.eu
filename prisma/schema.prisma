@@ -748,6 +748,36 @@ model WholesaleInquiry {
   @@index([createdAt])
 }
 
+model WholesaleInvoice {
+  id                    String   @id @default(cuid())
+  invoiceNumber         String   @unique
+  resumeTokenHash       String
+  currency              String   @default("EUR")
+  retailSubtotal        Int
+  wholesaleSavingsTotal Int      @default(0)
+  subtotal              Int
+  shippingAmount        Int      @default(0)
+  grandTotal            Int
+  status                String   @default("GENERATED") // "GENERATED", "EMAILED", "CONVERTED", "EXPIRED"
+  buyerName             String?
+  buyerCompany          String?
+  buyerEmail            String?
+  buyerPhone            String?
+  buyerAddress          String?
+  buyerTaxId            String?
+  poNumber              String?
+  notes                 String?
+  linesJson             String
+  emailCopyToStore      Boolean  @default(false)
+  expiresAt             DateTime
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([buyerEmail])
+  @@index([status])
+  @@index([createdAt])
+}
+
 // ==========================================
 // 11. AUDIT & OBSERVABILITY
 // ==========================================

@@ -15,6 +15,7 @@ import {
   WholesaleInquiryRecord,
 } from '@/domain/commercial/WholesaleConfigStore';
 import { WholesaleConfig, WholesaleOverrideRule } from '@/domain/commercial/WholesalePricingService';
+import { WholesaleInvoiceStore } from '@/domain/commercial/WholesaleInvoiceStore';
 import { CommerceRepository } from '@/lib/commerce-repository';
 import { EmailService, dispatchEmailSafely } from '@/services/email/EmailService';
 import { AdminAccess } from '@/domain/admin/AdminAccess';
@@ -127,11 +128,13 @@ export async function getWholesaleAdminStateAction(role: RoleName = 'SUPER_ADMIN
   }
   const config = ensureWholesaleConfigLoaded();
   const inquiries = listWholesaleInquiries();
+  const invoices = await WholesaleInvoiceStore.listInvoices(100);
   const canWrite = role === 'SUPER_ADMIN' || RBACService.hasPermission(role, 'finance:write') || RBACService.hasPermission(role, 'settings:write');
   return {
     success: true as const,
     config,
     inquiries,
+    invoices,
     canWrite,
   };
 }

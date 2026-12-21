@@ -702,6 +702,116 @@ export class EmailService {
     }, 'controlled');
     return { ...result, eventId };
   }
+
+  static async sendWholesaleProformaInvoice(input: {
+    to: string;
+    invoice: {
+      invoiceNumber: string;
+      validUntilIso: string;
+      currency: 'EUR' | 'GBP';
+      retailSubtotal: number;
+      wholesaleSavingsTotal: number;
+      subtotal: number;
+      shippingAmount: number;
+      grandTotal: number;
+      resumeUrl: string;
+      lines: Array<{ name: string; flavor: string; sku: string; quantity: number; unitPrice: number; lineTotal: number; tierLabel: string }>;
+    };
+    pdfBuffer: Buffer;
+    filename: string;
+    buyerName?: string;
+    note?: string;
+    copyToStore?: boolean;
+    storeNotificationEmail?: string;
+  }): Promise<{ customer: SendEmailResult; store?: SendEmailResult }> {
+    this.ensureReady();
+    if (/[\r\n,]/.test(input.to)) {
+      return { customer: { success: false, error: 'Invalid recipient email address.' } };
+    }
+    const fmt = (minor: number) => MoneyFormat(minor, input.invoice.currency);
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+
+    const rowsHtml = input.invoice.lines
+      .slice(0, 50)
+      .map(
+        (l) =>
+          `<tr><td style="padding:6px;border-bottom:1px solid #E5E3DD;">${esc(l.name)} (${esc(l.flavor)})<br/><small>${esc(l.sku)} &middot; ${esc(l.tierLabel)}</small></td><td style="padding:6px;border-bottom:1px solid #E5E3DD;text-align:center;">${l.quantity}</td><td style="padding:6px;border-bottom:1px solid #E5E3DD;text-align:right;">${fmt(l.unitPrice)}</td><td style="padding:6px;border-bottom:1px solid #E5E3DD;text-align:right;"><strong>${fmt(l.lineTotal)}</strong></td></tr>`
+      )
+      .join('');
+
+    const html = `
+      <div style="font-family:Arial,sans-serif;color:#121212;max-width:640px;margin:0 auto;">
+        <h2 style="color:#4A5D4E;margin-bottom:4px;">Proforma Invoice ${esc(input.invoice.invoiceNumber)}</h2>
+        <p style="font-size:13px;color:#5C5852;margin-top:0;">Valid until ${esc(input.invoice.validUntilIso.slice(0, 10))}. This proforma quote is not a payment receipt.</p>
+        ${input.buyerName ? `<p style="font-size:13px;">Prepared for: <strong>${esc(input.buyerName)}</strong></p>` : ''}
+        ${input.note ? `<p style="font-size:13px;background:#FBFBF9;padding:10px;border:1px solid #E5E3DD;">Note: ${esc(input.note)}</p>` : ''}
+        <table style="width:100%;border-collapse:collapse;font-size:12px;margin:14px 0;">
+          <thead>
+            <tr style="background:#F0F4F1;text-align:left;">
+              <th style="padding:8px;">Product</th>
+              <th style="padding:8px;text-align:center;">Qty</th>
+              <th style="padding:8px;text-align:right;">Unit</th>
+              <th style="padding:8px;text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <p style="font-size:13px;">
+          Retail Value: ${fmt(input.invoice.retailSubtotal)}<br/>
+          Wholesale Savings: <strong style="color:#4A5D4E;">-${fmt(input.invoice.wholesaleSavingsTotal)}</strong><br/>
+          Merchandise Subtotal: <strong>${fmt(input.invoice.subtotal)}</strong><br/>
+          Estimated Standard Shipping: ${fmt(input.invoice.shippingAmount)}<br/>
+          <strong>Estimated Grand Total: ${fmt(input.invoice.grandTotal)}</strong>
+        </p>
+        <p style="margin:18px 0;">
+          <a href="${esc(input.invoice.resumeUrl)}" style="background:#4A5D4E;color:#ffffff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:13px;">Resume Order &amp; Checkout</a>
+        </p>
+        <p style="font-size:11px;color:#8E8B85;">Fusion Mushroom Bars EU &middot; sales@fusionbars.eu</p>
+      </div>
+    `;
+
+    const text = `Proforma Invoice ${input.invoice.invoiceNumber} from Fusion Mushroom Bars EU\nValid until: ${input.invoice.validUntilIso.slice(0, 10)}\nSubtotal: ${fmt(input.invoice.subtotal)}\nSavings: -${fmt(input.invoice.wholesaleSavingsTotal)}\nEstimated Grand Total: ${fmt(input.invoice.grandTotal)}\nResume your order: ${input.invoice.resumeUrl}\n`;
+
+    const customer = await this.deliver({
+      to: input.to.trim(),
+      from: this.defaultFrom,
+      replyTo: this.defaultReplyTo,
+      subject: `Your proforma invoice ${input.invoice.invoiceNumber} from Fusion Mushroom Bars EU`,
+      html,
+      text,
+      attachments: [
+        {
+          filename: input.filename,
+          contentBase64: input.pdfBuffer.toString('base64'),
+          contentType: 'application/pdf',
+        },
+      ],
+      tags: [{ name: 'type', value: 'wholesale_proforma_invoice' }],
+    }, 'desk');
+
+    let store: SendEmailResult | undefined;
+    if (input.copyToStore) {
+      const storeRecipient = input.storeNotificationEmail || this.opsInbox;
+      store = await this.deliver({
+        to: storeRecipient,
+        from: this.defaultFrom,
+        replyTo: input.to.trim(),
+        subject: `[Wholesale Lead] Proforma ${input.invoice.invoiceNumber} (${fmt(input.invoice.grandTotal)})`,
+        html: `<p>Customer requested follow-up for Proforma Invoice <strong>${esc(input.invoice.invoiceNumber)}</strong> (${esc(input.to.trim())}).</p>${html}`,
+        text: `Wholesale Lead ${input.to.trim()}\n${text}`,
+        attachments: [
+          {
+            filename: input.filename,
+            contentBase64: input.pdfBuffer.toString('base64'),
+            contentType: 'application/pdf',
+          },
+        ],
+        tags: [{ name: 'type', value: 'wholesale_proforma_lead' }],
+      }, 'desk');
+    }
+
+    return { customer, store };
+  }
 }
 
 function MoneyFormat(amount: number, currency?: string): string {

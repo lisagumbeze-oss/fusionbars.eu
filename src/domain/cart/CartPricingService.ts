@@ -149,10 +149,13 @@ export class CartPricingService {
       validatedInputs.push({ item, variant });
     }
 
-    // Aggregate quantities across variants of the same product when enabled
-    const aggregatedProductQtys = WholesalePricingService.aggregateProductQuantities(
+    // Aggregate quantities across cart / category / product variants according to tierCountingMode
+    const tierQtyResolver = WholesalePricingService.resolveTierQuantityMap(
       validatedInputs.map(({ item, variant }) => ({
+        id: variant.id,
         productSlug: variant.product.slug,
+        categorySlug: variant.product.categorySlug,
+        wholesaleOptOut: variant.product.wholesaleOptOut,
         quantity: item.quantity,
       })),
       activeWholesaleConfig
@@ -174,9 +177,12 @@ export class CartPricingService {
         currency,
       }).amountMinor;
 
-      const tierLookupQty = activeWholesaleConfig.countAcrossVariants
-        ? (aggregatedProductQtys.get(variant.product.slug) || item.quantity)
-        : item.quantity;
+      const tierLookupQty = tierQtyResolver.getTierQty({
+        id: variant.id,
+        productSlug: variant.product.slug,
+        categorySlug: variant.product.categorySlug,
+        quantity: item.quantity,
+      });
 
       const tierPrice = WholesalePricingService.getUnitPrice(
         {

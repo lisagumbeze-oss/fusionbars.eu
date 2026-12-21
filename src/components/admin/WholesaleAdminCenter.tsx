@@ -9,8 +9,14 @@ import {
   updateWholesaleInquiryStatusAction,
 } from '@/actions/wholesale';
 import { useAdminRole } from '@/components/admin/AdminShell';
-import { WholesaleConfig, WholesaleTierRule } from '@/domain/commercial/WholesalePricingService';
+import {
+  TierCountingMode,
+  WholesaleConfig,
+  WholesaleInvoiceSettings,
+  WholesaleTierRule,
+} from '@/domain/commercial/WholesalePricingService';
 import { WholesaleInquiryRecord } from '@/domain/commercial/WholesaleConfigStore';
+import type { WholesaleInvoiceRecord } from '@/domain/commercial/WholesaleInvoiceStore';
 
 interface WholesaleAdminCenterProps {
   products: Array<{ slug: string; name: string; categorySlug: string }>;
@@ -25,6 +31,8 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
   const [canWrite, setCanWrite] = useState(false);
   const [config, setConfig] = useState<WholesaleConfig | null>(null);
   const [inquiries, setInquiries] = useState<WholesaleInquiryRecord[]>([]);
+  const [invoices, setInvoices] = useState<WholesaleInvoiceRecord[]>([]);
+  const [invoiceSearch, setInvoiceSearch] = useState('');
 
   // Category & Product override forms
   const [selectedCategory, setSelectedCategory] = useState(categories[0]?.slug || '');
@@ -50,6 +58,7 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
     }
     setConfig(res.config);
     setInquiries(res.inquiries);
+    setInvoices(res.invoices || []);
     setCanWrite(res.canWrite);
     setLoading(false);
   }
@@ -65,6 +74,53 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
   const updateTier = (index: number, patch: Partial<WholesaleTierRule>) => {
     const nextTiers = config.tiers.map((tier, idx) => (idx === index ? { ...tier, ...patch } : tier));
     setConfig({ ...config, tiers: nextTiers });
+  };
+
+  const updateInvoiceSettings = (patch: Partial<WholesaleInvoiceSettings>) => {
+    setConfig({
+      ...config,
+      invoiceSettings: {
+        ...config.invoiceSettings,
+        ...patch,
+      },
+    });
+  };
+
+  const filteredInvoices = invoices.filter((inv) => {
+    const q = invoiceSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      inv.invoiceNumber.toLowerCase().includes(q) ||
+      (inv.buyerEmail || '').toLowerCase().includes(q) ||
+      (inv.buyerCompany || '').toLowerCase().includes(q) ||
+      (inv.buyerName || '').toLowerCase().includes(q)
+    );
+  });
+
+  const handleExportInvoicesCsv = () => {
+    const header = ['Invoice Number', 'Date', 'Status', 'Currency', 'Units', 'Subtotal', 'Total', 'Buyer', 'Company', 'Email'];
+    const rows = filteredInvoices.map((inv) => [
+      inv.invoiceNumber,
+      inv.createdAt.slice(0, 10),
+      inv.status,
+      inv.currency,
+      String(inv.totalUnits),
+      (inv.subtotal / 100).toFixed(2),
+      (inv.grandTotal / 100).toFixed(2),
+      inv.buyerName || '',
+      inv.buyerCompany || '',
+      inv.buyerEmail || '',
+    ]);
+    const csv = [header, ...rows]
+      .map((cols) => cols.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+      .join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'wholesale-proforma-invoices.csv';
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const handleSaveGlobal = async (e: React.FormEvent) => {
@@ -190,6 +246,19 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
             />
           </label>
           <label className="block text-sm">
+            Tier quantity counting mode
+            <select
+              disabled={!canWrite}
+              value={config.tierCountingMode || 'wholeCart'}
+              onChange={(e) => setConfig({ ...config, tierCountingMode: e.target.value as TierCountingMode })}
+              className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm bg-white"
+            >
+              <option value="wholeCart">Whole cart / mixed catalog (Default)</option>
+              <option value="perCategory">Per category</option>
+              <option value="perProduct">Per product</option>
+            </select>
+          </label>
+          <label className="block text-sm">
             Inquiry notification email
             <input
               type="email"
@@ -282,6 +351,124 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
               Save wholesale settings
             </button>
           )}
+        </section>
+
+        {/* Proforma Invoice Settings */}
+        <section className="lg:col-span-2 rounded-2xl border border-[#E5E3DD] bg-white p-5 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-serif text-lg font-bold text-[#121212]">Proforma Invoice Settings</h2>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={config.invoiceSettings.enabled}
+                disabled={!canWrite}
+                onChange={(e) => updateInvoiceSettings({ enabled: e.target.checked })}
+                className="h-4 w-4 accent-[#4A5D4E]"
+              />
+              <span>Enable proforma invoice download &amp; email</span>
+            </label>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+            <label className="block">
+              Seller Legal Name
+              <input
+                type="text"
+                disabled={!canWrite}
+                value={config.invoiceSettings.legalName}
+                onChange={(e) => updateInvoiceSettings({ legalName: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm"
+              />
+            </label>
+            <label className="block">
+              VAT Number (optional)
+              <input
+                type="text"
+                disabled={!canWrite}
+                value={config.invoiceSettings.vatNumber}
+                placeholder="Only if registered"
+                onChange={(e) => updateInvoiceSettings({ vatNumber: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm font-mono"
+              />
+            </label>
+            <label className="block">
+              Invoice Prefix
+              <input
+                type="text"
+                disabled={!canWrite}
+                value={config.invoiceSettings.invoicePrefix}
+                onChange={(e) => updateInvoiceSettings({ invoicePrefix: e.target.value })}
+                className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm font-mono"
+              />
+            </label>
+            <label className="block">
+              Validity Days
+              <input
+                type="number"
+                min={1}
+                max={90}
+                disabled={!canWrite}
+                value={config.invoiceSettings.validityDays}
+                onChange={(e) => updateInvoiceSettings({ validityDays: Math.max(1, parseInt(e.target.value, 10) || 14) })}
+                className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm font-mono"
+              />
+            </label>
+            <label className="block">
+              Paper Size
+              <select
+                disabled={!canWrite}
+                value={config.invoiceSettings.paperSize}
+                onChange={(e) => updateInvoiceSettings({ paperSize: e.target.value as 'A4' | 'LETTER' })}
+                className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm bg-white"
+              >
+                <option value="A4">A4 (EU Standard)</option>
+                <option value="LETTER">US Letter</option>
+              </select>
+            </label>
+            <label className="block">
+              Retention Days
+              <input
+                type="number"
+                min={7}
+                max={365}
+                disabled={!canWrite}
+                value={config.invoiceSettings.retentionDays}
+                onChange={(e) => updateInvoiceSettings({ retentionDays: Math.max(7, parseInt(e.target.value, 10) || 90) })}
+                className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm font-mono"
+              />
+            </label>
+            <label className="flex items-center gap-2 pt-5 text-sm">
+              <input
+                type="checkbox"
+                checked={config.invoiceSettings.showSku}
+                disabled={!canWrite}
+                onChange={(e) => updateInvoiceSettings({ showSku: e.target.checked })}
+                className="h-4 w-4 accent-[#4A5D4E]"
+              />
+              <span>Show SKU column in PDF</span>
+            </label>
+            <label className="flex items-center gap-2 pt-5 text-sm">
+              <input
+                type="checkbox"
+                checked={config.invoiceSettings.spreadsheetExportEnabled}
+                disabled={!canWrite}
+                onChange={(e) => updateInvoiceSettings({ spreadsheetExportEnabled: e.target.checked })}
+                className="h-4 w-4 accent-[#4A5D4E]"
+              />
+              <span>Enable Excel/CSV export link</span>
+            </label>
+          </div>
+
+          <label className="block text-sm">
+            Bank / Payment Instructions on Proforma PDF
+            <textarea
+              rows={2}
+              disabled={!canWrite}
+              value={config.invoiceSettings.bankInstructions}
+              onChange={(e) => updateInvoiceSettings({ bankInstructions: e.target.value })}
+              className="mt-1 w-full rounded-lg border border-[#E5E3DD] px-3 py-2 text-sm"
+            />
+          </label>
         </section>
       </form>
 
@@ -459,6 +646,73 @@ export default function WholesaleAdminCenter({ products, categories }: Wholesale
                         <option value="CLOSED">CLOSED</option>
                       </select>
                     </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {/* Proforma Invoices List */}
+      <section className="rounded-2xl border border-[#E5E3DD] bg-white p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-serif text-lg font-bold text-[#121212]">
+            Proforma Invoices ({filteredInvoices.length})
+          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              value={invoiceSearch}
+              onChange={(e) => setInvoiceSearch(e.target.value)}
+              placeholder="Search invoice #, buyer, email..."
+              className="rounded-lg border border-[#E5E3DD] px-3 py-1.5 text-xs"
+            />
+            <button
+              type="button"
+              onClick={handleExportInvoicesCsv}
+              disabled={filteredInvoices.length === 0}
+              className="rounded-lg border border-[#E5E3DD] px-3 py-1.5 text-xs font-semibold hover:bg-[#FBFBF9] cursor-pointer disabled:opacity-40"
+            >
+              Export CSV
+            </button>
+          </div>
+        </div>
+        {filteredInvoices.length === 0 ? (
+          <p className="text-sm text-[#5C5852]">No proforma invoices recorded yet.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-[#E5E3DD] text-[#5C5852]">
+                <tr>
+                  <th className="py-2 pr-3">Invoice #</th>
+                  <th className="py-2 pr-3">Date</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2 pr-3">Buyer</th>
+                  <th className="py-2 pr-3">Units</th>
+                  <th className="py-2 pr-3">Total</th>
+                  <th className="py-2">Valid Until</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E3DD]">
+                {filteredInvoices.map((inv) => (
+                  <tr key={inv.id} className="align-top">
+                    <td className="py-2.5 pr-3 font-mono font-semibold text-[#121212]">{inv.invoiceNumber}</td>
+                    <td className="py-2.5 pr-3 whitespace-nowrap font-mono">{inv.createdAt.slice(0, 10)}</td>
+                    <td className="py-2.5 pr-3">
+                      <span className="rounded-full bg-[#F0F4F1] text-[#4A5D4E] px-2 py-0.5 font-semibold">
+                        {inv.status}
+                      </span>
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      <p className="font-medium text-[#121212]">{inv.buyerName || inv.buyerCompany || 'Anonymous PDF'}</p>
+                      {inv.buyerEmail && <p className="text-[#5C5852]">{inv.buyerEmail}</p>}
+                    </td>
+                    <td className="py-2.5 pr-3 font-mono">{inv.totalUnits}</td>
+                    <td className="py-2.5 pr-3 font-mono font-semibold">
+                      {inv.currency === 'GBP' ? '£' : '€'}{(inv.grandTotal / 100).toFixed(2)}
+                    </td>
+                    <td className="py-2.5 font-mono text-[#5C5852]">{inv.expiresAt.slice(0, 10)}</td>
                   </tr>
                 ))}
               </tbody>
