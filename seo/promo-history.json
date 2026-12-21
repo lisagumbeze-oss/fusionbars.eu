@@ -1,0 +1,13 @@
+{
+  "campaigns": [
+    {
+      "id": "winter-solstice-2026",
+      "name": "Winter Solstice & Holiday Spend-and-Save",
+      "startsAt": "2026-12-21T00:00:00+01:00",
+      "endsAt": "2027-01-03T23:59:59+01:00",
+      "mechanics": ["spend_and_save_10_15", "lowered_free_shipping_240_eur", "gift_box_spotlight"],
+      "landingUrl": "https://fusionbars.eu/en/deals",
+      "status": "ACTIVE"
+    }
+  ]
+}

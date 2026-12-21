@@ -247,9 +247,9 @@ export class CommerceRehearsalService {
       requiredAction: standard.totalAmount === 3500 ? 'None.' : 'Keep checkout totals on the server.',
       severity: standard.totalAmount === 3500 ? 'NONE' : 'P0',
     });
-    const express = ShippingService.calculateShipping({ subtotal: 2000, currency: 'EUR', destinationCountry: 'DE', selectedMethodCode: 'EXPRESS' });
-    const free = ShippingService.calculateShipping({ subtotal: 30000, currency: 'EUR', destinationCountry: 'NL', selectedMethodCode: 'STANDARD' });
-    const below = ShippingService.calculateShipping({ subtotal: 29999, currency: 'EUR', destinationCountry: 'NL', selectedMethodCode: 'STANDARD' });
+    const express = ShippingService.calculateShipping({ subtotal: 2000, currency: 'EUR', destinationCountry: 'DE', selectedMethodCode: 'EXPRESS', ignoreSeasonalPromo: true });
+    const free = ShippingService.calculateShipping({ subtotal: 30000, currency: 'EUR', destinationCountry: 'NL', selectedMethodCode: 'STANDARD', ignoreSeasonalPromo: true });
+    const below = ShippingService.calculateShipping({ subtotal: 29999, currency: 'EUR', destinationCountry: 'NL', selectedMethodCode: 'STANDARD', ignoreSeasonalPromo: true });
     add({
       area: 'Shipping',
       check: 'EUR standard, express, and free threshold',

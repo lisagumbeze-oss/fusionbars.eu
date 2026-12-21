@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#121212"/>
+  <rect x="48" y="48" width="984" height="1824" rx="36" fill="none" stroke="#4A5D4E" stroke-width="3"/>
+  <text x="540" y="280" text-anchor="middle" fill="#88A48D" font-family="system-ui, sans-serif" font-size="30" font-weight="700" letter-spacing="5">WINTER SOLSTICE EVENT</text>
+  <text x="540" y="540" text-anchor="middle" fill="#FBFBF9" font-family="Georgia, serif" font-size="92" font-weight="700">Spend &amp; Save</text>
+  <text x="540" y="650" text-anchor="middle" fill="#FBFBF9" font-family="Georgia, serif" font-size="92" font-weight="700">Across Europe</text>
+  <rect x="140" y="780" width="800" height="360" rx="24" fill="#1E2520" stroke="#4A5D4E" stroke-width="2"/>
+  <text x="540" y="895" text-anchor="middle" fill="#FBFBF9" font-family="system-ui, sans-serif" font-size="44" font-weight="700">€150+ (£130+) → 10% OFF</text>
+  <text x="540" y="985" text-anchor="middle" fill="#88A48D" font-family="system-ui, sans-serif" font-size="44" font-weight="700">€220+ (£190+) → 15% OFF</text>
+  <text x="540" y="1075" text-anchor="middle" fill="#D5D2CA" font-family="system-ui, sans-serif" font-size="32">Free Courier from €240 (£210)</text>
+  <text x="540" y="1420" text-anchor="middle" fill="#D5D2CA" font-family="system-ui, sans-serif" font-size="32">NL · ES · DE · FR Discreet Hubs</text>
+  <rect x="240" y="1540" width="600" height="96" rx="16" fill="#4A5D4E"/>
+  <text x="540" y="1600" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="700">fusionbars.eu/en/deals</text>
+</svg>

@@ -27,6 +27,7 @@ export default function Header() {
       label: dict.bottomBar.shop,
       items: [
         { label: 'All products', href: `/${locale}/shop` },
+        { label: 'Winter Deals', href: `/${locale}/deals` },
         { label: 'Chocolate Bars', href: `/${locale}/shop?category=artisan-chocolate-bars` },
         { label: 'Gummies', href: `/${locale}/shop?category=gummies` },
         { label: 'Collections', href: `/${locale}/shop?category=bundles-collections` },

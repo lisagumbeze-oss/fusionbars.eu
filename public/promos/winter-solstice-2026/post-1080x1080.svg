@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <rect width="1080" height="1080" fill="#FBFBF9"/>
+  <rect x="44" y="44" width="992" height="992" rx="28" fill="#121212"/>
+  <text x="100" y="180" fill="#88A48D" font-family="system-ui, sans-serif" font-size="26" font-weight="700" letter-spacing="4">FUSION MUSHROOM BARS EU</text>
+  <text x="100" y="340" fill="#FBFBF9" font-family="Georgia, serif" font-size="78" font-weight="700">Winter Holiday</text>
+  <text x="100" y="435" fill="#FBFBF9" font-family="Georgia, serif" font-size="78" font-weight="700">Spend &amp; Save</text>
+  <rect x="100" y="510" width="880" height="2" fill="#4A5D4E"/>
+  <text x="100" y="600" fill="#FBFBF9" font-family="system-ui, sans-serif" font-size="40" font-weight="700">Spend €150+ → 10% OFF</text>
+  <text x="100" y="675" fill="#88A48D" font-family="system-ui, sans-serif" font-size="40" font-weight="700">Spend €220+ → 15% OFF</text>
+  <text x="100" y="760" fill="#D5D2CA" font-family="system-ui, sans-serif" font-size="32">Free European Courier from €240 (£210)</text>
+  <text x="100" y="880" fill="#88A48D" font-family="system-ui, sans-serif" font-size="26">21 Dec 2026 – 3 Jan 2027 · fusionbars.eu/en/deals</text>
+</svg>

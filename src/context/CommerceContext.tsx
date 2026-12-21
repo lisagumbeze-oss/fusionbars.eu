@@ -9,6 +9,10 @@ import {
   WholesaleNextTierResult,
   WholesalePricingService,
 } from '@/domain/commercial/WholesalePricingService';
+import {
+  SeasonalPromoEvaluation,
+  SeasonalPromoService,
+} from '@/domain/commercial/SeasonalPromoService';
 import { GBP_LAUNCH_MODE } from '@/domain/launch/launch-policy';
 import { trackWholesaleEvent } from '@/lib/analytics';
 
@@ -60,6 +64,8 @@ interface CommerceContextType {
   isWishlisted: (variantId: string) => boolean;
   retailSubtotal: number;
   wholesaleSavingsTotal: number;
+  seasonalPromo: SeasonalPromoEvaluation;
+  freeShippingThreshold: number;
   subtotal: number; // in selected currency (after wholesale tier discounts)
   shippingCost: number; // in selected currency
   qualifiesForFreeShipping: boolean;
@@ -289,6 +295,15 @@ export function CommerceProvider({
   const retailSubtotal = pricedCart.reduce((acc, it) => MoneyEngine.add(acc, it.retailLineTotal), 0);
   const subtotal = pricedCart.reduce((acc, it) => MoneyEngine.add(acc, it.lineTotal), 0);
   const wholesaleSavingsTotal = MoneyEngine.subtract(retailSubtotal, subtotal);
+  const nonWholesaleSubtotal = pricedCart.reduce(
+    (acc, it) => (it.isWholesaleApplied ? acc : MoneyEngine.add(acc, it.lineTotal)),
+    0
+  );
+  const seasonalPromo = SeasonalPromoService.evaluateSpendAndSave({
+    eligibleSubtotal: nonWholesaleSubtotal,
+    currency,
+  });
+  const subtotalAfterPromo = MoneyEngine.subtract(subtotal, seasonalPromo.discountAmount);
 
   const nextCartTierNudge = (() => {
     let best: { productName: string; productSlug: string; unitsNeeded: number; potentialDiscountPercent: number } | null = null;
@@ -306,11 +321,12 @@ export function CommerceProvider({
     return best;
   })();
 
-  const threshold = currency === 'EUR' ? FREE_SHIPPING_EUR : FREE_SHIPPING_GBP;
-  const qualifiesForFreeShipping = subtotal >= threshold;
+  const baseThreshold = currency === 'EUR' ? FREE_SHIPPING_EUR : FREE_SHIPPING_GBP;
+  const freeShippingThreshold = SeasonalPromoService.getFreeShippingThreshold(currency, baseThreshold);
+  const qualifiesForFreeShipping = subtotalAfterPromo >= freeShippingThreshold;
   const shippingCost = cart.length === 0 ? 0 : qualifiesForFreeShipping ? 0 : (currency === 'EUR' ? STANDARD_SHIPPING_EUR : STANDARD_SHIPPING_GBP);
-  const amountNeededForFreeShipping = Math.max(0, threshold - subtotal);
-  const total = subtotal + shippingCost;
+  const amountNeededForFreeShipping = Math.max(0, freeShippingThreshold - subtotalAfterPromo);
+  const total = subtotalAfterPromo + shippingCost;
   const cartCount = cart.reduce((acc, it) => acc + it.quantity, 0);
 
   const formatMoney = (amount: number) => {
@@ -340,6 +356,8 @@ export function CommerceProvider({
         isWishlisted,
         retailSubtotal,
         wholesaleSavingsTotal,
+        seasonalPromo,
+        freeShippingThreshold,
         subtotal,
         shippingCost,
         qualifiesForFreeShipping,

@@ -7,6 +7,7 @@ import { CurrencyCode, FulfilmentHubCode, MinorUnits, ShippingMethodOption } fro
 import { MoneyEngine } from '@/lib/money';
 import { AdminOverrides } from '@/domain/admin/AdminOverrides';
 import { CommercialConfigurationService } from '@/domain/commercial/CommercialConfigurationService';
+import { SeasonalPromoService } from '@/domain/commercial/SeasonalPromoService';
 import { DestinationEngine } from '@/domain/shipping/DestinationEngine';
 
 export interface ShippingCalculationRequest {
@@ -14,6 +15,7 @@ export interface ShippingCalculationRequest {
   currency: CurrencyCode;
   destinationCountry: string; // ISO 2-letter
   selectedMethodCode?: 'STANDARD' | 'EXPRESS';
+  ignoreSeasonalPromo?: boolean;
 }
 
 export interface ShippingCalculationResponse {
@@ -79,7 +81,9 @@ export class ShippingService {
           FREE_THRESHOLD: saved.freeShippingThresholdCents,
         }
       : baseRates;
-    const threshold = rates.FREE_THRESHOLD;
+    const threshold = request.ignoreSeasonalPromo
+      ? rates.FREE_THRESHOLD
+      : SeasonalPromoService.getFreeShippingThreshold(currency, rates.FREE_THRESHOLD);
 
     const qualifiesForFreeShipping = request.subtotal >= threshold;
     const amountNeededForFreeShipping = qualifiesForFreeShipping

@@ -26,6 +26,8 @@ export default function CartDrawer() {
     removeFromCart,
     retailSubtotal,
     wholesaleSavingsTotal,
+    seasonalPromo,
+    freeShippingThreshold,
     subtotal,
     shippingCost,
     qualifiesForFreeShipping,
@@ -55,8 +57,8 @@ export default function CartDrawer() {
 
   if (!isCartOpen) return null;
 
-  const threshold = currency === 'EUR' ? 30000 : 26000;
-  const progressPercent = Math.min(100, Math.round((subtotal / threshold) * 100));
+  const threshold = freeShippingThreshold || (currency === 'EUR' ? 30000 : 26000);
+  const progressPercent = Math.min(100, Math.round((Math.max(0, subtotal - seasonalPromo.discountAmount) / threshold) * 100));
 
   return (
     <div
@@ -245,6 +247,18 @@ export default function CartDrawer() {
                   <span>{dict.commerce.subtotal}</span>
                   <span className="font-mono text-[#121212] font-semibold">{formatMoney(subtotal)}</span>
                 </div>
+                {seasonalPromo.discountAmount > 0 && (
+                  <div className="flex justify-between text-[#4A5D4E] font-semibold">
+                    <span>{seasonalPromo.promoCode || 'Winter Promo'} (-{seasonalPromo.discountPercent}%)</span>
+                    <span className="font-mono">&minus;{formatMoney(seasonalPromo.discountAmount)}</span>
+                  </div>
+                )}
+                {seasonalPromo.active && seasonalPromo.nextTier && seasonalPromo.amountNeededForNextTier > 0 && (
+                  <div className="rounded-lg bg-[#F0F4F1] px-2.5 py-1.5 text-[11px] text-[#4A5D4E]">
+                    Add <strong>{formatMoney(seasonalPromo.amountNeededForNextTier)}</strong> in retail items to unlock{' '}
+                    <strong>{seasonalPromo.nextTier.discountPercent}% off</strong> ({seasonalPromo.promoCode})
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span>{dict.commerce.shipping}</span>
                   <span className="font-mono text-[#121212]">

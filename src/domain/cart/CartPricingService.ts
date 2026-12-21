@@ -14,6 +14,7 @@ import {
 import { MoneyEngine } from '@/lib/money';
 import { VariantPricingSource } from '@/domain/currency/CurrencyService';
 import { PricingEngine } from '@/domain/commercial/PricingEngine';
+import { SeasonalPromoService } from '@/domain/commercial/SeasonalPromoService';
 import { WholesaleConfig, WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
 import { ShippingService } from '@/domain/shipping/ShippingService';
 import { ProductAvailabilityService } from '@/domain/catalog/ProductAvailabilityService';
@@ -236,7 +237,7 @@ export class CartPricingService {
       });
     }
 
-    // 2. Coupon evaluation (respecting allowCouponStacking setting, default OFF)
+    // 2. Coupon & automatic Seasonal Spend-and-Save evaluation (never stack with wholesale discounts)
     let discountAmount: MinorUnits = 0;
     let appliedCouponInfo: CartCalculationResult['appliedCoupon'] = undefined;
     let couponNotice: string | undefined = undefined;
@@ -257,6 +258,25 @@ export class CartPricingService {
         const couponResult = PricingEngine.applySingleCoupon(subtotal, coupon);
         discountAmount = couponResult.discountAmount;
         appliedCouponInfo = couponResult.applied;
+      }
+    }
+
+    // Automatic Seasonal Spend-and-Save on retail-priced items (non-stacking, best-of vs coupon)
+    if (nonWholesaleSubtotal > 0) {
+      const promoEval = SeasonalPromoService.evaluateSpendAndSave({
+        eligibleSubtotal: nonWholesaleSubtotal,
+        currency,
+      });
+      if (promoEval.active && promoEval.discountAmount > discountAmount && promoEval.promoCode) {
+        discountAmount = promoEval.discountAmount;
+        appliedCouponInfo = {
+          code: promoEval.promoCode,
+          discount: promoEval.discountPercent,
+          isPercent: true,
+        };
+        if (wholesaleSavingsTotal > 0) {
+          couponNotice = 'Seasonal Spend-and-Save applied to retail-priced items; wholesale tier items already carry bulk savings.';
+        }
       }
     }
 

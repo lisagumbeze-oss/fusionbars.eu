@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useCommerce } from '../context/CommerceContext';
 import { getDictionary, SUPPORTED_LOCALES } from '../i18n';
 import { applyCryptoDiscountCopy } from '@/domain/payments/CryptoPaymentDiscount';
+import { SeasonalPromoService } from '@/domain/commercial/SeasonalPromoService';
 import { GBP_LAUNCH_MODE } from '@/domain/launch/launch-policy';
 import { LocaleCode } from '../types';
 import { Globe, Truck, X } from 'lucide-react';
@@ -13,7 +14,7 @@ import { trackWholesaleEvent } from '@/lib/analytics';
 
 const ANNOUNCEMENTS: Record<LocaleCode, string[]> = {
   en: [
-    'Free European Courier on orders over €300',
+    'Winter Event: 10% off €150+ · 15% off €220+ · Free EU Courier from €240',
     'Pay with cryptocurrency and save 10%',
     '100% Plain Discreet Packaging',
     'Dispatched from NL, ES, DE, FR',

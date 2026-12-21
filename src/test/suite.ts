@@ -255,6 +255,7 @@ export class DomainTestSuite {
         currency: 'EUR',
         destinationCountry: 'NL',
         selectedMethodCode: 'STANDARD',
+        ignoreSeasonalPromo: true,
       });
       if (standard.selectedMethod.cost !== 1500) throw new Error(`Expected 1500, got ${standard.selectedMethod.cost}`);
       if (standard.qualifiesForFreeShipping) throw new Error('Expected qualifiesForFreeShipping to be false');
@@ -688,6 +689,7 @@ export class DomainTestSuite {
         currency: 'EUR',
         destinationCountry: 'DE',
         selectedMethodCode: 'STANDARD',
+        ignoreSeasonalPromo: true,
       });
       if (underThreshold.qualifiesForFreeShipping) throw new Error('€299.99 must NOT qualify for free standard shipping');
       if (underThreshold.selectedMethod.cost !== 1500) throw new Error(`Expected €15 (1500 cents), got ${underThreshold.selectedMethod.cost}`);
@@ -7427,6 +7429,9 @@ export class DomainTestSuite {
       if (!urls.includes('https://fusionbars.eu/en/wholesale')) {
         throw new Error('Wholesale page missing from sitemap.xml');
       }
+      if (!urls.includes('https://fusionbars.eu/en/deals')) {
+        throw new Error('Seasonal /deals page missing from sitemap.xml');
+      }
       const { buildWholesaleMetadata } = await import('@/lib/wholesale-metadata');
       const meta = buildWholesaleMetadata('en');
       if (!meta.title || !meta.description || !meta.alternates?.languages) {
@@ -7511,6 +7516,63 @@ export class DomainTestSuite {
       }
       if (!article.image) {
         throw new Error('BlogPosting JSON-LD missing image');
+      }
+    });
+
+    await run('Seasonal Promo Engine', 'Active window, spend-and-save tiers, non-stacking, lowered free shipping, kill switch, and expiry', async () => {
+      const { SeasonalPromoService } = await import('@/domain/commercial/SeasonalPromoService');
+      SeasonalPromoService.resetForTests();
+
+      const activeDate = new Date('2026-12-22T12:00:00+01:00');
+      const expiredDate = new Date('2027-01-05T12:00:00+01:00');
+      if (!SeasonalPromoService.getActivePromo(activeDate)) {
+        throw new Error('Expected winter promo to be active on 2026-12-22');
+      }
+      if (SeasonalPromoService.getActivePromo(expiredDate)) {
+        throw new Error('Expected winter promo to deactivate automatically after 2027-01-03');
+      }
+
+      const t1 = SeasonalPromoService.evaluateSpendAndSave({ eligibleSubtotal: 15000, currency: 'EUR', now: activeDate });
+      const t2 = SeasonalPromoService.evaluateSpendAndSave({ eligibleSubtotal: 22000, currency: 'EUR', now: activeDate });
+      if (t1.discountPercent !== 10 || t1.discountAmount !== 1500) {
+        throw new Error(`Expected 10% (1500) at €150, got ${JSON.stringify(t1)}`);
+      }
+      if (t2.discountPercent !== 15 || t2.discountAmount !== 3300) {
+        throw new Error(`Expected 15% (3300) at €220, got ${JSON.stringify(t2)}`);
+      }
+
+      if (SeasonalPromoService.getFreeShippingThreshold('EUR', 30000, activeDate) !== 24000) {
+        throw new Error('Expected €240 free shipping threshold during active winter promo');
+      }
+      if (SeasonalPromoService.getFreeShippingThreshold('EUR', 30000, expiredDate) !== 30000) {
+        throw new Error('Expected €300 free shipping threshold after promo expiry');
+      }
+
+      SeasonalPromoService.setConfigForTests({ enabled: false });
+      if (SeasonalPromoService.getActivePromo(activeDate)) {
+        throw new Error('Kill switch enabled=false must disable seasonal promo immediately');
+      }
+      SeasonalPromoService.resetForTests();
+
+      const retailVariants: CartProductVariantRecord[] = [
+        {
+          id: 'promo-cap-1',
+          sku: 'PROMO-CAP-1',
+          name: 'Capsules 30ct',
+          priceEUR: 5000,
+          priceGBP: 4300,
+          stockLevel: 50,
+          product: { id: 'p-promo-cap', slug: 'fusion-microdose-botanical-capsules', categorySlug: 'capsules', status: 'PUBLISHED', availabilityType: 'REGION' },
+        },
+      ];
+      const promoCart = await CartPricingService.calculateCart({
+        items: [{ variantId: 'promo-cap-1', quantity: 5 }],
+        currency: 'EUR',
+        destinationCountry: 'DE',
+        fetchVariantsByIds: async (ids) => retailVariants.filter((v) => ids.includes(v.id)),
+      });
+      if (promoCart.discountAmount !== 3750 || promoCart.appliedCoupon?.code !== 'WINTER26') {
+        throw new Error(`Expected WINTER26 15% discount (3750), got ${JSON.stringify(promoCart)}`);
       }
     });
 

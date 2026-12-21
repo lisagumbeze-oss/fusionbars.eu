@@ -11,6 +11,8 @@ import JsonLd from '@/components/seo/JsonLd';
 import { publicPageMetadata } from '@/lib/page-metadata';
 import { siteGraphJsonLd } from '@/lib/structured-data';
 import QuickAnswer from '@/components/seo/QuickAnswer';
+import { SeasonalPromoService } from '@/domain/commercial/SeasonalPromoService';
+import PromoCountdown from '@/components/promo/PromoCountdown';
 
 interface HomePageProps {
   params: Promise<{ locale: string }> | { locale: string };
@@ -56,6 +58,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   const categories = CatalogService.getCategories();
   const featuredProducts = CatalogService.getFeaturedProducts();
+  const activePromo = SeasonalPromoService.getActivePromo();
   const loadedSections = [
     { eyebrow: 'Chocolate', title: 'Artisan Chocolate Bars', short: 'Chocolate', slug: 'artisan-chocolate-bars' },
     { eyebrow: 'Gummies', title: 'Fruit Pectin Gummies', short: 'Gummies', slug: 'gummies' },
@@ -179,6 +182,41 @@ export default async function HomePage({ params }: HomePageProps) {
           Fusion Mushroom Bars EU is the European shop for Fusion chocolate bars, fruit pectin gummies, and curator boxes. A single bar stated on this page is €18, or £15.50 when pounds are shown. Parcels leave hubs in the Netherlands, Spain, Germany, and France. The bar is a confection, and the flavour text is the product page.
         </QuickAnswer>
       </section>
+
+      {activePromo && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="seasonal-winter-promo">
+          <div className="rounded-2xl border border-[#4A5D4E]/30 bg-[#121212] text-[#FBFBF9] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A5D4E] text-white px-3 py-1 text-xs font-semibold">
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> {activePromo.shortLabel}
+                </span>
+                <PromoCountdown endsAtIso={activePromo.endsAtIso} />
+              </div>
+              <h2 id="seasonal-winter-promo" className="font-serif text-2xl sm:text-3xl font-bold">
+                Winter Solstice &amp; Holiday Spend-and-Save
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Auto-applied at checkout through 3 Jan 2027 (CET): <strong>10% off €150+ (£130+)</strong> or <strong>15% off €220+ (£190+)</strong> on retail-priced items, plus <strong>Free European Courier from €240 (£210)</strong>.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <Link
+                href={`/${locale}/deals`}
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white px-5 py-3 text-xs font-semibold transition"
+              >
+                Explore Winter Deals <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href={`/${locale}/products/fusion-10-bar-boutique-box`}
+                className="min-h-[44px] inline-flex items-center gap-2 rounded-lg border border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-neutral-100 px-5 py-3 text-xs font-semibold transition"
+              >
+                10-Bar Box (€130)
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" aria-labelledby="shop-notes">
         <h2 id="shop-notes" className="font-serif text-2xl sm:text-3xl font-bold text-[#121212]">What should I read first?</h2>

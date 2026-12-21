@@ -122,6 +122,7 @@ export default function Footer() {
           <h4 className="font-semibold text-neutral-200 tracking-wider uppercase text-[11px]">Shop</h4>
           <ul className="space-y-2 text-neutral-400">
             <li><Link href={`/${locale}/shop`} className="hover:text-white transition">All products</Link></li>
+            <li><Link href={`/${locale}/deals`} className="text-[#88A48D] font-semibold hover:text-white transition">Seasonal Deals</Link></li>
             <li><Link href={`/${locale}/shop?category=artisan-chocolate-bars`} className="hover:text-white transition">Artisan Chocolate Bars (6g)</Link></li>
             <li><Link href={`/${locale}/shop?category=gummies`} className="hover:text-white transition">Fruit Pectin Gummies (4g)</Link></li>
             <li><Link href={`/${locale}/shop?category=bundles-collections`} className="hover:text-white transition">Boutique Curated Boxes</Link></li>

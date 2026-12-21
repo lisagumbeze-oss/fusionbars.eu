@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     '',
     '/shop',
+    '/deals',
     '/wholesale',
     '/about',
     '/faq',

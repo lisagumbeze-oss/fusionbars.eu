@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-21T15:30:00+01:00",
+  "timezone": "Europe/Berlin",
+  "location": {
+    "region": "Europe (EU27 + UK/EEA)",
+    "hubs": ["NL", "ES", "DE", "FR"],
+    "currencies": ["EUR", "GBP"],
+    "season": "Northern Hemisphere Winter (Winter Solstice)",
+    "window": "2026-12-21 to 2027-03-21"
+  },
+  "occasions": [
+    {
+      "id": "winter-solstice-christmas-2026",
+      "name": "Winter Solstice & Holiday Gifting",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-25",
+      "type": "seasonal_gifting",
+      "category": "gifting",
+      "relevance": "high",
+      "leadTimeDays": 0,
+      "notes": "Winter Solstice (Dec 21) through Christmas Day; peak gifting & tasting-box demand across NL, DE, FR, ES, IT, UK."
+    },
+    {
+      "id": "boxing-day-year-end-2026",
+      "name": "Boxing Day & Year-End Winter Event",
+      "startDate": "2026-12-26",
+      "endDate": "2026-12-31",
+      "type": "shopping_event",
+      "category": "shopping",
+      "relevance": "high",
+      "leadTimeDays": 2,
+      "notes": "UK/IE Boxing Day (Dec 26) and post-Christmas European online shopping week."
+    },
+    {
+      "id": "new-year-2027",
+      "name": "New Year 2027 Fresh Start",
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-03",
+      "type": "cultural_holiday",
+      "category": "payday_and_reset",
+      "relevance": "medium",
+      "leadTimeDays": 3,
+      "notes": "New Year weekend; strong microdose/reset & curator box interest."
+    },
+    {
+      "id": "eu-winter-sales-2027",
+      "name": "Official European Winter Sales (Soldes / Saldi / Rebajas)",
+      "startDate": "2027-01-02",
+      "endDate": "2027-02-02",
+      "type": "regulated_shopping_event",
+      "category": "shopping",
+      "relevance": "high",
+      "leadTimeDays": 5,
+      "notes": "BE Jan 2-31, IT Jan 5+, FR Jan 6-Feb 2, ES Jan 6/7+, DE late Jan. EU 30-day lowest-price compliance applies."
+    },
+    {
+      "id": "january-payday-2027",
+      "name": "January Payday & Mid-Winter Restock",
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "type": "payday_cycle",
+      "category": "payday",
+      "relevance": "medium",
+      "leadTimeDays": 4,
+      "notes": "End-of-month European salary cycle."
+    },
+    {
+      "id": "valentines-day-2027",
+      "name": "Valentine's Day Artisan Gifting",
+      "startDate": "2027-02-07",
+      "endDate": "2027-02-14",
+      "type": "gifting_holiday",
+      "category": "gifting",
+      "relevance": "high",
+      "leadTimeDays": 7,
+      "notes": "Natural fit for Belgian couverture chocolate bars and 10-bar boutique boxes."
+    },
+    {
+      "id": "february-payday-2027",
+      "name": "Late-Winter Payday Bundle Week",
+      "startDate": "2027-02-24",
+      "endDate": "2027-02-28",
+      "type": "payday_cycle",
+      "category": "payday",
+      "relevance": "medium",
+      "leadTimeDays": 4,
+      "notes": "End-of-month European salary cycle."
+    },
+    {
+      "id": "spring-equinox-2027",
+      "name": "Early Spring & Equinox Preview",
+      "startDate": "2027-03-15",
+      "endDate": "2027-03-21",
+      "type": "seasonal_transition",
+      "category": "seasonal",
+      "relevance": "medium",
+      "leadTimeDays": 5,
+      "notes": "Transition into European Spring (March 20 equinox)."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "campaignId": "winter-solstice-2026",
+  "title": "Winter Solstice & Holiday Spend-and-Save",
+  "startsAt": "2026-12-21T00:00:00+01:00",
+  "endsAt": "2027-01-03T23:59:59+01:00",
+  "landingUrl": "https://fusionbars.eu/en/deals",
+  "assets": [
+    { "type": "og_image", "path": "/promos/winter-solstice-2026/og-1200x630.svg", "dimensions": "1200x630" },
+    { "type": "social_post", "path": "/promos/winter-solstice-2026/post-1080x1080.svg", "dimensions": "1080x1080" },
+    { "type": "social_story", "path": "/promos/winter-solstice-2026/story-1080x1920.svg", "dimensions": "1080x1920" }
+  ]
+}
