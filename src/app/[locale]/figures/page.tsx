@@ -11,8 +11,8 @@ interface FiguresPageProps {
 }
 
 const ROWS = [
-  ['Single Fusion chocolate bar, as stated on the homepage', '€20, or £17.50 when pounds are shown'],
-  ['10-bar tasting box, as stated on the homepage', '€150, or £128 when pounds are shown'],
+  ['Single Fusion chocolate bar, as stated on the homepage', '€18, or £15.50 when pounds are shown'],
+  ['10-bar tasting box, as stated on the homepage', '€130, or £110.50 when pounds are shown'],
   ['Bank transfer minimum', '€100 of merchandise, or £100 in pounds'],
   ['Cryptocurrency reduction', '10% off the merchandise subtotal. Shipping is not reduced.'],
   ['Cryptocurrency accepted', 'Bitcoin, Ethereum, and Bitcoin Cash'],
@@ -50,7 +50,7 @@ export default async function FiguresPage({ params }: FiguresPageProps) {
           </nav>
           <h1 className="mt-8 font-serif text-4xl sm:text-5xl font-bold tracking-tight text-[#121212] leading-[1.1]">Which figures does this shop publish?</h1>
           <QuickAnswer className="mt-6 rounded-2xl border border-[#E5E3DD] bg-white px-5 py-4">
-            These are the store’s own prices and thresholds, copied from pages already on fusionbars.eu. A single stated bar is €20. The 10-bar tasting box is €150. Bank transfer starts at €100 of merchandise. Cryptocurrency takes 10% off that merchandise. This page is not a market-size report.
+            These are the store’s own prices and thresholds, copied from pages already on fusionbars.eu. A single stated bar is €18. The 10-bar tasting box is €130. Bank transfer starts at €100 of merchandise. Cryptocurrency takes 10% off that merchandise. This page is not a market-size report.
           </QuickAnswer>
         </div>
       </section>
@@ -77,7 +77,7 @@ export default async function FiguresPage({ params }: FiguresPageProps) {
         <section aria-labelledby="figure-sources" className="space-y-3 text-sm text-[#5C5852] leading-relaxed">
           <h2 id="figure-sources" className="font-serif text-2xl font-bold text-[#121212]">Which outside pages does the shop cite?</h2>
           <p>ISO/IEC 17025, the International Cocoa Organization, and EU food information for consumers. Those three links are in the references at the bottom of the page. They are not sales statistics for this shop.</p>
-          <p>A product page can print a different price from the €20 bar. That page is the price for that item. Delivery days are not published here.</p>
+          <p>A product page can print a different price from the €18 bar. That page is the price for that item. Delivery days are not published here.</p>
         </section>
       </section>
     </div>

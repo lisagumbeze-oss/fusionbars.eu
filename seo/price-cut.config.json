@@ -1,0 +1,25 @@
+{
+  "mode": "permanent",
+  "minPercent": 10,
+  "maxPercent": 15,
+  "stepPercent": 0.5,
+  "distribution": "uniform",
+  "seed": "fusionbars-eu-20261221-price-cut-v1",
+  "marginFloorPercent": 10,
+  "rounding": {
+    "strategy": "storeDefault",
+    "endings": [".00", ".50"],
+    "increment": 50
+  },
+  "onSaleProducts": "adjustBoth",
+  "groupBy": "familyKey",
+  "excludeCategories": [],
+  "excludeProducts": [],
+  "minimumPrice": 100,
+  "showPriceDropBadge": false,
+  "showStrikethrough": false,
+  "scheduled": {
+    "start": null,
+    "end": null
+  }
+}

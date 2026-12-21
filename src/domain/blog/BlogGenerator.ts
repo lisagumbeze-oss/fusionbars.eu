@@ -120,10 +120,10 @@ function buildGroundedOfflineDraft(topic: TopicItem, config: BlogConfig): DraftP
   const rawTitle = topic.workingTitle.length > 64 ? `${topic.workingTitle.slice(0, 56).trim()} | Fusion EU` : topic.workingTitle;
   const slug = slugClean(topic.url.replace('/en/news/', '')) || slugClean(topic.workingTitle);
 
-  const metaDescription = `Factual guide to ${kw} at Fusion Mushroom Bars EU: €20 single bars, 5%–15% bulk tiers, SEPA & crypto payments, and European hub dispatch.`
+  const metaDescription = `Factual guide to ${kw} at Fusion Mushroom Bars EU: €18 single bars, 10%–30% bulk tiers, SEPA & crypto payments, and European hub dispatch.`
     .slice(0, 159);
 
-  const quickAnswer = `On fusionbars.eu, ${kw} refers to published European confectionery items priced in euro (€20.00 single bar, €150.00 10-bar tasting box) with pound display alongside. Quantities of 10+ units automatically qualify for 5% to 15% wholesale tier discounts, paid by SEPA bank transfer or cryptocurrency and shipped from NL, ES, DE, and FR hubs.`;
+  const quickAnswer = `On fusionbars.eu, ${kw} refers to published European confectionery items priced in euro (€18.00 single bar, €130.00 10-bar tasting box) with pound display alongside. Quantities of 6+ units automatically qualify for 10% to 30% wholesale tier discounts, paid by SEPA bank transfer or cryptocurrency and shipped from NL, ES, DE, and FR hubs.`;
 
   const sections: DraftPayload['sections'] = [
     {
@@ -141,15 +141,17 @@ function buildGroundedOfflineDraft(topic: TopicItem, config: BlogConfig): DraftP
     {
       heading: `Published pricing and automatic bulk tiers for ${kw}`,
       paragraphs: [
-        `Single artisan chocolate bars are priced at €20.00 (or £17.50 when GBP display is active), and the 10-bar boutique tasting box is listed at €150.00 (or £128.00). Those base rates remain uniform across all supported European destination countries.`,
+        `Single artisan chocolate bars are priced at €18.00 (or £15.50 when GBP display is active), and the 10-bar boutique tasting box is listed at €130.00 (or £110.50). Those base rates remain uniform across all supported European destination countries.`,
         `For customers ordering larger volumes or restocking collective assortments around ${kw}, quantity tiers activate automatically in both the product page calculator and the Bulk Order Builder—with zero application forms or account approval delays.`,
       ],
       bullets: [
-        'Retail tier (1 to 9 units): standard base unit rate (€20.00 per single bar).',
-        'Bulk 1 tier (10 to 49 units): automatic 5% discount per unit (€19.00 per single bar).',
-        'Bulk 2 tier (50 to 99 units): automatic 10% discount per unit (€18.00 per single bar).',
-        'Bulk 3 tier (100+ units): automatic 15% discount per unit (€17.00 per single bar).',
-        'Mixed flavors of the same product automatically combine toward higher discount tiers.',
+        'Retail tier (1 to 5 units): standard base unit rate (€18.00 per single bar).',
+        'Bulk 1 tier (6 to 11 units): automatic 10% discount per unit (€16.20 per single bar).',
+        'Bulk 2 tier (12 to 24 units): automatic 15% discount per unit (€15.30 per single bar).',
+        'Bulk 3 tier (25 to 49 units): automatic 20% discount per unit (€14.40 per single bar).',
+        'Bulk 4 tier (50 to 99 units): automatic 25% discount per unit (€13.50 per single bar).',
+        'Bulk 5 tier (100+ units): automatic 30% discount per unit (€12.60 per single bar).',
+        'Mixed items combine automatically across your bulk order toward higher discount tiers.',
       ],
     },
     {

@@ -62,9 +62,9 @@ export default async function ComparePage({ params }: ComparePageProps) {
               </tr>
               <tr className="border-t border-[#E5E3DD]">
                 <th className="px-4 py-3 font-semibold text-[#121212]">What published price is stated?</th>
-                <td className="px-4 py-3">€20 for the single bar named on the homepage, or £17.50 in pounds. A collaboration page can print another price.</td>
+                <td className="px-4 py-3">€18 for the single bar named on the homepage, or £15.50 in pounds. A collaboration page can print another price.</td>
                 <td className="px-4 py-3">The amount on that gummy’s product page.</td>
-                <td className="px-4 py-3">€150 for the 10-bar tasting box, or £128 in pounds.</td>
+                <td className="px-4 py-3">€130 for the 10-bar tasting box, or £110.50 in pounds.</td>
               </tr>
               <tr className="border-t border-[#E5E3DD]">
                 <th className="px-4 py-3 font-semibold text-[#121212]">Is it a treatment?</th>

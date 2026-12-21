@@ -14,7 +14,10 @@
     "blog:generate": "tsx scripts/blog.ts generate",
     "blog:publish": "tsx scripts/blog.ts publish",
     "blog:check": "tsx scripts/blog.ts check",
-    "blog:unpublish": "tsx scripts/blog.ts unpublish"
+    "blog:unpublish": "tsx scripts/blog.ts unpublish",
+    "prices:cut:preview": "tsx scripts/price-cut.ts preview",
+    "prices:cut:apply": "tsx scripts/price-cut.ts apply",
+    "prices:rollback": "tsx scripts/price-cut.ts rollback"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

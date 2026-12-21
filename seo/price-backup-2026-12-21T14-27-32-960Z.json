@@ -1,0 +1,615 @@
+{
+  "adjustmentId": "adj_2026-12-21T14-27-32-960Z",
+  "seed": "fusionbars-eu-20261221-price-cut-v1",
+  "createdAt": "2026-12-21T14:27:32.961Z",
+  "variants": [
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_0",
+      "sku": "FUS-BAR-6G-ALMOND",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_1",
+      "sku": "FUS-BAR-6G-BIRTHD",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_2",
+      "sku": "FUS-BAR-6G-CINNAM",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_3",
+      "sku": "FUS-BAR-6G-COOKIE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_4",
+      "sku": "FUS-BAR-6G-COOKIE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_5",
+      "sku": "FUS-BAR-6G-COTTON",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_6",
+      "sku": "FUS-BAR-6G-FERRER",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_7",
+      "sku": "FUS-BAR-6G-FRUITL",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_8",
+      "sku": "FUS-BAR-6G-HEATHE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_9",
+      "sku": "FUS-BAR-6G-HORCHA",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_10",
+      "sku": "FUS-BAR-6G-KAPNKR",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_11",
+      "sku": "FUS-BAR-6G-KEYLIM",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_12",
+      "sku": "FUS-BAR-6G-KITKAT",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_13",
+      "sku": "FUS-BAR-6G-LEMONB",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_14",
+      "sku": "FUS-BAR-6G-MANDMS",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_15",
+      "sku": "FUS-BAR-6G-MATCHA",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_16",
+      "sku": "FUS-BAR-6G-MILKCH",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_17",
+      "sku": "FUS-BAR-6G-MOCHAE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_18",
+      "sku": "FUS-BAR-6G-NERDSR",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_19",
+      "sku": "FUS-BAR-6G-PEANUT",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_20",
+      "sku": "FUS-BAR-6G-PRETZE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_21",
+      "sku": "FUS-BAR-6G-RASPBE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_22",
+      "sku": "FUS-BAR-6G-ROCKYR",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_23",
+      "sku": "FUS-BAR-6G-STRAWB",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_24",
+      "sku": "FUS-BAR-6G-THINMI",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_artisan_chocolate_bar_6g",
+      "slug": "fusion-artisan-mushroom-chocolate-bar",
+      "variantId": "var_bar_25",
+      "sku": "FUS-BAR-6G-TWIXYC",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_laughing_gas_fusion_bar_6g",
+      "slug": "laughing-gas-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_lg_0",
+      "sku": "FUS-LG-6G-CRUNCH",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_laughing_gas_fusion_bar_6g",
+      "slug": "laughing-gas-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_lg_1",
+      "sku": "FUS-LG-6G-WHITET",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_laughing_gas_fusion_bar_6g",
+      "slug": "laughing-gas-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_lg_2",
+      "sku": "FUS-LG-6G-TREMEN",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_high_tolerance_fusion_bar_6g",
+      "slug": "high-tolerance-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_ht_0",
+      "sku": "FUS-HT-6G-BRAINH",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_high_tolerance_fusion_bar_6g",
+      "slug": "high-tolerance-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_ht_1",
+      "sku": "FUS-HT-6G-FUNDIP",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_high_tolerance_fusion_bar_6g",
+      "slug": "high-tolerance-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_ht_2",
+      "sku": "FUS-HT-6G-PUFFZG",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_high_tolerance_fusion_bar_6g",
+      "slug": "high-tolerance-x-fusion-artisan-chocolate-bar",
+      "variantId": "var_ht_3",
+      "sku": "FUS-HT-6G-ZABORE",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_0",
+      "sku": "FUS-GUM-4G-BERRYC",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_1",
+      "sku": "FUS-GUM-4G-CACTUS",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_2",
+      "sku": "FUS-GUM-4G-CHERRY",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_3",
+      "sku": "FUS-GUM-4G-GRAPES",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_4",
+      "sku": "FUS-GUM-4G-HAWAII",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_5",
+      "sku": "FUS-GUM-4G-LAVEND",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_6",
+      "sku": "FUS-GUM-4G-PASSIO",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_7",
+      "sku": "FUS-GUM-4G-RASPBE",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_8",
+      "sku": "FUS-GUM-4G-SOURAP",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_9",
+      "sku": "FUS-GUM-4G-WATERM",
+      "priceEUR": 2000,
+      "priceGBP": 1750
+    },
+    {
+      "productId": "prod_fusion_mushroom_fruit_gummies_4g",
+      "slug": "fusion-mushroom-fruit-gummies",
+      "variantId": "var_gum_10",
+      "sku": "FUS-GUM-4G-LAUGHI",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_0",
+      "sku": "FUS-VAP-2ML-APPLES",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_1",
+      "sku": "FUS-VAP-2ML-BERRYL",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_2",
+      "sku": "FUS-VAP-2ML-BUBBAK",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_3",
+      "sku": "FUS-VAP-2ML-CACTUS",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_4",
+      "sku": "FUS-VAP-2ML-CHEMDA",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_5",
+      "sku": "FUS-VAP-2ML-CHERRY",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_6",
+      "sku": "FUS-VAP-2ML-GRAPEA",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_7",
+      "sku": "FUS-VAP-2ML-GUAVAP",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_8",
+      "sku": "FUS-VAP-2ML-LAVEND",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_9",
+      "sku": "FUS-VAP-2ML-MAUIPI",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_botanical_vaporizer_2ml",
+      "slug": "fusion-botanical-vaporizer",
+      "variantId": "var_vape_10",
+      "sku": "FUS-VAP-2ML-PASSIO",
+      "priceEUR": 2500,
+      "priceGBP": 2150
+    },
+    {
+      "productId": "prod_fusion_microdose_botanical_capsules",
+      "slug": "fusion-microdose-botanical-capsules",
+      "variantId": "var_cap_0",
+      "sku": "FUS-CAP-30CT-STD",
+      "priceEUR": 4500,
+      "priceGBP": 3850
+    },
+    {
+      "productId": "prod_fusion_microdose_botanical_capsules",
+      "slug": "fusion-microdose-botanical-capsules",
+      "variantId": "var_cap_1",
+      "sku": "FUS-CAP-30CT-CLN",
+      "priceEUR": 5500,
+      "priceGBP": 4700
+    },
+    {
+      "productId": "prod_fusion_10_bar_boutique_box",
+      "slug": "fusion-10-bar-boutique-box",
+      "variantId": "var_box_10",
+      "sku": "FUS-BOX-10PK",
+      "priceEUR": 15000,
+      "priceGBP": 12800
+    },
+    {
+      "productId": "prod_fusion_30_bar_connoisseur_box",
+      "slug": "fusion-30-bar-connoisseur-box",
+      "variantId": "var_box_30",
+      "sku": "FUS-BOX-30PK",
+      "priceEUR": 39000,
+      "priceGBP": 33500
+    },
+    {
+      "productId": "prod_fusion_50_bar_wholesale_box",
+      "slug": "fusion-50-bar-wholesale-stacks-box",
+      "variantId": "var_box_50",
+      "sku": "FUS-BOX-50PK",
+      "priceEUR": 60000,
+      "priceGBP": 51000
+    },
+    {
+      "productId": "prod_fusion_100_bar_boutique_master_box",
+      "slug": "fusion-100-bar-master-collector-boutique-box",
+      "variantId": "var_box_100",
+      "sku": "FUS-BOX-100PK",
+      "priceEUR": 110000,
+      "priceGBP": 94000
+    },
+    {
+      "productId": "prod_fusion_chocolate_bars_wholesale",
+      "slug": "fusion-chocolate-bars-wholesale",
+      "variantId": "var_ws_bar_10",
+      "sku": "FUS-WS-BAR-10",
+      "priceEUR": 10728,
+      "priceGBP": 9086
+    },
+    {
+      "productId": "prod_fusion_chocolate_bars_wholesale",
+      "slug": "fusion-chocolate-bars-wholesale",
+      "variantId": "var_ws_bar_50",
+      "sku": "FUS-WS-BAR-50",
+      "priceEUR": 40229,
+      "priceGBP": 34073
+    },
+    {
+      "productId": "prod_fusion_chocolate_bars_wholesale",
+      "slug": "fusion-chocolate-bars-wholesale",
+      "variantId": "var_ws_bar_100",
+      "sku": "FUS-WS-BAR-100",
+      "priceEUR": 75988,
+      "priceGBP": 64360
+    },
+    {
+      "productId": "prod_high_tolerance_chocolate_bars_wholesale",
+      "slug": "high-tolerance-chocolate-bars-wholesale",
+      "variantId": "var_ws_ht_10",
+      "sku": "FUS-WS-HT-10",
+      "priceEUR": 10728,
+      "priceGBP": 9086
+    },
+    {
+      "productId": "prod_high_tolerance_chocolate_bars_wholesale",
+      "slug": "high-tolerance-chocolate-bars-wholesale",
+      "variantId": "var_ws_ht_50",
+      "sku": "FUS-WS-HT-50",
+      "priceEUR": 40229,
+      "priceGBP": 34073
+    },
+    {
+      "productId": "prod_high_tolerance_chocolate_bars_wholesale",
+      "slug": "high-tolerance-chocolate-bars-wholesale",
+      "variantId": "var_ws_ht_100",
+      "sku": "FUS-WS-HT-100",
+      "priceEUR": 75988,
+      "priceGBP": 64360
+    },
+    {
+      "productId": "prod_laughing_gas_chocolate_bars_wholesale",
+      "slug": "laughing-gas-chocolate-bars-wholesale",
+      "variantId": "var_ws_lg_10",
+      "sku": "FUS-WS-LG-10",
+      "priceEUR": 10728,
+      "priceGBP": 9086
+    },
+    {
+      "productId": "prod_laughing_gas_chocolate_bars_wholesale",
+      "slug": "laughing-gas-chocolate-bars-wholesale",
+      "variantId": "var_ws_lg_50",
+      "sku": "FUS-WS-LG-50",
+      "priceEUR": 40229,
+      "priceGBP": 34073
+    },
+    {
+      "productId": "prod_laughing_gas_chocolate_bars_wholesale",
+      "slug": "laughing-gas-chocolate-bars-wholesale",
+      "variantId": "var_ws_lg_100",
+      "sku": "FUS-WS-LG-100",
+      "priceEUR": 75988,
+      "priceGBP": 64360
+    },
+    {
+      "productId": "prod_fusion_gummies_wholesale",
+      "slug": "fusion-gummies-wholesale",
+      "variantId": "var_ws_gum_10",
+      "sku": "FUS-WS-GUM-10",
+      "priceEUR": 15198,
+      "priceGBP": 12872
+    },
+    {
+      "productId": "prod_fusion_gummies_wholesale",
+      "slug": "fusion-gummies-wholesale",
+      "variantId": "var_ws_gum_50",
+      "sku": "FUS-WS-GUM-50",
+      "priceEUR": 71518,
+      "priceGBP": 60574
+    },
+    {
+      "productId": "prod_fusion_gummies_wholesale",
+      "slug": "fusion-gummies-wholesale",
+      "variantId": "var_ws_gum_100",
+      "sku": "FUS-WS-GUM-100",
+      "priceEUR": 116217,
+      "priceGBP": 98433
+    },
+    {
+      "productId": "prod_fusion_vaporizers_wholesale",
+      "slug": "fusion-vaporizers-wholesale",
+      "variantId": "var_ws_vape_10",
+      "sku": "FUS-WS-VAPE-10",
+      "priceEUR": 17879,
+      "priceGBP": 15143
+    },
+    {
+      "productId": "prod_fusion_vaporizers_wholesale",
+      "slug": "fusion-vaporizers-wholesale",
+      "variantId": "var_ws_vape_50",
+      "sku": "FUS-WS-VAPE-50",
+      "priceEUR": 80458,
+      "priceGBP": 68146
+    },
+    {
+      "productId": "prod_fusion_vaporizers_wholesale",
+      "slug": "fusion-vaporizers-wholesale",
+      "variantId": "var_ws_vape_100",
+      "sku": "FUS-WS-VAPE-100",
+      "priceEUR": 134096,
+      "priceGBP": 113577
+    }
+  ]
+}

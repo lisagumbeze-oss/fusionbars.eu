@@ -41,12 +41,12 @@ const BUYING_QUESTIONS = [
   {
     question: 'How much for a Fusion chocolate bar in Italy?',
     answer:
-      'A single Fusion chocolate bar is €20, or £17.50 when the announcement bar is set to pounds. The euro price is the same for an Italian address. Standard delivery is €15, express is €20, and standard delivery is free once the merchandise reaches €300. Italy is packed from the France hub. Checkout shows the shipping figure for the address you enter.',
+      'A single Fusion chocolate bar is €18, or £15.50 when the announcement bar is set to pounds. The euro price is the same for an Italian address. Standard delivery is €15, express is €20, and standard delivery is free once the merchandise reaches €300. Italy is packed from the France hub. Checkout shows the shipping figure for the address you enter.',
   },
   {
     question: 'How much for craft chocolate bars in Belgium?',
     answer:
-      'Craft chocolate bars in this shop are the Fusion bars, at €20 each. A Belgian address ships from the Netherlands hub. The bag total is those bar prices plus the shipping method you choose, unless the merchandise reaches €300 and standard delivery is free.',
+      'Craft chocolate bars in this shop are the Fusion bars, at €18 each. A Belgian address ships from the Netherlands hub. The bag total is those bar prices plus the shipping method you choose, unless the merchandise reaches €300 and standard delivery is free.',
   },
 ] as const;
 
@@ -176,7 +176,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <QuickAnswer className="rounded-2xl border border-[#E5E3DD] bg-white px-5 py-4">
-          Fusion Mushroom Bars EU is the European shop for Fusion chocolate bars, fruit pectin gummies, and curator boxes. A single bar stated on this page is €20, or £17.50 when pounds are shown. Parcels leave hubs in the Netherlands, Spain, Germany, and France. The bar is a confection, and the flavour text is the product page.
+          Fusion Mushroom Bars EU is the European shop for Fusion chocolate bars, fruit pectin gummies, and curator boxes. A single bar stated on this page is €18, or £15.50 when pounds are shown. Parcels leave hubs in the Netherlands, Spain, Germany, and France. The bar is a confection, and the flavour text is the product page.
         </QuickAnswer>
       </section>
 
@@ -380,14 +380,14 @@ export default async function HomePage({ params }: HomePageProps) {
               Curated for collective tasting clubs, hospitality, and connoisseurs. Every multi-bar box is individually foil-sealed and packed into insulated archival presentation boxes with complimentary European express courier dispatch.
             </p>
             <p className="text-sm text-neutral-400 leading-relaxed">
-              How much for Fusion Bars in Ireland starts at €20 for a single chocolate bar. The 10-bar tasting box linked here is €150, or £128 when prices are shown in pounds.
+              How much for Fusion Bars in Ireland starts at €18 for a single chocolate bar. The 10-bar tasting box linked here is €130, or £110.50 when prices are shown in pounds.
             </p>
             <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold">
               <Link
                 href={`/${locale}/wholesale`}
                 className="px-6 py-3 rounded-lg bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white transition flex items-center gap-2 motion-safe:active:scale-[0.98]"
               >
-                Wholesale &amp; Bulk Tiers (Save up to 15%) <ArrowRight className="w-4 h-4" />
+                Wholesale &amp; Bulk Tiers (Save up to 30%) <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href={`/${locale}/shop?category=bundles-collections`}
@@ -399,7 +399,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 href={`/${locale}/products/fusion-10-bar-boutique-box`}
                 className="px-6 py-3 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 transition border border-neutral-700 motion-safe:active:scale-[0.98]"
               >
-                10-Bar Tasting Selection (€150)
+                10-Bar Tasting Selection (€130)
               </Link>
             </div>
           </div>

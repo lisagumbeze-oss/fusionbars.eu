@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Catalog Price Cut Preview (2026-12-21)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; color: #121212; background: #fbfbf9; }
+    h1, h2 { margin-bottom: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+    .card { background: #fff; border: 1px solid #e5e3dd; border-radius: 10px; padding: 14px; }
+    .label { font-size: 12px; color: #5c5852; }
+    .value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e3dd; margin-top: 12px; font-size: 13px; }
+    th, td { border-bottom: 1px solid #e5e3dd; padding: 8px 10px; text-align: left; }
+    th { background: #f3f1ec; }
+    .mono { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <h1>Catalog Price Cut — Dry-Run Preview (2026-12-21)</h1>
+  <p>Mode: <strong>permanent</strong> | Seed: <span class="mono">fusionbars-eu-20261221-price-cut-v1</span> | DB ProductVariants: <strong>3</strong></p>
+  <div class="cards">
+    <div class="card"><div class="label">Products Changed / Skipped</div><div class="value">15 / 0</div></div>
+    <div class="card"><div class="label">Variants Changed / Skipped</div><div class="value">76 / 0</div></div>
+    <div class="card"><div class="label">Average / Median Cut</div><div class="value">12.03% / 12.50%</div></div>
+    <div class="card"><div class="label">Sum of Variant EUR Prices</div><div class="value">€11697.01 &rarr; €10276.44</div></div>
+    <div class="card"><div class="label">Sum of Variant GBP Prices</div><div class="value">£9950.02 &rarr; £8728.45</div></div>
+  </div>
+  <h2>Per-Product Cut Preview (Representative Variant)</h2>
+  <table>
+    <thead><tr><th>Product</th><th>Category</th><th>Target %</th><th>Old EUR</th><th>New EUR</th><th>Old GBP</th><th>New GBP</th><th>Effective EUR / GBP</th></tr></thead>
+    <tbody>
+      <tr><td>Fusion Artisan Mushroom Chocolate Bar (6g) — How to Buy in the Netherlands</td><td>artisan-chocolate-bars</td><td class="mono">11.0%</td><td class="mono">€20.00</td><td class="mono"><strong>€18.00</strong></td><td class="mono">£17.50</td><td class="mono"><strong>£15.50</strong></td><td class="mono">10.00% / 11.43%</td></tr>
+<tr><td>Laughing Gas × Fusion Artisan Chocolate Bar (6g) — How to Buy in the United Kingdom</td><td>artisan-chocolate-bars</td><td class="mono">12.0%</td><td class="mono">€25.00</td><td class="mono"><strong>€22.00</strong></td><td class="mono">£21.50</td><td class="mono"><strong>£19.00</strong></td><td class="mono">12.00% / 11.63%</td></tr>
+<tr><td>High Tolerance × Fusion Artisan Chocolate Bar (6g) — How to Buy in Germany</td><td>artisan-chocolate-bars</td><td class="mono">14.0%</td><td class="mono">€25.00</td><td class="mono"><strong>€21.50</strong></td><td class="mono">£21.50</td><td class="mono"><strong>£18.50</strong></td><td class="mono">14.00% / 13.95%</td></tr>
+<tr><td>Fusion Mushroom Fruit Pectin Gummies (4g) — How to Buy in Italy</td><td>gummies</td><td class="mono">10.5%</td><td class="mono">€20.00</td><td class="mono"><strong>€18.00</strong></td><td class="mono">£17.50</td><td class="mono"><strong>£15.50</strong></td><td class="mono">10.00% / 11.43%</td></tr>
+<tr><td>Fusion Botanical Vaporizer (2ml Disposable) — How to Buy in Spain</td><td>botanical-vaporizers</td><td class="mono">10.5%</td><td class="mono">€25.00</td><td class="mono"><strong>€22.50</strong></td><td class="mono">£21.50</td><td class="mono"><strong>£19.00</strong></td><td class="mono">10.00% / 11.63%</td></tr>
+<tr><td>Fusion Microdose Botanical Capsules (30 Count) — How to Buy in France</td><td>capsules</td><td class="mono">12.5%</td><td class="mono">€45.00</td><td class="mono"><strong>€39.50</strong></td><td class="mono">£38.50</td><td class="mono"><strong>£33.50</strong></td><td class="mono">12.22% / 12.99%</td></tr>
+<tr><td>Fusion 10-Bar Boutique Curated Box — How to Buy in Belgium</td><td>bundles-collections</td><td class="mono">13.5%</td><td class="mono">€150.00</td><td class="mono"><strong>€130.00</strong></td><td class="mono">£128.00</td><td class="mono"><strong>£110.50</strong></td><td class="mono">13.33% / 13.67%</td></tr>
+<tr><td>Fusion 30-Bar Connoisseur Collector Box — How to Buy in Austria</td><td>bundles-collections</td><td class="mono">12.5%</td><td class="mono">€390.00</td><td class="mono"><strong>€341.50</strong></td><td class="mono">£335.00</td><td class="mono"><strong>£293.00</strong></td><td class="mono">12.44% / 12.54%</td></tr>
+<tr><td>Fusion 50-Bar Wholesale Stacks Box — How to Buy in Portugal</td><td>bundles-collections</td><td class="mono">10.0%</td><td class="mono">€600.00</td><td class="mono"><strong>€540.00</strong></td><td class="mono">£510.00</td><td class="mono"><strong>£459.00</strong></td><td class="mono">10.00% / 10.00%</td></tr>
+<tr><td>Fusion 100-Bar Master Collector Boutique Box — How to Buy in Ireland</td><td>bundles-collections</td><td class="mono">10.5%</td><td class="mono">€1100.00</td><td class="mono"><strong>€984.50</strong></td><td class="mono">£940.00</td><td class="mono"><strong>£841.50</strong></td><td class="mono">10.50% / 10.48%</td></tr>
+<tr><td>Fusion Chocolate Bars Wholesale — How to Buy in Sweden</td><td>wholesale</td><td class="mono">12.5%</td><td class="mono">€107.28</td><td class="mono"><strong>€93.87</strong></td><td class="mono">£90.86</td><td class="mono"><strong>£79.50</strong></td><td class="mono">12.50% / 12.50%</td></tr>
+<tr><td>High Tolerance × Fusion Chocolate Bars Wholesale — How to Buy in Switzerland</td><td>wholesale</td><td class="mono">12.5%</td><td class="mono">€107.28</td><td class="mono"><strong>€93.87</strong></td><td class="mono">£90.86</td><td class="mono"><strong>£79.50</strong></td><td class="mono">12.50% / 12.50%</td></tr>
+<tr><td>Laughing Gas × Fusion Chocolate Bars Wholesale — How to Buy in Poland</td><td>wholesale</td><td class="mono">12.5%</td><td class="mono">€107.28</td><td class="mono"><strong>€93.87</strong></td><td class="mono">£90.86</td><td class="mono"><strong>£79.50</strong></td><td class="mono">12.50% / 12.50%</td></tr>
+<tr><td>Fusion Gummies Wholesale — How to Buy in Denmark</td><td>wholesale</td><td class="mono">14.0%</td><td class="mono">€151.98</td><td class="mono"><strong>€130.70</strong></td><td class="mono">£128.72</td><td class="mono"><strong>£110.70</strong></td><td class="mono">14.00% / 14.00%</td></tr>
+<tr><td>Fusion Vaporizers Wholesale — How to Buy in Greece</td><td>wholesale</td><td class="mono">12.0%</td><td class="mono">€178.79</td><td class="mono"><strong>€157.34</strong></td><td class="mono">£151.43</td><td class="mono"><strong>£133.26</strong></td><td class="mono">12.00% / 12.00%</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

@@ -35,7 +35,7 @@ const TERMS: Array<{ term: string; definition: string }> = [
   {
     term: 'Curator box',
     definition:
-      'A packed selection from the range. The 10-bar tasting box published on the homepage is €150, or £128 when pounds are shown. A box is its own product page. It does not replace the description of each bar inside it.',
+      'A packed selection from the range. The 10-bar tasting box published on the homepage is €130, or £110.50 when pounds are shown. A box is its own product page. It does not replace the description of each bar inside it.',
   },
   {
     term: 'Belgian couverture',

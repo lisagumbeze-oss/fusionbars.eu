@@ -557,8 +557,8 @@ export class DomainTestSuite {
       const chocolateBar = CatalogService.getProductBySlug('fusion-artisan-mushroom-chocolate-bar');
       if (!chocolateBar) throw new Error('Core chocolate bar missing');
       const v = chocolateBar.variants[0];
-      if (v.priceEUR !== 2000) throw new Error(`Expected priceEUR 2000, got ${v.priceEUR}`);
-      if (v.priceGBP !== 1750) throw new Error(`Expected priceGBP 1750, got ${v.priceGBP}`);
+      if (v.priceEUR !== 1800) throw new Error(`Expected priceEUR 1800, got ${v.priceEUR}`);
+      if (v.priceGBP !== 1550) throw new Error(`Expected priceGBP 1550, got ${v.priceGBP}`);
     });
 
     // ----------------------------------------------------
@@ -981,7 +981,7 @@ export class DomainTestSuite {
     // ----------------------------------------------------
     await run('Order Creation Pipeline', 'Should atomically create order with unique FB-EU-YYYY-XXXXX reference and price snapshots', async () => {
       const order = await createConfiguredOrder({
-        items: [{ variantId: 'var_bar_1', quantity: 5 }],
+        items: [{ variantId: 'var_bar_1', quantity: 7 }],
         currency: 'EUR',
         shippingAddress: {
           firstName: 'Pierre',
@@ -1005,10 +1005,10 @@ export class DomainTestSuite {
         throw new Error(`Initial status must be PENDING_PAYMENT, got ${order.order.status}`);
       }
 
-      // Check item snapshot
+      // Check item snapshot (7 units unlocks Bulk 1 10% off €18.00 -> €16.20/unit, €113.40 total)
       const item = order.order.items[0];
-      if (item.unitPrice !== 2000 || item.lineTotal !== 10000) {
-        throw new Error(`Authoritative line total snapshot incorrect: ${item.lineTotal}`);
+      if (item.unitPrice !== 1620 || item.lineTotal !== 11340) {
+        throw new Error(`Authoritative line total snapshot incorrect: ${item.unitPrice} / ${item.lineTotal}`);
       }
 
       if (order.paymentInstructions.details.iban) {
@@ -1106,7 +1106,7 @@ export class DomainTestSuite {
       }
 
       const sepa = await createConfiguredOrder({
-        items: [{ variantId: 'var_bar_1', quantity: 5 }],
+        items: [{ variantId: 'var_bar_1', quantity: 7 }],
         currency: 'EUR',
         shippingAddress: { ...address, email: `sepa.${Date.now()}@fusionbars.eu` },
         shippingMethodCode: 'STANDARD',
@@ -1117,7 +1117,7 @@ export class DomainTestSuite {
       let crypto;
       try {
         crypto = await createConfiguredOrder({
-          items: [{ variantId: 'var_bar_1', quantity: 5 }],
+          items: [{ variantId: 'var_bar_1', quantity: 7 }],
           currency: 'EUR',
           shippingAddress: address,
           shippingMethodCode: 'STANDARD',
@@ -1369,7 +1369,7 @@ export class DomainTestSuite {
     await run('Carrier Tracking Unavailable', 'Public order lookup must not expose carrier APIs or internal logistics hub routing', async () => {
       // Create a test order
       const orderRes = await createConfiguredOrder({
-        items: [{ variantId: 'var_bar_1', quantity: 5 }],
+        items: [{ variantId: 'var_bar_1', quantity: 7 }],
         currency: 'EUR',
         shippingAddress: {
           firstName: 'Helena',
@@ -1771,7 +1771,7 @@ export class DomainTestSuite {
     await run('Object Storage Authorization & Presigned URL Gates', 'Should securely store proof and authorize only owner or admin', async () => {
       // Create a test order
       const orderRes = await createConfiguredOrder({
-        items: [{ variantId: 'var_bar_1', quantity: 5 }],
+        items: [{ variantId: 'var_bar_1', quantity: 7 }],
         currency: 'EUR',
         shippingAddress: {
           firstName: 'Klaus',
@@ -5477,7 +5477,7 @@ export class DomainTestSuite {
         }
       }
       const created = await createConfiguredOrder({
-        items: [{ variantId: 'var_bar_1', quantity: 5 }],
+        items: [{ variantId: 'var_bar_1', quantity: 7 }],
         currency: 'EUR',
         shippingAddress: {
           firstName: 'Ada',
@@ -5521,7 +5521,7 @@ export class DomainTestSuite {
         }
         if (purchased) throw new Error('Unpublished product entered checkout');
         const stored = await CommerceRepository.findOrderByIdOrNumber(created.order.orderNumber);
-        if (!stored || stored.items[0].unitPrice !== priceBefore || stored.items[0].quantity !== 5) {
+        if (!stored || stored.items[0].unitPrice !== priceBefore || stored.items[0].quantity !== 7) {
           throw new Error('Unpublishing rewrote a historical order');
         }
       } finally {
@@ -6532,7 +6532,7 @@ export class DomainTestSuite {
         if (badMime.valid) throw new Error('Invalid MIME was accepted');
 
         const orderRes = await createConfiguredOrder({
-          items: [{ variantId: 'var_bar_1', quantity: 5 }],
+          items: [{ variantId: 'var_bar_1', quantity: 7 }],
           currency: 'EUR',
           shippingAddress: { firstName: 'Ada', lastName: 'Storage', email: 'ada.storage@example.com', streetAddress: '1 Store Lane', city: 'Berlin', postalCode: '10115', countryCode: 'DE', phone: '+49 151 00000000' },
           shippingMethodCode: 'STANDARD',

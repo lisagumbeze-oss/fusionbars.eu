@@ -87,12 +87,12 @@ const FAQS = [
   {
     question: 'How much for a mushroom bar in Portugal?',
     answer:
-      'A mushroom bar is the Fusion chocolate bar, priced at €20, or £17.50 when the announcement bar shows pounds. A Portuguese address is packed from the Spain hub. Standard shipping is €15 and express is €20. Standard shipping is free from €300 of merchandise, or £260 in pounds.',
+      'A mushroom bar is the Fusion chocolate bar, priced at €18, or £15.50 when the announcement bar shows pounds. A Portuguese address is packed from the Spain hub. Standard shipping is €15 and express is €20. Standard shipping is free from €300 of merchandise, or £260 in pounds.',
   },
   {
     question: 'Can I order Fusion Bars to Sweden?',
     answer:
-      'Yes, when checkout accepts the address. Sweden is served from the Netherlands hub, with the same plain packaging and the same euro prices as the rest of the European list. A single bar is €20.',
+      'Yes, when checkout accepts the address. Sweden is served from the Netherlands hub, with the same plain packaging and the same euro prices as the rest of the European list. A single bar is €18.',
   },
   {
     question: 'Do you ship artisan chocolate to Switzerland?',
@@ -133,7 +133,7 @@ export default async function FaqPage({ params }: FaqPageProps) {
             Practical answers for the European store: how to buy, where an order can go, what a bar costs, and how a parcel leaves the hub.
           </p>
           <QuickAnswer className="mt-6 rounded-2xl border border-[#E5E3DD] bg-white px-5 py-4">
-            Fusion Bars are chocolate bars, fruit pectin gummies, and curator boxes from this European shop. A stated single bar is €20. Eat it as chocolate. Parcels leave the Netherlands, Spain, Germany, or France. The shop does not replace a supplement and does not give medical advice.
+            Fusion Bars are chocolate bars, fruit pectin gummies, and curator boxes from this European shop. A stated single bar is €18. Eat it as chocolate. Parcels leave the Netherlands, Spain, Germany, or France. The shop does not replace a supplement and does not give medical advice.
           </QuickAnswer>
         </div>
       </section>

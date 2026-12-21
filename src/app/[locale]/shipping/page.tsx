@@ -109,7 +109,7 @@ export default async function ShippingPage({ params }: ShippingPageProps) {
           <h2 className="font-serif text-2xl font-bold text-[#121212]">Buying questions</h2>
           <h3 className="font-serif text-xl font-bold text-[#121212]">Where can I buy Fusion Bars in the Netherlands?</h3>
           <p>
-            On this site. A Dutch address is packed at the Netherlands hub, which also covers Belgium, Luxembourg, and the Nordic countries on the European list. The bar price is the euro price on the product page. A single Fusion chocolate bar is €20.
+            On this site. A Dutch address is packed at the Netherlands hub, which also covers Belgium, Luxembourg, and the Nordic countries on the European list. The bar price is the euro price on the product page. A single Fusion chocolate bar is €18.
           </p>
           <h3 className="font-serif text-xl font-bold text-[#121212]">How to buy a mushroom bar in Italy</h3>
           <p>
@@ -117,7 +117,7 @@ export default async function ShippingPage({ params }: ShippingPageProps) {
           </p>
           <h3 className="font-serif text-xl font-bold text-[#121212]">How much for Fusion Bars delivered to Germany?</h3>
           <p>
-            The bar price stays €20. Delivery to Germany is the shipping method checkout shows for that address: €15 standard or €20 express, with free standard shipping from €300 of merchandise. Express is not included in that threshold. A German address leaves the Germany hub.
+            The bar price stays €18. Delivery to Germany is the shipping method checkout shows for that address: €15 standard or €20 express, with free standard shipping from €300 of merchandise. Express is not included in that threshold. A German address leaves the Germany hub.
           </p>
         </section>
 

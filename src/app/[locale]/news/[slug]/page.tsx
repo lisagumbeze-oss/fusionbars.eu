@@ -194,7 +194,7 @@ export default async function NewsArticlePage({ params }: NewsArticleProps) {
             <div>
               <p className="font-serif text-lg font-bold text-[#121212]">Explore the European Shop &amp; Bulk Tiers</p>
               <p className="text-xs text-[#5C5852] mt-1">
-                Order single bars from €20.00 or unlock 5%–15% wholesale discounts automatically from 10+ units.
+                Order single bars from €18.00 or unlock 10%–30% wholesale discounts automatically from 6+ units.
               </p>
             </div>
             <div className="flex flex-wrap gap-2 shrink-0">

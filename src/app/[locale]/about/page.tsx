@@ -150,7 +150,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
         <div className="space-y-3">
           <h3 className="font-serif text-xl font-bold text-[#121212]">How much for artisan chocolate in the United Kingdom</h3>
           <p className="text-sm text-[#5C5852] leading-relaxed">
-            Artisan chocolate on this store is priced in euro. A single bar is €20, shown as £17.50 when the announcement bar is set to pounds. A UK address uses that catalogue price. Shipping in pounds is £13 standard and £17.50 express, with free standard shipping from £260. The parcel leaves the France hub.
+            Artisan chocolate on this store is priced in euro. A single bar is €18, shown as £15.50 when the announcement bar is set to pounds. A UK address uses that catalogue price. Shipping in pounds is £13 standard and £17.50 express, with free standard shipping from £260. The parcel leaves the France hub.
           </p>
         </div>
       </section>
