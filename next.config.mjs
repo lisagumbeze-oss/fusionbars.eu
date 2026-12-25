@@ -2,6 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  outputFileTracingIncludes: {
+    '/**': ['./seo/**', './content/**'],
+  },
   images: {
     dangerouslyAllowSVG: false,
     remotePatterns: [],
