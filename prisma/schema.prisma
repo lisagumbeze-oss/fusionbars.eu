@@ -1075,3 +1075,33 @@ model ImportIssue {
   @@index([importBatchId])
   @@index([issueType])
 }
+
+model OrderUpdate {
+  id                 String   @id @default(cuid())
+  updateId           String   @unique
+  orderId            String
+  orderNumber        String
+  adminUserId        String
+  adminRole          String
+  type               String   // "payment" | "tracking" | "message" | "request"
+  subtype            String
+  structuredFields   String   // JSON
+  note               String?
+  subject            String
+  recipient          String
+  locale             String   @default("en")
+  attachments        String?  // JSON metadata only (name, type, size, storageKey)
+  linkedStatusChange String?
+  copyToAdmin        Boolean  @default(false)
+  renderedHtmlHash   String
+  status             String   @default("queued") // "queued" | "sent" | "delivered" | "bounced" | "complained" | "failed"
+  resendEmailId      String?
+  attempts           Int      @default(1)
+  lastError          String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([orderNumber])
+  @@index([resendEmailId])
+}

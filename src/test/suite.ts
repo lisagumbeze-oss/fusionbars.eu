@@ -7576,6 +7576,95 @@ export class DomainTestSuite {
       }
     });
 
+    await run('Admin Order Update Emails', 'RBAC permission, preview-to-send integrity, sanitization, magic bytes, and linked status anti-double-email', async () => {
+      const { OrderUpdateEmailService } = await import('@/domain/orders/OrderUpdateEmailService');
+      const { EmailDeliveryLedger } = await import('@/services/email/EmailDeliveryLedger');
+      OrderUpdateEmailService.resetForTests();
+
+      // 1. RBAC permissions
+      if (!RBACService.hasPermission('ORDER_MANAGER', 'orders:email_customer') || !RBACService.hasPermission('FINANCE_MANAGER', 'orders:email_customer')) {
+        throw new Error('ORDER_MANAGER and FINANCE_MANAGER must have orders:email_customer');
+      }
+      if (RBACService.hasPermission('CATALOG_MANAGER', 'orders:email_customer') || RBACService.hasPermission('CUSTOMER', 'orders:email_customer')) {
+        throw new Error('CATALOG_MANAGER and CUSTOMER must NOT have orders:email_customer');
+      }
+
+      // 2. Sanitization & HTTPS URL enforcement
+      const xssClean = OrderUpdateEmailService.sanitizeRichTextHtml('<p>Hello <strong>World</strong></p><script>alert(1)</script><a href="javascript:alert(1)">bad</a><a href="https://fusionbars.eu/en/shop">good</a>');
+      if (xssClean.includes('<script') || xssClean.includes('javascript:') || !xssClean.includes('https://fusionbars.eu/en/shop')) {
+        throw new Error(`Rich text sanitization failed: ${xssClean}`);
+      }
+      if (OrderUpdateEmailService.validateHttpsUrl('http://evil.com/pay', false).valid) {
+        throw new Error('Non-HTTPS payment URL must be rejected');
+      }
+
+      // 3. Attachment magic-bytes validation (fake .pdf renamed from exe/text must fail; real %PDF must pass)
+      const badPdf = OrderUpdateEmailService.validateAttachment({
+        filename: 'malware.pdf',
+        contentType: 'application/pdf',
+        base64Content: Buffer.from('MZ_NOT_A_PDF').toString('base64'),
+        sizeBytes: 12,
+      });
+      if (badPdf.ok) throw new Error('Renamed non-PDF attachment must fail magic-byte validation');
+
+      const goodPdf = OrderUpdateEmailService.validateAttachment({
+        filename: 'invoice.pdf',
+        contentType: 'application/pdf',
+        base64Content: Buffer.from('%PDF-1.4\n%%EOF').toString('base64'),
+        sizeBytes: 14,
+      });
+      if (!goodPdf.ok) throw new Error('Valid PDF attachment failed magic-byte validation');
+
+      // 4. Preview-to-send integrity (mutating fields invalidates preview)
+      const sampleOrder = {
+        id: 'ord_upd_1',
+        orderNumber: 'FB-EU-2026-99001',
+        status: 'PROCESSING' as const,
+        currency: 'EUR' as const,
+        subtotalAmount: 18000,
+        shippingAmount: 1500,
+        discountAmount: 0,
+        totalAmount: 19500,
+        guestEmail: 'buyer@example.eu',
+        paymentMethodCode: 'SEPA_IBAN',
+        createdAt: new Date().toISOString(),
+        shippingAddress: { firstName: 'Maria', lastName: 'Solis' },
+        items: [{ sku: 'SKU-1', productName: 'Fusion Bar', variantName: 'Mint', quantity: 10, unitPrice: 1800, lineTotal: 18000 }],
+      };
+      const draft = {
+        updateId: 'upd_test_1',
+        orderId: sampleOrder.id,
+        adminUserId: 'admin-1',
+        adminEmail: 'ops@fusionbars.eu',
+        type: 'tracking' as const,
+        subtype: 'shipped' as const,
+        fields: { carrierId: 'dhl', carrierName: 'DHL', trackingNumber: 'DHL-12345', trackingUrl: 'https://www.dhl.com/en/express/tracking.html?AWB=DHL-12345' },
+      };
+      const prev = OrderUpdateEmailService.createPreview({
+        order: sampleOrder,
+        draft,
+        recentUpdates: [],
+        recipientBounced: false,
+      });
+      if (!prev.ok) throw new Error(`Expected valid preview: ${'error' in prev ? prev.error : 'unknown'}`);
+
+      const tampered = OrderUpdateEmailService.verifyAndConsumePreview(prev.previewId, {
+        ...draft,
+        fields: { ...draft.fields, trackingNumber: 'DHL-TAMPERED' },
+      });
+      if (tampered.ok) throw new Error('Tampered draft after preview must be rejected');
+
+      const okConsume = OrderUpdateEmailService.verifyAndConsumePreview(prev.previewId, draft);
+      if (!okConsume.ok) throw new Error(`Valid preview consume failed: ${'error' in okConsume ? okConsume.error : 'unknown'}`);
+
+      // 5. Linked status transition suppresses duplicate automatic status email via shared EmailDeliveryLedger key
+      const linkedEventId = `${sampleOrder.orderNumber}:SHIPPED:order-shipped`;
+      EmailDeliveryLedger.claim(linkedEventId, { template: 'linked:order-shipped', recipient: 'buyer@example.eu', provider: 'manual', orderNumber: sampleOrder.orderNumber });
+      if (EmailDeliveryLedger.claim(linkedEventId, { template: 'order-shipped', recipient: 'buyer@example.eu', provider: 'resend', orderNumber: sampleOrder.orderNumber })) {
+        throw new Error('Automatic status email must NOT claim same EmailDeliveryLedger key after linked update');
+      }
+    });
+
     await run('Auto Blog Engine', '12-week topic planning, keyword reconciliation, quality gates quarantine, RSS XML, and RBAC', async () => {
       const { BlogPlannerCore } = await import('@/domain/blog/BlogPlannerCore');
       const { BlogQualityGates } = await import('@/domain/blog/BlogQualityGates');

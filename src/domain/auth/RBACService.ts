@@ -21,11 +21,13 @@ export class RBACService {
       'orders:read',
       'orders:write',
       'orders:dispatch',
+      'orders:email_customer',
       'inventory:read',
     ],
     FINANCE_MANAGER: [
       'orders:read',
       'orders:verify_payment',
+      'orders:email_customer',
       'finance:read',
       'finance:write',
       'payments:manage',

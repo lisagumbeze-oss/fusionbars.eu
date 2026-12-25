@@ -812,6 +812,59 @@ export class EmailService {
 
     return { customer, store };
   }
+
+  static async sendAdminOrderUpdate(input: {
+    to: string;
+    subject: string;
+    html: string;
+    text: string;
+    attachments?: Array<{ filename: string; contentBase64: string; contentType: string }>;
+    copyToAdmin?: boolean;
+    adminEmail?: string;
+    orderNumber: string;
+    updateType: string;
+  }): Promise<{ customer: SendEmailResult; adminCopy?: SendEmailResult }> {
+    this.ensureReady();
+    if (/[\r\n,]/.test(input.to) || /[\r\n]/.test(input.subject)) {
+      return { customer: { success: false, error: 'Invalid recipient or subject header.' } };
+    }
+
+    const customer = await this.deliver(
+      {
+        to: input.to.trim(),
+        from: this.defaultFrom,
+        replyTo: this.defaultReplyTo,
+        subject: input.subject,
+        html: input.html,
+        text: input.text,
+        attachments: input.attachments,
+        tags: [
+          { name: 'type', value: 'admin_order_update' },
+          { name: 'update_type', value: input.updateType },
+          { name: 'order_number', value: input.orderNumber },
+        ],
+      },
+      'controlled'
+    );
+
+    let adminCopy: SendEmailResult | undefined;
+    if (input.copyToAdmin && input.adminEmail && !/[\r\n,]/.test(input.adminEmail)) {
+      adminCopy = await this.deliver(
+        {
+          to: input.adminEmail.trim(),
+          from: this.defaultFrom,
+          replyTo: this.defaultReplyTo,
+          subject: `[Copy] ${input.subject}`,
+          html: `<p style="font-family:sans-serif;font-size:12px;color:#5C5852;background:#F0F4F1;padding:8px 12px;border-radius:6px;">Admin copy of order update sent to <strong>${input.to.trim()}</strong> for order <strong>${input.orderNumber}</strong>.</p>${input.html}`,
+          text: `[Admin Copy - Sent to ${input.to.trim()} for ${input.orderNumber}]\n\n${input.text}`,
+          tags: [{ name: 'type', value: 'admin_order_update_copy' }],
+        },
+        'controlled'
+      );
+    }
+
+    return { customer, adminCopy };
+  }
 }
 
 function MoneyFormat(amount: number, currency?: string): string {

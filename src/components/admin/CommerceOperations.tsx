@@ -35,6 +35,7 @@ import { useCommerce } from '@/context/CommerceContext';
 import { CountryRegistry } from '@/domain/countries/CountryRegistry';
 import { ProductPurchaseEligibilityService } from '@/domain/catalog/ProductPurchaseEligibilityService';
 import { getAllOrdersAdminAction, updateOrderStatusAdminAction } from '@/actions/orders';
+import OrderUpdateComposerModal from '@/components/admin/OrderUpdateComposerModal';
 import { verifyPaymentStatusAction } from '@/actions/payments';
 import { getInventoryMatrixAction, adjustInventoryAction } from '@/actions/inventory';
 import { createCouponAction } from '@/actions/coupons';
@@ -60,6 +61,7 @@ export function CommerceOperations({ initialTab = 'orders' }: { initialTab?: 'or
   const [amountMax, setAmountMax] = useState('');
   const [selectedOrderIds, setSelectedOrderIds] = useState<string[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<any | null>(null);
+  const [updateModalOrderId, setUpdateModalOrderId] = useState<string | null>(null);
 
   // Status Transition Modal
   const [targetStatus, setTargetStatus] = useState<OrderStatus>('PAYMENT_VERIFIED');
@@ -541,13 +543,20 @@ export function CommerceOperations({ initialTab = 'orders' }: { initialTab?: 'or
                         </td>
                         <td className="py-3 px-4 text-[11px] text-[#5C5852]">{ord.createdAt ? new Date(ord.createdAt).toLocaleString() : '—'}</td>
                         <td className="py-3 px-4 text-[11px] text-[#5C5852]">{ord.updatedAt ? new Date(ord.updatedAt).toLocaleString() : '—'}</td>
-                        <td className="py-3 px-4 text-right space-x-2">
+                        <td className="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+                          <button
+                            type="button"
+                            onClick={() => setUpdateModalOrderId(ord.id)}
+                            className="px-2.5 py-1 text-[11px] font-semibold rounded border border-[#4A5D4E] text-[#4A5D4E] hover:bg-[#F0F4F1] cursor-pointer"
+                          >
+                            Send update
+                          </button>
                           <button
                             onClick={() => {
                               setSelectedOrder(ord);
                               setTargetStatus(ord.status === 'PAYMENT_SUBMITTED' ? 'PAYMENT_VERIFIED' : 'PROCESSING');
                             }}
-                            className="px-2.5 py-1 text-[11px] font-semibold rounded bg-[#4A5D4E] text-white hover:bg-[#3B4A3E]"
+                            className="px-2.5 py-1 text-[11px] font-semibold rounded bg-[#4A5D4E] text-white hover:bg-[#3B4A3E] cursor-pointer"
                           >
                             Transition
                           </button>
@@ -1010,6 +1019,17 @@ export function CommerceOperations({ initialTab = 'orders' }: { initialTab?: 'or
             </form>
           </div>
         </div>
+      )}
+
+      {updateModalOrderId && (
+        <OrderUpdateComposerModal
+          orderId={updateModalOrderId}
+          actorRole={currentRole}
+          actorId="admin@fusionbars.eu"
+          adminEmail="sales@fusionbars.eu"
+          onClose={() => setUpdateModalOrderId(null)}
+          onOrderUpdated={loadOrders}
+        />
       )}
     </div>
   );

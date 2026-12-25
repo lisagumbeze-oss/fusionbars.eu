@@ -185,6 +185,8 @@ export async function updateOrderStatusAdminAction(input: {
   note?: string;
   trackingNumber?: string;
   carrierName?: string;
+  emailMode?: 'auto' | 'linked-update';
+  linkedUpdateTemplate?: string;
 }) {
   try {
     const validated = orderStatusTransitionSchema.parse({
@@ -233,11 +235,36 @@ export async function updateOrderStatusAdminAction(input: {
     );
 
     const mailed = updated || order;
-    const { dispatchOrderStatusEmail } = await import('@/services/email/order-notifications');
-    const email = await dispatchOrderStatusEmail(mailed, validated.newStatus, {
-      previousStatus,
-      reason: validated.note,
-    });
+    let email: { sent: boolean; error?: string } = { sent: false };
+    if (input.emailMode === 'linked-update') {
+      // Suppress automatic status email and claim the same EmailDeliveryLedger key
+      // so a later webhook or retry cannot trigger a duplicate status email.
+      const { EmailDeliveryLedger } = await import('@/services/email/EmailDeliveryLedger');
+      const autoTemplateMap: Partial<Record<OrderStatus, string>> = {
+        PAYMENT_VERIFIED: 'payment-verified',
+        PROCESSING: 'order-processing',
+        SHIPPED: 'order-shipped',
+        DELIVERED: 'order-delivered',
+        CANCELLED: 'order-cancelled',
+        REFUNDED: 'order-refunded',
+      };
+      const tpl = input.linkedUpdateTemplate || autoTemplateMap[validated.newStatus] || 'linked-update';
+      const eventId = `${mailed.orderNumber}:${validated.newStatus}:${tpl}`;
+      EmailDeliveryLedger.claim(eventId, {
+        template: `linked:${tpl}`,
+        recipient: mailed.guestEmail || 'unknown',
+        provider: 'manual-order-update',
+        orderNumber: mailed.orderNumber,
+      });
+      EmailDeliveryLedger.complete(eventId, { success: true });
+      email = { sent: true };
+    } else {
+      const { dispatchOrderStatusEmail } = await import('@/services/email/order-notifications');
+      email = await dispatchOrderStatusEmail(mailed, validated.newStatus, {
+        previousStatus,
+        reason: validated.note,
+      });
+    }
 
     CommerceRepository.logAudit({
       action: 'ORDER_STATUS_CHANGED',
