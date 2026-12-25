@@ -172,9 +172,26 @@ async function cmdPublish(args: string[]) {
       queueData = BlogContentStore.loadTopicQueue();
     }
 
-    const activePool = queueData.topics.filter(
-      (t) => t.status === 'scheduled' || t.status === 'queued' || t.status === 'needs-refresh'
-    );
+    const todayIso = new Intl.DateTimeFormat('en-CA', {
+      timeZone: config.timezone || 'Europe/Amsterdam',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date());
+
+    const activePool = queueData.topics
+      .filter(
+        (t) =>
+          (t.status === 'scheduled' || t.status === 'queued' || t.status === 'needs-refresh') &&
+          (!t.publishAt || t.publishAt <= todayIso)
+      )
+      .sort((a, b) => (a.publishAt || '').localeCompare(b.publishAt || ''));
+
+    if (activePool.length === 0) {
+      console.log(`[blog:publish] No posts due on or before ${todayIso}. Next scheduled post will publish on its exact date.`);
+      return;
+    }
+
     let publishedThisRun = 0;
     let tokensUsed = 0;
     let imagesGenerated = 0;
@@ -182,10 +199,10 @@ async function cmdPublish(args: string[]) {
     const postsQuarantined: Array<{ slug: string; reasons: string[] }> = [];
 
     for (const candidate of activePool) {
-      if (publishedThisRun >= config.maxPostsPerRun) break;
+      const targetPublishDate = candidate.publishAt || todayIso;
       const res = await BlogGenerator.generateForTopic(candidate, {
         dryRun,
-        publishDateIso: new Date().toISOString().slice(0, 10),
+        publishDateIso: targetPublishDate,
       });
       tokensUsed += res.tokensUsed;
       imagesGenerated += res.imagesGenerated;
@@ -197,12 +214,12 @@ async function cmdPublish(args: string[]) {
           BlogGenerator.addReciprocalLinks(res.post);
           await BlogGenerator.pingIndexNow(`https://fusionbars.eu/en/news/${res.post.slug}`);
           if (idx >= 0) {
-            queueData.topics[idx] = { ...queueData.topics[idx], status: 'published', publishAt: new Date().toISOString().slice(0, 10) };
+            queueData.topics[idx] = { ...queueData.topics[idx], status: 'published', publishAt: targetPublishDate };
           }
         }
         publishedThisRun += 1;
         postsPublished.push(res.post.slug);
-        console.log(`[blog:publish] PUBLISHED /en/news/${res.post.slug} (${res.report.wordCount} words)`);
+        console.log(`[blog:publish] PUBLISHED (${targetPublishDate}) /en/news/${res.post.slug} (${res.report.wordCount} words)`);
       } else {
         if (!dryRun) {
           BlogContentStore.quarantinePost(res.post.slug, res.post, res.report);
@@ -244,7 +261,13 @@ async function cmdPublish(args: string[]) {
 async function cmdCheck() {
   const config = BlogContentStore.loadConfig();
   const registry = BlogContentStore.loadKeywordRegistry();
-  const seedTopic = BlogPlannerCore.buildInitialTopics(registry, config, new Date('2026-12-14T00:00:00.000Z'), 1)[0];
+  const seedTopic: TopicItem = {
+    ...BlogPlannerCore.buildInitialTopics(registry, config, new Date('2026-12-14T00:00:00.000Z'), 1)[0],
+    id: 'topic-check-clean-synthetic',
+    workingTitle: 'European Confectionery Quality, Hub Routing & Packaging Standards',
+    url: '/en/news/check-clean-synthetic-guide',
+    contentType: 'faq-guide',
+  };
 
   // 1. Clean post must pass all 10 gates
   const cleanRes = await BlogGenerator.generateForTopic(seedTopic, { dryRun: true });

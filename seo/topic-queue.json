@@ -1,6 +1,6 @@
 {
   "keywordHash": "3f0a6ad563e566ac",
-  "updatedAt": "2026-12-25T18:38:40.546Z",
+  "updatedAt": "2026-12-25T18:46:38.292Z",
   "topics": [
     {
       "id": "topic-fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
@@ -21,7 +21,7 @@
       ],
       "targetPage": "/en/shop",
       "priority": 1,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-14",
       "url": "/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch"
     },
@@ -44,7 +44,7 @@
       ],
       "targetPage": "/en/shop",
       "priority": 1,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-16",
       "url": "/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe"
     },
@@ -67,7 +67,7 @@
       ],
       "targetPage": "/en/shop",
       "priority": 1,
-      "status": "scheduled",
+      "status": "published",
       "publishAt": "2026-12-18",
       "url": "/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes"
     },
@@ -90,7 +90,7 @@
       ],
       "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
       "priority": 1,
-      "status": "queued",
+      "status": "published",
       "publishAt": "2026-12-21",
       "url": "/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch"
     },
@@ -113,7 +113,7 @@
       ],
       "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
       "priority": 1,
-      "status": "queued",
+      "status": "published",
       "publishAt": "2026-12-23",
       "url": "/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe"
     },
@@ -136,7 +136,7 @@
       ],
       "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
       "priority": 1,
-      "status": "queued",
+      "status": "published",
       "publishAt": "2026-12-25",
       "url": "/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes"
     },

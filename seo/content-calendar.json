@@ -8,7 +8,7 @@
     "contentType": "buying-guide",
     "intent": "commercial",
     "targetPage": "/en/shop",
-    "status": "scheduled",
+    "status": "published",
     "url": "/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
     "promotionChecklist": [
       "Verify live URL https://fusionbars.eu/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch",
@@ -25,7 +25,7 @@
     "contentType": "how-to",
     "intent": "informational",
     "targetPage": "/en/shop",
-    "status": "scheduled",
+    "status": "published",
     "url": "/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe",
     "promotionChecklist": [
       "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe",
@@ -42,7 +42,7 @@
     "contentType": "comparison",
     "intent": "informational",
     "targetPage": "/en/shop",
-    "status": "scheduled",
+    "status": "published",
     "url": "/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
     "promotionChecklist": [
       "Verify live URL https://fusionbars.eu/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
@@ -59,7 +59,7 @@
     "contentType": "buying-guide",
     "intent": "commercial",
     "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
-    "status": "queued",
+    "status": "published",
     "url": "/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
     "promotionChecklist": [
       "Verify live URL https://fusionbars.eu/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
@@ -76,7 +76,7 @@
     "contentType": "how-to",
     "intent": "informational",
     "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
-    "status": "queued",
+    "status": "published",
     "url": "/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe",
     "promotionChecklist": [
       "Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe",
@@ -93,7 +93,7 @@
     "contentType": "comparison",
     "intent": "informational",
     "targetPage": "/en/products/fusion-artisan-mushroom-chocolate-bar",
-    "status": "queued",
+    "status": "published",
     "url": "/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
     "promotionChecklist": [
       "Verify live URL https://fusionbars.eu/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",

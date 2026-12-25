@@ -1,5 +1,364 @@
 [
   {
+    "runId": "pub_1798224398305",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:46:38.305Z",
+    "dryRun": false,
+    "postsPublished": [
+      "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes"
+    ],
+    "postsQuarantined": [],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224373155",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:46:13.155Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 92.9% (limit < 45%)."
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224360151",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:46:00.151Z",
+    "dryRun": false,
+    "postsPublished": [
+      "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes"
+    ],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 92.9% (limit < 45%)."
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224347060",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:45:47.060Z",
+    "dryRun": false,
+    "postsPublished": [
+      "how-to-store-order-inspect-fusion-bar-parcels-in-europe"
+    ],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 872 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 872 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224332071",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:45:32.071Z",
+    "dryRun": false,
+    "postsPublished": [
+      "fusion-bar-buying-guide-pricing-flavours-hub-dispatch"
+    ],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 844 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 864 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 844 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224310496",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:45:10.496Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 736 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 893 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 741 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 736 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224294506",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:44:54.506Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 736 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 893 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 741 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 736 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224270178",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:44:30.178Z",
+    "dryRun": false,
+    "postsPublished": [
+      "how-to-store-order-inspect-fusion-bars-parcels-in-europe"
+    ],
+    "postsQuarantined": [
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 897 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 868 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 93.4% (limit < 45%)."
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 897 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224254449",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:44:14.449Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [
+      {
+        "slug": "how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 867 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 803 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 777 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 867 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 803 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224226626",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:43:46.626Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [
+      {
+        "slug": "how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 691 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 653 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 49.6% (limit < 45%).",
+          "[SEO Structure & Metadata] word count 724 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 691 outside 900-2000"
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[SEO Structure & Metadata] word count 653 outside 900-2000"
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
+    "runId": "pub_1798224165728",
+    "action": "publish",
+    "timestamp": "2026-12-25T18:42:45.728Z",
+    "dryRun": false,
+    "postsPublished": [
+      "fusion-bars-buying-guide-pricing-flavours-hub-dispatch"
+    ],
+    "postsQuarantined": [
+      {
+        "slug": "how-to-store-order-inspect-fusion-bars-parcels-in-europe",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 91.1% (limit < 45%)."
+        ]
+      },
+      {
+        "slug": "fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 91.2% (limit < 45%)."
+        ]
+      },
+      {
+        "slug": "fusion-bar-buying-guide-pricing-flavours-hub-dispatch",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 92.0% (limit < 45%)."
+        ]
+      },
+      {
+        "slug": "how-to-store-order-inspect-fusion-bar-parcels-in-europe",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 86.2% (limit < 45%)."
+        ]
+      },
+      {
+        "slug": "fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes",
+        "reasons": [
+          "[Originality] Max 4-gram Jaccard similarity against existing posts: 86.2% (limit < 45%)."
+        ]
+      }
+    ],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
     "runId": "plan_1798223920709",
     "action": "plan",
     "timestamp": "2026-12-25T18:38:40.709Z",

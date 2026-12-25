@@ -1,16 +1,15 @@
 # Content Calendar — Fusion Mushroom Bars EU (`auto-blog-engine`)
 
-> **Updated:** 2026-12-25T18:38:40.705Z | **Schedule:** Mon / Wed / Fri (09:00 Europe/Amsterdam) | **Automation:** ACTIVE
-> Keywords: 12 active (provided) | Total active slots: 36
+> **Updated:** 2026-12-25T18:46:38.302Z | **Schedule:** Mon / Wed / Fri (09:00 Europe/Amsterdam) | **Automation:** ACTIVE
 
 | Week | Date | Keyword | Intent | Type | Topic | Target | Status | URL |
 |---:|---|---|---|---|---|---|---|---|
-| W01 | 2026-12-14 | fusion bars | commercial | buying-guide | Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch | /en/shop | scheduled | https://fusionbars.eu/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch |
-| W01 | 2026-12-16 | fusion bars | informational | how-to | How to Store, Order & Inspect Fusion Bars Parcels in Europe | /en/shop | scheduled | https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe |
-| W01 | 2026-12-18 | fusion bars | informational | comparison | Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes | /en/shop | scheduled | https://fusionbars.eu/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes |
-| W02 | 2026-12-21 | fusion bar | commercial | buying-guide | Fusion Bar Buying Guide: Pricing, Flavours & Hub Dispatch | /en/products/fusion-artisan-mushroom-chocolate-bar | queued | https://fusionbars.eu/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch |
-| W02 | 2026-12-23 | fusion bar | informational | how-to | How to Store, Order & Inspect Fusion Bar Parcels in Europe | /en/products/fusion-artisan-mushroom-chocolate-bar | queued | https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe |
-| W02 | 2026-12-25 | fusion bar | informational | comparison | Fusion Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes | /en/products/fusion-artisan-mushroom-chocolate-bar | queued | https://fusionbars.eu/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes |
+| W01 | 2026-12-14 | fusion bars | commercial | buying-guide | Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch | /en/shop | published | https://fusionbars.eu/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch |
+| W01 | 2026-12-16 | fusion bars | informational | how-to | How to Store, Order & Inspect Fusion Bars Parcels in Europe | /en/shop | published | https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe |
+| W01 | 2026-12-18 | fusion bars | informational | comparison | Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes | /en/shop | published | https://fusionbars.eu/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes |
+| W02 | 2026-12-21 | fusion bar | commercial | buying-guide | Fusion Bar Buying Guide: Pricing, Flavours & Hub Dispatch | /en/products/fusion-artisan-mushroom-chocolate-bar | published | https://fusionbars.eu/en/news/fusion-bar-buying-guide-pricing-flavours-hub-dispatch |
+| W02 | 2026-12-23 | fusion bar | informational | how-to | How to Store, Order & Inspect Fusion Bar Parcels in Europe | /en/products/fusion-artisan-mushroom-chocolate-bar | published | https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bar-parcels-in-europe |
+| W02 | 2026-12-25 | fusion bar | informational | comparison | Fusion Bar Formats Compared: Single Bars, Gummies & 10-Bar Boxes | /en/products/fusion-artisan-mushroom-chocolate-bar | published | https://fusionbars.eu/en/news/fusion-bar-formats-compared-single-bars-gummies-10-bar-boxes |
 | W03 | 2026-12-28 | fusion chocolate | commercial | buying-guide | Fusion Chocolate Buying Guide: Pricing, Flavours & Hub Dispatch | /en/products/fusion-artisan-mushroom-chocolate-bar | queued | https://fusionbars.eu/en/news/fusion-chocolate-buying-guide-pricing-flavours-hub-dispatch |
 | W03 | 2026-12-30 | fusion chocolate | informational | how-to | How to Store, Order & Inspect Fusion Chocolate Parcels in Europe | /en/products/fusion-artisan-mushroom-chocolate-bar | queued | https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-chocolate-parcels-in-europe |
 | W03 | 2027-01-01 | fusion chocolate | informational | comparison | Fusion Chocolate Formats Compared: Single Bars, Gummies & 10-Bar Boxes | /en/products/fusion-artisan-mushroom-chocolate-bar | queued | https://fusionbars.eu/en/news/fusion-chocolate-formats-compared-single-bars-gummies-10-bar-box |
@@ -44,15 +43,15 @@
 
 ## Weekly Promotion Checklist (This Week)
 
-- **2026-12-14 — Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch** (`scheduled`)
+- **2026-12-14 — Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch** (`published`)
   - [ ] Verify live URL https://fusionbars.eu/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch
   - [ ] Share 2-sentence takeaway with link in customer email digest / WhatsApp channel
   - [ ] Cross-check link to /en/shop renders and tracks properly
-- **2026-12-16 — How to Store, Order & Inspect Fusion Bars Parcels in Europe** (`scheduled`)
+- **2026-12-16 — How to Store, Order & Inspect Fusion Bars Parcels in Europe** (`published`)
   - [ ] Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe
   - [ ] Share 2-sentence takeaway with link in customer email digest / WhatsApp channel
   - [ ] Cross-check link to /en/shop renders and tracks properly
-- **2026-12-18 — Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes** (`scheduled`)
+- **2026-12-18 — Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes** (`published`)
   - [ ] Verify live URL https://fusionbars.eu/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes
   - [ ] Share 2-sentence takeaway with link in customer email digest / WhatsApp channel
   - [ ] Cross-check link to /en/shop renders and tracks properly
