@@ -1,5 +1,17 @@
 [
   {
+    "runId": "plan_1798223920709",
+    "action": "plan",
+    "timestamp": "2026-12-25T18:38:40.709Z",
+    "dryRun": false,
+    "postsPublished": [],
+    "postsQuarantined": [],
+    "tokensUsed": 0,
+    "imagesGenerated": 0,
+    "estimatedCostUsd": 0,
+    "errors": []
+  },
+  {
     "runId": "gen_1796956245719",
     "action": "generate",
     "timestamp": "2026-12-11T02:30:45.719Z",

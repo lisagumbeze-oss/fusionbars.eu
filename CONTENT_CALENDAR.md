@@ -1,6 +1,6 @@
 # Content Calendar — Fusion Mushroom Bars EU (`auto-blog-engine`)
 
-> **Updated:** 2026-12-11T02:30:41.684Z | **Schedule:** Mon / Wed / Fri (09:00 Europe/Amsterdam) | **Automation:** ACTIVE
+> **Updated:** 2026-12-25T18:38:40.705Z | **Schedule:** Mon / Wed / Fri (09:00 Europe/Amsterdam) | **Automation:** ACTIVE
 > Keywords: 12 active (provided) | Total active slots: 36
 
 | Week | Date | Keyword | Intent | Type | Topic | Target | Status | URL |

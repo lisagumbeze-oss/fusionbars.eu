@@ -8,15 +8,19 @@
   },
   "pricing": {
     "currencies": ["EUR", "GBP"],
-    "singleBarEUR": "€20.00",
-    "singleBarGBP": "£17.50",
-    "tastingBox10EUR": "€150.00",
-    "tastingBox10GBP": "£128.00",
+    "singleBarEUR": "€18.00",
+    "singleBarGBP": "£15.50",
+    "tastingBox10EUR": "€130.00",
+    "tastingBox10GBP": "£110.50",
+    "moq": 6,
+    "tierCountingMode": "wholeCart",
     "wholesaleTiers": [
-      { "name": "Retail", "minQty": 1, "maxQty": 9, "discountPercent": 0 },
-      { "name": "Bulk 1", "minQty": 10, "maxQty": 49, "discountPercent": 5 },
-      { "name": "Bulk 2", "minQty": 50, "maxQty": 99, "discountPercent": 10 },
-      { "name": "Bulk 3", "minQty": 100, "maxQty": null, "discountPercent": 15 }
+      { "name": "Retail", "minQty": 1, "maxQty": 5, "discountPercent": 0 },
+      { "name": "Bulk 1", "minQty": 6, "maxQty": 11, "discountPercent": 10 },
+      { "name": "Bulk 2", "minQty": 12, "maxQty": 24, "discountPercent": 15 },
+      { "name": "Bulk 3", "minQty": 25, "maxQty": 49, "discountPercent": 20 },
+      { "name": "Bulk 4", "minQty": 50, "maxQty": 99, "discountPercent": 25 },
+      { "name": "Bulk 5", "minQty": 100, "maxQty": null, "discountPercent": 30 }
     ],
     "countAcrossVariants": true,
     "stockPolicy": "Open unlimited stock without public stock caps or approval gates",
