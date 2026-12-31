@@ -259,7 +259,13 @@ export default function CheckoutPage() {
               </span>
             </div>
             <p className="text-xs text-[#5C5852] leading-relaxed">
-              Send the exact amount listed for the currency you choose. Each amount already includes the 10% cryptocurrency discount and is converted at the market price when the order was placed. After the transfer is sent, paste the transaction hash (TXID) below.
+              Send the exact amount listed for the currency you choose. Each amount already includes the 10% cryptocurrency discount and is converted at the market price when the order was placed. After the transfer is sent, paste the transaction hash (TXID) below.{' '}
+              <Link
+                href={`/${locale}/how-to-pay-with-crypto`}
+                className="font-semibold text-[#4A5D4E] underline underline-offset-2 hover:text-[#121212]"
+              >
+                {dict.payment.howToPayLink}
+              </Link>
             </p>
             {cryptoWallets.length > 0 ? (
               <ul className="space-y-3">
@@ -746,7 +752,13 @@ export default function CheckoutPage() {
                   </span>
                 </div>
                 <p className="text-[#5C5852] mt-2 pl-6">
-                  Pay with Bitcoin, Ethereum, or Bitcoin Cash and save 10% on the merchandise subtotal.
+                  Pay with Bitcoin, Ethereum, or Bitcoin Cash and save 10% on the merchandise subtotal.{' '}
+                  <Link
+                    href={`/${locale}/how-to-pay-with-crypto`}
+                    className="font-semibold text-[#4A5D4E] underline underline-offset-2 hover:text-[#121212]"
+                  >
+                    {dict.payment.howToPayLink}
+                  </Link>
                 </p>
                 {paymentMethodCode === 'CRYPTO_BTC' && (
                   <ul className="mt-4 space-y-3">

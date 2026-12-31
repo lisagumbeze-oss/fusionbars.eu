@@ -140,6 +140,7 @@ export default function Footer() {
           <ul className="space-y-2 text-neutral-400">
             <li><Link href={`/${locale}/about`} className="hover:text-white transition">About</Link></li>
             <li><Link href={`/${locale}/faq`} className="hover:text-white transition">FAQs</Link></li>
+            <li><Link href={`/${locale}/how-to-pay-with-crypto`} className="text-[#88A48D] font-semibold hover:text-white transition">{dict.navigation.howToPayCrypto}</Link></li>
             <li><Link href={`/${locale}/shipping`} className="hover:text-white transition">Shipping & returns</Link></li>
             <li><Link href={`/${locale}/refunds`} className="hover:text-white transition">Refund policy</Link></li>
             <li><Link href={`/${locale}/contact`} className="hover:text-white transition">Contact</Link></li>

@@ -29,6 +29,7 @@ const STORE_PAGES: Array<{ label: string; path: string }> = [
   { label: 'Wholesale & Bulk Orders', path: '/wholesale' },
   { label: 'About', path: '/about' },
   { label: 'FAQs', path: '/faq' },
+  { label: 'How to Pay with Crypto', path: '/how-to-pay-with-crypto' },
   { label: 'Shipping', path: '/shipping' },
   { label: 'Refunds', path: '/refunds' },
   { label: 'Contact', path: '/contact' },

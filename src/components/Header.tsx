@@ -51,6 +51,7 @@ export default function Header() {
       items: [
         { label: 'Contact', href: `/${locale}/contact` },
         { label: dict.navigation.faq, href: `/${locale}/faq` },
+        { label: dict.navigation.howToPayCrypto, href: `/${locale}/how-to-pay-with-crypto` },
         { label: 'Shipping', href: `/${locale}/shipping` },
         { label: 'Refunds', href: `/${locale}/refunds` },
         { label: 'Order Status', href: `/${locale}/orders/lookup` },

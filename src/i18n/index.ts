@@ -22,6 +22,7 @@ export interface Dictionary {
     origins: string;
     about: string;
     faq: string;
+    howToPayCrypto: string;
     cart: string;
     account: string;
   };
@@ -79,6 +80,7 @@ export interface Dictionary {
     cryptoDiscountBody: string;
     cryptoDiscountLine: string;
     cryptoDiscountPrice: string;
+    howToPayLink: string;
   };
 }
 
@@ -97,6 +99,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       origins: 'Fulfilment Hubs',
       about: 'About',
       faq: 'FAQs',
+      howToPayCrypto: 'How to Pay with Crypto',
       cart: 'Shopping Bag',
       account: 'Customer Account',
     },
@@ -154,6 +157,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       cryptoDiscountBody: 'Bitcoin, Ethereum, and Bitcoin Cash take 10% off the merchandise subtotal. Shipping stays the same.',
       cryptoDiscountLine: 'Cryptocurrency discount (10%)',
       cryptoDiscountPrice: 'With cryptocurrency',
+      howToPayLink: 'New to crypto? Read our step-by-step guide →',
     },
   },
   de: {
@@ -170,6 +174,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       origins: 'Versandzentren',
       about: 'Über Fusion EU',
       faq: 'FAQ',
+      howToPayCrypto: 'Mit Krypto bezahlen',
       cart: 'Warenkorb',
       account: 'Kundenkonto',
     },
@@ -227,6 +232,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       cryptoDiscountPrice: 'Mit Kryptowährung',
       submitProof: 'Zahlung bestätigen',
       proofPlaceholder: 'SEPA-Referenz oder Transaktions-Hash (TXID) eingeben',
+      howToPayLink: 'Neu bei Krypto? Zur Schritt-für-Schritt-Anleitung →',
     },
   },
   fr: {
@@ -243,6 +249,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       origins: 'Centres Logistiques',
       about: 'À propos',
       faq: 'FAQ',
+      howToPayCrypto: 'Payer en crypto',
       cart: 'Panier',
       account: 'Mon Compte',
     },
@@ -300,6 +307,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       cryptoDiscountPrice: 'En cryptomonnaie',
       submitProof: 'Confirmer le virement',
       proofPlaceholder: 'Référence de virement ou hash de transaction (TXID)',
+      howToPayLink: 'Nouveau en crypto ? Voir notre guide étape par étape →',
     },
   },
   es: {
@@ -316,6 +324,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       origins: 'Centros de Envío',
       about: 'Sobre Nosotros',
       faq: 'FAQ',
+      howToPayCrypto: 'Cómo pagar con cripto',
       cart: 'Cesta',
       account: 'Mi Cuenta',
     },
@@ -373,6 +382,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       cryptoDiscountPrice: 'Con criptomoneda',
       submitProof: 'Confirmar Pago',
       proofPlaceholder: 'Referencia bancaria o hash TXID',
+      howToPayLink: '¿Nuevo en cripto? Lee nuestra guía paso a paso →',
     },
   },
   it: {
@@ -389,6 +399,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       origins: 'Centri Logistici',
       about: 'Chi Siamo',
       faq: 'FAQ',
+      howToPayCrypto: 'Come pagare in crypto',
       cart: 'Carrello',
       account: 'Il Mio Account',
     },
@@ -446,6 +457,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       cryptoDiscountPrice: 'Con criptovaluta',
       submitProof: 'Conferma Pagamento',
       proofPlaceholder: 'Riferimento bonifico o hash TXID',
+      howToPayLink: 'Nuovo alle crypto? Leggi la guida passo dopo passo →',
     },
   },
   nl: {
@@ -462,6 +474,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       origins: 'Verzendhubs',
       about: 'Over Fusion EU',
       faq: 'FAQ',
+      howToPayCrypto: 'Betalen met crypto',
       cart: 'Winkelmand',
       account: 'Mijn Account',
     },
@@ -519,6 +532,7 @@ export const DICTIONARIES: Record<LocaleCode, Dictionary> = {
       cryptoDiscountPrice: 'Met cryptocurrency',
       submitProof: 'Betaling Bevestigen',
       proofPlaceholder: 'SEPA-referentie of crypto TXID',
+      howToPayLink: 'Nieuw met crypto? Lees onze stapsgewijze handleiding →',
     },
   },
 };

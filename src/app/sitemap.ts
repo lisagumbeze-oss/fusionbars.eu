@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/wholesale',
     '/about',
     '/faq',
+    '/how-to-pay-with-crypto',
     '/shipping',
     '/refunds',
     '/contact',
