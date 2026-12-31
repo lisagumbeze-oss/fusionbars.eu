@@ -4,17 +4,15 @@ import React, { useState } from 'react';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { submitWholesaleInquiryAction } from '@/actions/wholesale';
 import { trackWholesaleEvent } from '@/lib/analytics';
-import { WhatsAppMark } from '@/components/WhatsAppLink';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
 
 interface WholesaleInquiryFormProps {
   locale: string;
-  whatsappNumber?: string;
   productNames: string[];
 }
 
 export default function WholesaleInquiryForm({
   locale,
-  whatsappNumber,
   productNames,
 }: WholesaleInquiryFormProps) {
   const [name, setName] = useState('');
@@ -66,13 +64,6 @@ export default function WholesaleInquiryForm({
       setSubmitting(false);
     }
   };
-
-  const cleanWa = whatsappNumber?.replace(/[^\d]/g, '') || '';
-  const waHref = cleanWa
-    ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(
-        'Hello Fusion Mushroom Bars EU Wholesale Desk, I would like to request a quote for a bulk order.'
-      )}`
-    : null;
 
   if (successMsg) {
     return (
@@ -231,7 +222,7 @@ export default function WholesaleInquiryForm({
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
           <button
             type="submit"
             disabled={submitting}
@@ -241,17 +232,14 @@ export default function WholesaleInquiryForm({
             <span>{submitting ? 'Sending Inquiry...' : 'Request Custom Wholesale Quote'}</span>
           </button>
 
-          {waHref && (
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] px-5 py-3 rounded-lg border border-[#25D366] bg-white hover:bg-[#25D366]/10 text-[#128C7E] text-xs font-semibold inline-flex items-center justify-center gap-2 transition"
-            >
-              <WhatsAppMark className="w-4 h-4" />
-              <span>Chat on WhatsApp</span>
-            </a>
-          )}
+          <ContactChannelButtons
+            variant="button"
+            location="wholesale"
+            context="wholesale"
+            locale={locale}
+            path={`/${locale}/wholesale`}
+            pageType="wholesale"
+          />
         </div>
       </form>
     </div>

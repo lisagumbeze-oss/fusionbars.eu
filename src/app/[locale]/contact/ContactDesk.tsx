@@ -8,6 +8,8 @@ import { LocaleCode } from '@/types';
 import { submitContactInquiryAction } from '@/actions/contact';
 import { AdminOverrides } from '@/domain/admin/AdminOverrides';
 import { STORE_ADDRESS, UK_BRANCH_OFFICE } from '@/lib/store-address';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
+import { getContactUiCopy } from '@/lib/contact-channels';
 
 export default function ContactDesk() {
   const params = useParams();
@@ -202,17 +204,30 @@ export default function ContactDesk() {
 
           <div className="bg-white rounded-2xl border border-[#E5E3DD] p-6 space-y-4 shadow-xs">
             <h2 className="font-serif text-base font-bold text-[#121212] flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#4A5D4E]" /> Electronic Mail
+              <Mail className="w-4 h-4 text-[#4A5D4E]" /> Direct Messaging &amp; Email
             </h2>
             <p className="text-xs text-[#5C5852] leading-relaxed">
-              For general client support, bank proof submissions, and laboratory certificates:
+              Reach our European support desk directly on WhatsApp or Telegram for product questions, order status, or payment confirmations:
             </p>
-            <a
-              href={`mailto:${supportEmail}`}
-              className="font-mono text-sm font-bold text-[#4A5D4E] hover:underline block"
-            >
-              {supportEmail}
-            </a>
+            <ContactChannelButtons
+              variant="button"
+              location="contact_page"
+              context="general"
+              locale={locale}
+              path={`/${locale}/contact`}
+              pageType="contact"
+            />
+            <div className="pt-3 border-t border-[#E5E3DD]/70">
+              <p className="text-xs text-[#5C5852] mb-1">
+                {getContactUiCopy(locale).chatWithUs} / Email:
+              </p>
+              <a
+                href={`mailto:${supportEmail}`}
+                className="font-mono text-sm font-bold text-[#4A5D4E] hover:underline block"
+              >
+                {supportEmail}
+              </a>
+            </div>
           </div>
 
           <div className="bg-white rounded-2xl border border-[#E5E3DD] p-6 space-y-4 shadow-xs">

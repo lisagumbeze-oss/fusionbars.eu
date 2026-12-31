@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -18,7 +18,12 @@ import {
 import { NormalizedProduct, NormalizedVariant } from '@/types';
 import { useCommerce } from '@/context/CommerceContext';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
-import WhatsAppLink from '@/components/WhatsAppLink';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
+import {
+  getContactUiCopy,
+  LiveProductContactEventDetail,
+  PRODUCT_CONTACT_CONTEXT_EVENT,
+} from '@/lib/contact-channels';
 import { getDictionary } from '@/i18n';
 import { applyCryptoDiscountCopy, calculateCryptoPaymentDiscount } from '@/domain/payments/CryptoPaymentDiscount';
 import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
@@ -38,6 +43,19 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
   const [isAdded, setIsAdded] = useState(false);
 
   const selectedVariant: NormalizedVariant = product.variants[selectedVariantIndex] || product.variants[0];
+
+  useEffect(() => {
+    const detail: LiveProductContactEventDetail = {
+      productSlug: product.slug,
+      productName: product.name,
+      variantId: selectedVariant?.id,
+      quantity,
+    };
+    window.dispatchEvent(new CustomEvent(PRODUCT_CONTACT_CONTEXT_EVENT, { detail }));
+    return () => {
+      window.dispatchEvent(new CustomEvent(PRODUCT_CONTACT_CONTEXT_EVENT, { detail: null }));
+    };
+  }, [product.slug, product.name, selectedVariant?.id, quantity]);
   const baseUnitPrice = currency === 'EUR' ? selectedVariant.priceEUR : selectedVariant.priceGBP;
   const compareAt = currency === 'EUR' ? selectedVariant.compareAtEUR : selectedVariant.compareAtGBP;
   const wishlisted = isWishlisted(selectedVariant.id);
@@ -407,12 +425,26 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
                   </>
                 )}
               </button>
-              <WhatsAppLink
-                variant="button"
-                message={`Hello, I have a question about ${product.name} (${selectedVariant.flavor}, qty ${quantity}).`}
-                className="shrink-0 min-h-[44px]"
-              />
             </div>
+          </div>
+
+          {/* Direct Product Enquiry Row (WhatsApp + Telegram, live variant & qty) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E3DD] bg-white px-4 py-2.5">
+            <ContactChannelButtons
+              variant="product"
+              location="product_page"
+              context="product"
+              locale={locale}
+              currency={currency}
+              productId={product.id}
+              productSlug={product.slug}
+              productName={product.name}
+              variantId={selectedVariant.id}
+              quantity={quantity}
+              categorySlug={product.categorySlug}
+              pageType="product"
+              caption={getContactUiCopy(locale).askAboutProduct}
+            />
           </div>
 
           <CryptoDiscountNotice locale={locale} compact />

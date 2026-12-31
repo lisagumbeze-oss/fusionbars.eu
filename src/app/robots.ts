@@ -8,6 +8,8 @@ const PRIVATE_DISALLOW = [
   '/orders/',
   '/track/',
   '/api/',
+  '/contact/whatsapp',
+  '/contact/telegram',
   '/*/admin/',
   '/*/account/',
   '/*/cart/',

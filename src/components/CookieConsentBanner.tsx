@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ShieldCheck, Cookie, Settings, Check, X } from 'lucide-react';
@@ -27,6 +27,31 @@ export default function CookieConsentBanner() {
   const [preferencesAllowed, setPreferencesAllowed] = useState(false);
   const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
   const [marketingAllowed, setMarketingAllowed] = useState(false);
+  const bannerRef = useRef<HTMLElement | null>(null);
+
+  // Raise --floating-bottom-offset on small screens while the full-width cookie banner is visible
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible) {
+      root.style.setProperty('--floating-bottom-offset', '0px');
+      return;
+    }
+    const syncOffset = () => {
+      const isNarrow = window.matchMedia('(max-width: 639px)').matches;
+      if (isNarrow && bannerRef.current) {
+        const h = bannerRef.current.getBoundingClientRect().height;
+        root.style.setProperty('--floating-bottom-offset', `${Math.ceil(h + 12)}px`);
+      } else {
+        root.style.setProperty('--floating-bottom-offset', '0px');
+      }
+    };
+    syncOffset();
+    window.addEventListener('resize', syncOffset, { passive: true });
+    return () => {
+      window.removeEventListener('resize', syncOffset);
+      root.style.setProperty('--floating-bottom-offset', '0px');
+    };
+  }, [visible, showPreferences]);
 
   useEffect(() => {
     // Check if consent has already been granted or set
@@ -86,6 +111,7 @@ export default function CookieConsentBanner() {
 
   return (
     <aside
+      ref={bannerRef}
       aria-label="Privacy and Cookie Consent"
       className={`fixed left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 animate-fadeIn ${
         sitsAboveBottomNav

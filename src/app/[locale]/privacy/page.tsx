@@ -62,6 +62,9 @@ export default async function PrivacyPage({ params }: PrivacyPageProps) {
           <p>
             When you email or request a wholesale proforma invoice, the contact details and order selection you submit are stored for up to 90 days to issue the invoice, restore your order link, and follow up if you choose to share a copy with our wholesale desk.
           </p>
+          <p>
+            If you contact us through WhatsApp or Telegram, your account name and number are visible to us and handled under those services&rsquo; terms.
+          </p>
         </section>
 
         <section className="space-y-3">

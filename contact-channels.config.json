@@ -1,0 +1,167 @@
+{
+  "enabled": true,
+  "brandName": "Fusion Mushroom Bars EU",
+  "linkMode": "server",
+  "whatsapp": {
+    "enabled": true
+  },
+  "telegram": {
+    "enabled": true
+  },
+  "dock": {
+    "side": "left",
+    "backToTop": true,
+    "showAfterScrollPx": 300
+  },
+  "iconStyle": "brand",
+  "showPriceInMessage": true,
+  "messageTemplates": {
+    "product": {
+      "en": {
+        "greeting": "Hello {brand}, I'm interested in this product:",
+        "variantLabel": "Variant",
+        "quantityLabel": "Quantity",
+        "priceLabel": "Price",
+        "skuLabel": "SKU",
+        "closing": "Is it available?"
+      },
+      "de": {
+        "greeting": "Hallo {brand}, ich interessiere mich für dieses Produkt:",
+        "variantLabel": "Variante",
+        "quantityLabel": "Menge",
+        "priceLabel": "Preis",
+        "skuLabel": "SKU",
+        "closing": "Ist es verfügbar?"
+      },
+      "fr": {
+        "greeting": "Bonjour {brand}, ce produit m'intéresse :",
+        "variantLabel": "Variante",
+        "quantityLabel": "Quantité",
+        "priceLabel": "Prix",
+        "skuLabel": "SKU",
+        "closing": "Est-il disponible ?"
+      },
+      "es": {
+        "greeting": "Hola {brand}, me interesa este producto:",
+        "variantLabel": "Variante",
+        "quantityLabel": "Cantidad",
+        "priceLabel": "Precio",
+        "skuLabel": "SKU",
+        "closing": "¿Está disponible?"
+      },
+      "it": {
+        "greeting": "Ciao {brand}, mi interessa questo prodotto:",
+        "variantLabel": "Variante",
+        "quantityLabel": "Quantità",
+        "priceLabel": "Prezzo",
+        "skuLabel": "SKU",
+        "closing": "È disponibile?"
+      },
+      "nl": {
+        "greeting": "Hallo {brand}, ik heb interesse in dit product:",
+        "variantLabel": "Variant",
+        "quantityLabel": "Aantal",
+        "priceLabel": "Prijs",
+        "skuLabel": "SKU",
+        "closing": "Is dit op voorraad?"
+      }
+    },
+    "cart": {
+      "en": {
+        "greeting": "Hello {brand}, I need help with my cart:",
+        "totalLabel": "Estimated subtotal",
+        "emptyFallback": "Hello {brand}, I have a question about placing an order."
+      },
+      "de": {
+        "greeting": "Hallo {brand}, ich brauche Hilfe bei meinem Warenkorb:",
+        "totalLabel": "Geschätzte Zwischensumme",
+        "emptyFallback": "Hallo {brand}, ich habe eine Frage zu einer Bestellung."
+      },
+      "fr": {
+        "greeting": "Bonjour {brand}, j'ai besoin d'aide avec mon panier :",
+        "totalLabel": "Sous-total estimé",
+        "emptyFallback": "Bonjour {brand}, j'ai une question concernant une commande."
+      },
+      "es": {
+        "greeting": "Hola {brand}, necesito ayuda con mi carrito:",
+        "totalLabel": "Subtotal estimado",
+        "emptyFallback": "Hola {brand}, tengo una consulta sobre cómo hacer un pedido."
+      },
+      "it": {
+        "greeting": "Ciao {brand}, ho bisogno di aiuto con il mio carrello:",
+        "totalLabel": "Subtotale stimato",
+        "emptyFallback": "Ciao {brand}, ho una domanda su come effettuare un ordine."
+      },
+      "nl": {
+        "greeting": "Hallo {brand}, ik heb hulp nodig met mijn winkelwagen:",
+        "totalLabel": "Geschat subtotaal",
+        "emptyFallback": "Hallo {brand}, ik heb een vraag over het plaatsen van een bestelling."
+      }
+    },
+    "wholesale": {
+      "en": {
+        "selectionGreeting": "Hello {brand}, I would like a wholesale quote for:",
+        "invoiceGreeting": "Hello {brand}, I have a question about wholesale proforma invoice {invoice}:",
+        "categoryGreeting": "Hello {brand}, I would like bulk pricing information for {category}.",
+        "generalGreeting": "Hello {brand}, I would like to request wholesale bulk pricing.",
+        "totalLabel": "Estimated bulk total"
+      },
+      "de": {
+        "selectionGreeting": "Hallo {brand}, ich möchte ein Großhandelsangebot anfragen für:",
+        "invoiceGreeting": "Hallo {brand}, ich habe eine Frage zur Großhandels-Proformarechnung {invoice}:",
+        "categoryGreeting": "Hallo {brand}, ich möchte Staffelpreise für {category} anfragen.",
+        "generalGreeting": "Hallo {brand}, ich möchte Großhandelspreise anfragen.",
+        "totalLabel": "Geschätzter Großhandelsbetrag"
+      },
+      "fr": {
+        "selectionGreeting": "Bonjour {brand}, je souhaite un devis gros pour :",
+        "invoiceGreeting": "Bonjour {brand}, j'ai une question sur la facture proforma {invoice} :",
+        "categoryGreeting": "Bonjour {brand}, je souhaite les tarifs grossiste pour {category}.",
+        "generalGreeting": "Bonjour {brand}, je souhaite demander les tarifs grossiste.",
+        "totalLabel": "Total gros estimé"
+      },
+      "es": {
+        "selectionGreeting": "Hola {brand}, me gustaría solicitar presupuesto mayorista para:",
+        "invoiceGreeting": "Hola {brand}, tengo una consulta sobre la factura proforma {invoice}:",
+        "categoryGreeting": "Hola {brand}, quisiera precios al por mayor para {category}.",
+        "generalGreeting": "Hola {brand}, me gustaría solicitar precios al por mayor.",
+        "totalLabel": "Total mayorista estimado"
+      },
+      "it": {
+        "selectionGreeting": "Ciao {brand}, vorrei un preventivo all'ingrosso per:",
+        "invoiceGreeting": "Ciao {brand}, ho una domanda sulla fattura proforma {invoice}:",
+        "categoryGreeting": "Ciao {brand}, vorrei i prezzi all'ingrosso per {category}.",
+        "generalGreeting": "Ciao {brand}, vorrei richiedere i prezzi all'ingrosso.",
+        "totalLabel": "Totale all'ingrosso stimato"
+      },
+      "nl": {
+        "selectionGreeting": "Hallo {brand}, ik wil graag een groothandelsofferte voor:",
+        "invoiceGreeting": "Hallo {brand}, ik heb een vraag over proforma-factuur {invoice}:",
+        "categoryGreeting": "Hallo {brand}, ik wil graag staffelprijzen opvragen voor {category}.",
+        "generalGreeting": "Hallo {brand}, ik wil graag groothandelsprijzen opvragen.",
+        "totalLabel": "Geschat groothandeltotaal"
+      }
+    },
+    "order": {
+      "en": "Hello {brand}, I have a question about my order #{orderNumber}.",
+      "de": "Hallo {brand}, ich habe eine Frage zu meiner Bestellung #{orderNumber}.",
+      "fr": "Bonjour {brand}, j'ai une question concernant ma commande #{orderNumber}.",
+      "es": "Hola {brand}, tengo una consulta sobre mi pedido #{orderNumber}.",
+      "it": "Ciao {brand}, ho una domanda sul mio ordine #{orderNumber}.",
+      "nl": "Hallo {brand}, ik heb een vraag over mijn bestelling #{orderNumber}."
+    },
+    "general": {
+      "en": "Hello {brand}, I have a question about your store.",
+      "de": "Hallo {brand}, ich habe eine Frage zu Ihrem Shop.",
+      "fr": "Bonjour {brand}, j'ai une question concernant votre boutique.",
+      "es": "Hola {brand}, tengo una consulta sobre su tienda.",
+      "it": "Ciao {brand}, ho una domanda sul vostro negozio.",
+      "nl": "Hallo {brand}, ik heb een vraag over uw winkel."
+    }
+  },
+  "excludePages": [
+    "/admin",
+    "/api"
+  ],
+  "telegramClipboardFallback": false
+}

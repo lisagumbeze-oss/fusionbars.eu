@@ -141,7 +141,7 @@ export function defaultWholesaleConfig(): WholesaleConfig {
     countAcrossVariants: true,
     tierCountingMode: 'wholeCart',
     notificationEmail: 'sales@fusionbars.eu',
-    whatsappNumber: '447456046099',
+    whatsappNumber: '',
     categoryRules: {},
     productOverrides: {},
     invoiceSettings: defaultWholesaleInvoiceSettings(),

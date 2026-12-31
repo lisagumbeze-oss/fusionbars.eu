@@ -16,6 +16,8 @@ import {
 import { lookupOrderAction } from '@/actions/orders';
 import { submitPaymentProofAction } from '@/actions/payments';
 import { LocaleCode, OrderStatus } from '@/types';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
+import { getContactUiCopy } from '@/lib/contact-channels';
 
 export default function OrderDetailsPage() {
   const params = useParams();
@@ -223,6 +225,20 @@ export default function OrderDetailsPage() {
               )}
             </div>
           )}
+
+          {/* Direct Order Support via WhatsApp & Telegram (signed expiring token) */}
+          <div className="border-t border-[#E5E3DD] pt-5 flex flex-wrap items-center justify-between gap-3">
+            <ContactChannelButtons
+              variant="product"
+              location="order"
+              context="order"
+              locale={locale}
+              orderToken={order.contactToken}
+              path={`/${locale}/orders/${order.orderNumber}`}
+              pageType="order_detail"
+              caption={getContactUiCopy(locale).needHelpWithOrder}
+            />
+          </div>
         </div>
       )}
     </div>

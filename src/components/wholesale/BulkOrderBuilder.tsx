@@ -25,6 +25,8 @@ import { WholesalePricingService } from '@/domain/commercial/WholesalePricingSer
 import { isMinimumOrderMet, MINIMUM_ORDER_AMOUNT_MINOR } from '@/domain/payments/CryptoPaymentDiscount';
 import { trackWholesaleEvent } from '@/lib/analytics';
 import { MoneyEngine } from '@/lib/money';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
+import { getContactUiCopy } from '@/lib/contact-channels';
 
 interface BuilderRow {
   key: string;
@@ -1024,6 +1026,24 @@ export default function BulkOrderBuilder({ products, categories }: BulkOrderBuil
                     <span>{csvExportLoading ? 'Exporting...' : 'Export items as Excel'}</span>
                   </button>
                 )}
+              </div>
+
+              <div className="pt-3 border-t border-[#E5E3DD]">
+                <ContactChannelButtons
+                  variant="product"
+                  location="wholesale"
+                  context="wholesale"
+                  locale={locale}
+                  currency={currency}
+                  categorySlug={selectedCategory !== 'all' ? selectedCategory : undefined}
+                  items={summary.selectedEntries.slice(0, 10).map(({ row, qty }) => ({
+                    variantId: row.variant.id,
+                    quantity: qty,
+                  }))}
+                  path={`/${locale}/wholesale`}
+                  pageType="wholesale"
+                  caption={getContactUiCopy(locale).needHelpWithOrder}
+                />
               </div>
             </div>
 

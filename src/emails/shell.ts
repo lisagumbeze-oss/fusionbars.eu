@@ -50,7 +50,11 @@ export function renderEmailShell(options: EmailShellOptions): string {
               <p style="margin:0 0 8px;font-size:12px;color:#5C5852;">All dispatches use plain, unbranded, odorless packaging for customer privacy.</p>
               <p style="margin:0 0 8px;font-size:12px;color:#5C5852;">Avinguda Alcora 412, 12006 Castelló de la Plana, Castelló, Spain</p>
               <p style="margin:0 0 8px;font-size:12px;color:#5C5852;">UK branch office: 519 Beverley Dr, Stoke-on-Trent ST2 0QB, UK</p>
-              <p style="margin:0;font-size:12px;color:#5C5852;">Questions? <a href="mailto:${support}" style="color:#4A5D4E;font-weight:600;">${support}</a></p>
+              <p style="margin:0 0 10px;font-size:12px;color:#5C5852;">Questions? <a href="mailto:${support}" style="color:#4A5D4E;font-weight:600;">${support}</a></p>
+              <p style="margin:0;font-size:12px;color:#5C5852;">
+                <a href="https://fusionbars.eu/contact/whatsapp?src=email" style="display:inline-block;background-color:#25D366;color:#FFFFFF;text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px;margin-right:8px;">WhatsApp</a>
+                <a href="https://fusionbars.eu/contact/telegram?src=email" style="display:inline-block;background-color:#229ED9;color:#FFFFFF;text-decoration:none;font-weight:600;padding:6px 12px;border-radius:999px;">Telegram</a>
+              </p>
             </td>
           </tr>
         </table>

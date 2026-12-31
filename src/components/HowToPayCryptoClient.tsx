@@ -12,7 +12,8 @@ import {
   Wallet,
 } from 'lucide-react';
 import { LocaleCode } from '@/types';
-import { WhatsAppMark, whatsAppHref } from '@/components/WhatsAppLink';
+import { buildContactHref } from '@/lib/contact-channels';
+import { ContactChannelGlyph } from '@/components/contact/ContactChannelButtons';
 import {
   CryptoProviderKey,
   getCryptoGuideDictionary,
@@ -35,7 +36,18 @@ export default function HowToPayCryptoClient({
   const currentGuide = copy.providers.find((p) => p.id === activeProvider) ?? copy.providers[0];
 
   const t = (text: string) => interpolatePercent(text, discountPercent);
-  const whatsappScreenshotLink = whatsAppHref(copy.whatsappPrefill);
+  const whatsappScreenshotLink = buildContactHref('whatsapp', {
+    context: 'crypto',
+    locale,
+    location: 'crypto_guide',
+    path: `/${locale}/how-to-pay-with-crypto`,
+  });
+  const telegramScreenshotLink = buildContactHref('telegram', {
+    context: 'crypto',
+    locale,
+    location: 'crypto_guide',
+    path: `/${locale}/how-to-pay-with-crypto`,
+  });
 
   return (
     <div className="bg-[#FBFBF9] pb-16">
@@ -82,11 +94,21 @@ export default function HowToPayCryptoClient({
             <a
               href={whatsappScreenshotLink}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer nofollow"
               className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#25D366] px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1ebe5d]"
             >
-              <WhatsAppMark className="h-4 w-4 text-white" />
+              <ContactChannelGlyph channel="whatsapp" className="h-4 w-4 text-white" />
               <span>{copy.heroSupportCta}</span>
+            </a>
+            <a
+              href={telegramScreenshotLink}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label="Message us on Telegram"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#229ED9] px-5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#1b8bc2]"
+            >
+              <ContactChannelGlyph channel="telegram" className="h-4 w-4 text-white" />
+              <span>Telegram</span>
             </a>
           </div>
         </section>
@@ -216,11 +238,21 @@ export default function HowToPayCryptoClient({
               <a
                 href={whatsappScreenshotLink}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#25D366] px-5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1ebe5d]"
               >
-                <WhatsAppMark className="h-4 w-4 text-white" />
+                <ContactChannelGlyph channel="whatsapp" className="h-4 w-4 text-white" />
                 <span>{copy.whatsappCta}</span>
+              </a>
+              <a
+                href={telegramScreenshotLink}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                aria-label="Message us on Telegram"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#229ED9] px-5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1b8bc2]"
+              >
+                <ContactChannelGlyph channel="telegram" className="h-4 w-4 text-white" />
+                <span>Telegram</span>
               </a>
               <a
                 href={`mailto:${supportEmail}?subject=${encodeURIComponent(copy.emailSubject)}`}

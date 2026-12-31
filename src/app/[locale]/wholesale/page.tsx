@@ -408,7 +408,6 @@ export default async function WholesalePage({ params }: WholesalePageProps) {
 
           <WholesaleInquiryForm
             locale={locale}
-            whatsappNumber={config.whatsappNumber}
             productNames={products.map((p) => p.name.split('—')[0].trim())}
           />
         </div>

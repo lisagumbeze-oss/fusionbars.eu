@@ -1,9 +1,12 @@
 import Link from 'next/link';
 import { ArrowRight, HelpCircle, Layers, Mail, ShoppingBag } from 'lucide-react';
+import ContactIconSprite from '@/components/contact/ContactIconSprite';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
 
 export default function NotFound() {
   return (
     <main className="min-h-[70vh] bg-[#FBFBF9] text-[#121212] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-16">
+      <ContactIconSprite />
       <div className="max-w-xl w-full rounded-2xl border border-[#E5E3DD] bg-white p-8 sm:p-10 text-center space-y-6 shadow-xs">
         <p className="inline-flex items-center gap-2 rounded-full bg-[#F0F4F1] border border-[#4A5D4E]/20 px-3 py-1 text-xs font-semibold text-[#4A5D4E]">
           404 &middot; Page Not Found
@@ -48,6 +51,18 @@ export default function NotFound() {
             <span>Contact Support</span>
           </Link>
         </nav>
+
+        <div className="pt-2 flex justify-center">
+          <ContactChannelButtons
+            variant="product"
+            location="not_found"
+            context="general"
+            locale="en"
+            path="/404"
+            pageType="not_found"
+            caption="Need help finding a product?"
+          />
+        </div>
       </div>
     </main>
   );

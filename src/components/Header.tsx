@@ -1,16 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Search, ShoppingBag, Heart, Menu, X, Shield, User, ChevronDown } from 'lucide-react';
-import WhatsAppLink from './WhatsAppLink';
 import AnnouncementBar from './AnnouncementBar';
 import SearchModal from './SearchModal';
 import { useCommerce } from '../context/CommerceContext';
 import { getDictionary } from '../i18n';
 import { trackWholesaleEvent } from '@/lib/analytics';
+import { OVERLAY_STATE_EVENT } from '@/lib/contact-channels';
 
 export default function Header() {
   const { locale, cartCount, wishlist } = useCommerce();
@@ -18,6 +18,15 @@ export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const dict = getDictionary(locale);
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent(OVERLAY_STATE_EVENT, { detail: { open: isMobileMenuOpen } }));
+    return () => {
+      if (isMobileMenuOpen) {
+        window.dispatchEvent(new CustomEvent(OVERLAY_STATE_EVENT, { detail: { open: false } }));
+      }
+    };
+  }, [isMobileMenuOpen]);
 
   const homeHref = `/${locale}`;
   const isHome = pathname === homeHref || pathname === `${homeHref}/`;
@@ -169,7 +178,6 @@ export default function Header() {
 
             {/* Right: Actions */}
             <div className="flex items-center gap-2 sm:gap-4 text-[#121212]">
-              <WhatsAppLink className="p-2" />
               {/* Search — desktop only; mobile uses the bottom nav */}
               <button
                 onClick={() => setIsSearchOpen(true)}

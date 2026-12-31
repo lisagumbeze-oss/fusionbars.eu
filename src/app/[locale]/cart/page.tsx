@@ -7,6 +7,8 @@ import { useCommerce } from '@/context/CommerceContext';
 import { ShoppingBag, Trash2, ArrowRight, ArrowLeft, ShieldCheck, Truck, Plus, Minus, Layers } from 'lucide-react';
 import { getDictionary } from '@/i18n';
 import CryptoDiscountNotice from '@/components/CryptoDiscountNotice';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
+import { getContactUiCopy } from '@/lib/contact-channels';
 import {
   MINIMUM_ORDER_AMOUNT_MINOR,
   amountNeededForMinimumOrder,
@@ -339,6 +341,20 @@ export default function CartPage() {
                   Minimum Order {formatMoney(MINIMUM_ORDER_AMOUNT_MINOR)}
                 </button>
               )}
+
+              <div className="pt-3 border-t border-[#E5E3DD] flex flex-wrap items-center justify-between gap-2">
+                <ContactChannelButtons
+                  variant="product"
+                  location="cart"
+                  context="cart"
+                  locale={locale}
+                  currency={currency}
+                  items={cart.slice(0, 10).map((item) => ({ variantId: item.id, quantity: item.quantity }))}
+                  path={`/${locale}/cart`}
+                  pageType="cart"
+                  caption={getContactUiCopy(locale).needHelpWithOrder}
+                />
+              </div>
             </div>
           </div>
         </div>

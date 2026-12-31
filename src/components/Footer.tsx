@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Shield, Check, ArrowRight } from 'lucide-react';
-import WhatsAppLink from './WhatsAppLink';
+import ContactChannelButtons from './contact/ContactChannelButtons';
 import { useCommerce } from '../context/CommerceContext';
 import { getDictionary } from '../i18n';
 import { AdminOverrides } from '@/domain/admin/AdminOverrides';
@@ -110,9 +110,15 @@ export default function Footer() {
                 <span className="block">UK branch office: {UK_BRANCH_OFFICE_LINE}</span>
               </address>
             </p>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <p>Support: <a href={`mailto:${supportEmail}`} className="text-neutral-300 hover:underline">{supportEmail}</a></p>
-              <WhatsAppLink className="p-1" />
+              <ContactChannelButtons
+                variant="footer"
+                location="footer"
+                locale={locale}
+                context="general"
+                pageType="footer"
+              />
             </div>
           </div>
         </div>

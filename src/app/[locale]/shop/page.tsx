@@ -13,6 +13,8 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 import { breadcrumbList, collectionPageJsonLd } from '@/lib/structured-data';
 import { indexableUrl } from '@/lib/search-indexing';
 import QuickAnswer from '@/components/seo/QuickAnswer';
+import ContactChannelButtons from '@/components/contact/ContactChannelButtons';
+import { getContactUiCopy } from '@/lib/contact-channels';
 import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
 import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
 
@@ -179,6 +181,17 @@ export default async function ShopPage({ params, searchParams }: ShopPageProps) 
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Return to all collections
           </Link>
+          <div className="pt-2 flex justify-center">
+            <ContactChannelButtons
+              variant="product"
+              location="not_found"
+              context="general"
+              locale={locale}
+              path={`/${locale}/shop`}
+              pageType="empty_search"
+              caption={getContactUiCopy(locale).needHelpFinding}
+            />
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">

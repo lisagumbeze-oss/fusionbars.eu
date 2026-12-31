@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { useCommerce } from '../context/CommerceContext';
+import ContactChannelButtons from './contact/ContactChannelButtons';
+import { getContactUiCopy } from '@/lib/contact-channels';
 import catalogueData from '../data/consolidated-catalogue.json';
 import { NormalizedProduct } from '../../scripts/consolidate-catalogue';
 
@@ -88,8 +90,19 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           </div>
 
           {results.length === 0 ? (
-            <div className="text-center py-10 text-[#5C5852] text-sm">
-              No products found matching &ldquo;{query}&rdquo;.
+            <div className="text-center py-10 text-[#5C5852] text-sm space-y-4">
+              <p>No products found matching &ldquo;{query}&rdquo;.</p>
+              <div className="flex justify-center">
+                <ContactChannelButtons
+                  variant="product"
+                  location="not_found"
+                  context="general"
+                  locale={locale}
+                  path={`/${locale}/shop`}
+                  pageType="empty_search_modal"
+                  caption={getContactUiCopy(locale).needHelpFinding}
+                />
+              </div>
             </div>
           ) : (
             <div className="divide-y divide-[#E5E3DD]/70">

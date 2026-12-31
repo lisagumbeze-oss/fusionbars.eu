@@ -15,7 +15,8 @@ export type RateLimitAction =
   | 'payment_proof_submission'
   | 'admin_auth'
   | 'newsletter_contact'
-  | 'public_order_creation';
+  | 'public_order_creation'
+  | 'contact_redirect';
 
 export interface RateLimitConfig {
   maxAttempts: number;
@@ -225,6 +226,7 @@ export class RateLimiterService {
     admin_auth: { maxAttempts: 5, windowSeconds: 900 }, // 5 per 15m
     newsletter_contact: { maxAttempts: 5, windowSeconds: 600 }, // 5 per 10m
     public_order_creation: { maxAttempts: 15, windowSeconds: 600 }, // 15 orders per 10m per IP/email
+    contact_redirect: { maxAttempts: 40, windowSeconds: 60 }, // 40 contact redirects per minute per IP
   };
 
   /**

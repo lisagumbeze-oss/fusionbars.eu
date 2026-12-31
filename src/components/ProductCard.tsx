@@ -9,7 +9,7 @@ import { useCommerce } from '../context/CommerceContext';
 import { getDictionary } from '../i18n';
 import { applyCryptoDiscountCopy, calculateCryptoPaymentDiscount } from '../domain/payments/CryptoPaymentDiscount';
 import { WholesalePricingService } from '../domain/commercial/WholesalePricingService';
-import WhatsAppLink from './WhatsAppLink';
+import ContactChannelButtons from './contact/ContactChannelButtons';
 
 interface ProductCardProps {
   product: NormalizedProduct;
@@ -270,9 +270,19 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
                 </>
               )}
             </button>
-            <WhatsAppLink
-              message={`Hello, I have a question about ${product.name}.`}
-              className="h-11 w-11 sm:h-9 sm:w-9 shrink-0 rounded-lg border border-[#25D366]/40"
+            <ContactChannelButtons
+              variant="card"
+              location="shop_card"
+              context="product"
+              locale={locale}
+              currency={currency}
+              productId={product.id}
+              productSlug={product.slug}
+              productName={product.name}
+              variantId={selectedVariant.id}
+              quantity={quantity}
+              categorySlug={product.categorySlug}
+              pageType="product_card"
             />
           </div>
         </div>

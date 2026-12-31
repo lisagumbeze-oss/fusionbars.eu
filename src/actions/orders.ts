@@ -12,6 +12,7 @@ import { OrderStatus, RoleName } from '../types';
 import { ensureAdminOverridesLoaded } from '@/domain/admin/AdminOverrideStore';
 import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
 import { RateLimiterService } from '@/lib/rate-limiter';
+import { createOrderContactToken } from '@/lib/contact-channels.server';
 
 /**
  * Server Action: Atomically creates an order with full server-authoritative calculations,
@@ -112,6 +113,7 @@ export async function lookupOrderAction(input: {
           toStatus: h.toStatus,
           createdAt: h.createdAt,
         })),
+        contactToken: createOrderContactToken(order.orderNumber),
         createdAt: order.createdAt,
       },
     };
