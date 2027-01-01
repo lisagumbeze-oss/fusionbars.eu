@@ -1,4 +1,4 @@
-# Content Calendar — Fusion Mushroom Bars EU (`auto-blog-engine`)
+﻿# Content Calendar â€” Fusion Mushroom Bars EU (`auto-blog-engine`)
 
 > **Updated:** 2026-12-25T18:46:38.302Z | **Schedule:** Mon / Wed / Fri (09:00 Europe/Amsterdam) | **Automation:** ACTIVE
 
@@ -43,15 +43,15 @@
 
 ## Weekly Promotion Checklist (This Week)
 
-- **2026-12-14 — Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch** (`published`)
+- **2026-12-14 â€” Fusion Bars Buying Guide: Pricing, Flavours & Hub Dispatch** (`published`)
   - [ ] Verify live URL https://fusionbars.eu/en/news/fusion-bars-buying-guide-pricing-flavours-hub-dispatch
   - [ ] Share 2-sentence takeaway with link in customer email digest / WhatsApp channel
   - [ ] Cross-check link to /en/shop renders and tracks properly
-- **2026-12-16 — How to Store, Order & Inspect Fusion Bars Parcels in Europe** (`published`)
+- **2026-12-16 â€” How to Store, Order & Inspect Fusion Bars Parcels in Europe** (`published`)
   - [ ] Verify live URL https://fusionbars.eu/en/news/how-to-store-order-inspect-fusion-bars-parcels-in-europe
   - [ ] Share 2-sentence takeaway with link in customer email digest / WhatsApp channel
   - [ ] Cross-check link to /en/shop renders and tracks properly
-- **2026-12-18 — Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes** (`published`)
+- **2026-12-18 â€” Fusion Bars Formats Compared: Single Bars, Gummies & 10-Bar Boxes** (`published`)
   - [ ] Verify live URL https://fusionbars.eu/en/news/fusion-bars-formats-compared-single-bars-gummies-10-bar-boxes
   - [ ] Share 2-sentence takeaway with link in customer email digest / WhatsApp channel
   - [ ] Cross-check link to /en/shop renders and tracks properly
