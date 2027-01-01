@@ -12,7 +12,13 @@ import ContactIconSprite from '@/components/contact/ContactIconSprite';
 import FloatingContactDock from '@/components/contact/FloatingContactDock';
 import MobileWholesaleShortcut from '@/components/wholesale/MobileWholesaleShortcut';
 
-export default function SiteChrome({ children }: { children: React.ReactNode }) {
+export default function SiteChrome({
+  children,
+  pageLinkIndex,
+}: {
+  children: React.ReactNode;
+  pageLinkIndex?: React.ReactNode;
+}) {
   const pathname = usePathname() || '';
   if (pathname.includes('/admin')) {
     return <div className="min-h-screen bg-[#F4F3EF] text-[#121212]">{children}</div>;
@@ -21,7 +27,10 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     <div className="relative flex min-h-screen flex-col bg-[#FBFBF9] text-[#121212]">
       <ContactIconSprite />
       <Header />
-      <main className="flex-1 outline-none">{children}</main>
+      <main className="flex-1 outline-none">
+        {children}
+        {pageLinkIndex}
+      </main>
       <Footer />
       <MobileBottomNav />
       <CartDrawer />

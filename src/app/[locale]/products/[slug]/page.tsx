@@ -19,6 +19,8 @@ import {
 } from '@/lib/structured-data';
 import { journalLinksForCategory } from '@/lib/page-link-index';
 
+export const revalidate = 3600;
+
 interface ProductDetailPageProps {
   params: Promise<{ locale: string; slug: string }> | { locale: string; slug: string };
 }

@@ -18,6 +18,8 @@ import { getContactUiCopy } from '@/lib/contact-channels';
 import { ensureWholesaleConfigLoaded } from '@/domain/commercial/WholesaleConfigStore';
 import { WholesalePricingService } from '@/domain/commercial/WholesalePricingService';
 
+export const revalidate = 3600;
+
 interface ShopPageProps {
   params: Promise<{ locale: string }> | { locale: string };
   searchParams: Promise<{ category?: string; sort?: string; search?: string; bulk?: string }> | { category?: string; sort?: string; search?: string; bulk?: string };

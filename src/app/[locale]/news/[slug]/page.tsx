@@ -13,6 +13,8 @@ import { absoluteAssetUrl, articleJsonLd, breadcrumbList } from '@/lib/structure
 import AuthorBio from '@/components/seo/AuthorBio';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 
+export const revalidate = 3600;
+
 interface NewsArticleProps {
   params: Promise<{ locale: string; slug: string }> | { locale: string; slug: string };
 }

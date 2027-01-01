@@ -22,6 +22,8 @@ import BulkOrderBuilderLazy from '@/components/wholesale/BulkOrderBuilderLazy';
 import WholesaleInquiryForm from '@/components/wholesale/WholesaleInquiryForm';
 import WholesaleAnalyticsTracker from '@/components/wholesale/WholesaleAnalyticsTracker';
 
+export const revalidate = 3600;
+
 interface WholesalePageProps {
   params: Promise<{ locale: string }> | { locale: string };
   searchParams?: Promise<{ invoice?: string }> | { invoice?: string };

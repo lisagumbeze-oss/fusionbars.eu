@@ -8,6 +8,8 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 import { breadcrumbList } from '@/lib/structured-data';
 import QuickAnswer from '@/components/seo/QuickAnswer';
 
+export const revalidate = 3600;
+
 interface FaqPageProps {
   params: Promise<{ locale: string }> | { locale: string };
 }

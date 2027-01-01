@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { headers } from 'next/headers';
 import Script from 'next/script';
 import './globals.css';
 import ScrollToTop from '@/components/ScrollToTop';
@@ -42,17 +41,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const headerList = await headers();
-  const requested = headerList.get('x-locale') || INDEXABLE_LOCALE;
-  const lang = ['en', 'de', 'fr', 'es', 'it', 'nl'].includes(requested) ? requested : INDEXABLE_LOCALE;
-
   return (
-    <html lang={lang}>
+    <html lang={INDEXABLE_LOCALE} suppressHydrationWarning>
       <body className="bg-[#FBFBF9] text-[#121212] antialiased min-h-screen selection:bg-[#4A5D4E] selection:text-white">
         <Script id="scroll-restoration" strategy="beforeInteractive">
           {`if('scrollRestoration' in history){history.scrollRestoration='manual';}window.scrollTo(0,0);`}

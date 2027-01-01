@@ -17,7 +17,9 @@ export async function GET(req: NextRequest) {
       priceGBP,
     });
     if (!result.success) return NextResponse.json({ error: result.error }, { status: 400 });
-    return NextResponse.json(result.data);
+    return NextResponse.json(result.data, {
+      headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' },
+    });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 400 });
   }

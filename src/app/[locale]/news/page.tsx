@@ -8,6 +8,8 @@ import JsonLd from '@/components/seo/JsonLd';
 import { publicPageMetadata } from '@/lib/page-metadata';
 import { breadcrumbList } from '@/lib/structured-data';
 
+export const revalidate = 3600;
+
 interface NewsPageProps {
   params: Promise<{ locale: string }> | { locale: string };
   searchParams: Promise<{ page?: string; category?: string }> | { page?: string; category?: string };

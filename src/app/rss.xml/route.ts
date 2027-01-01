@@ -1,7 +1,7 @@
 import { BlogContentStore } from '@/domain/blog/BlogContentStore';
 import { buildRssFeedXml } from '@/domain/blog/rss';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export async function GET() {
   const posts = BlogContentStore.getAllPublishedPosts();
@@ -10,7 +10,7 @@ export async function GET() {
     status: 200,
     headers: {
       'Content-Type': 'application/rss+xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=300, s-maxage=600',
+      'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
     },
   });
 }

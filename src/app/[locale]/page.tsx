@@ -14,6 +14,8 @@ import QuickAnswer from '@/components/seo/QuickAnswer';
 import { SeasonalPromoService } from '@/domain/commercial/SeasonalPromoService';
 import PromoCountdown from '@/components/promo/PromoCountdown';
 
+export const revalidate = 3600;
+
 interface HomePageProps {
   params: Promise<{ locale: string }> | { locale: string };
 }
