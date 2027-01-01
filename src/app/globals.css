@@ -185,3 +185,16 @@
     box-shadow: 0 16px 40px rgba(18, 18, 18, 0.1);
   }
 }
+
+html[data-hide-smartsupp="true"] #chat-application,
+html[data-hide-smartsupp="true"] #widgetButtonFrame,
+html[data-hide-smartsupp="true"] [id*="smartsupp" i],
+html[data-hide-smartsupp="true"] [class*="smartsupp" i],
+html[data-hide-smartsupp="true"] [data-smartsupp-id],
+html[data-hide-smartsupp="true"] iframe[src*="smartsupp" i],
+html[data-hide-smartsupp="true"] iframe[title*="Smartsupp" i] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

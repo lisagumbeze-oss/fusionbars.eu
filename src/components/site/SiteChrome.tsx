@@ -20,8 +20,13 @@ export default function SiteChrome({
   pageLinkIndex?: React.ReactNode;
 }) {
   const pathname = usePathname() || '';
-  if (pathname.includes('/admin')) {
-    return <div className="min-h-screen bg-[#F4F3EF] text-[#121212]">{children}</div>;
+  if (/(?:^|\/)(admin|dashboard)(?:\/|$)/i.test(pathname)) {
+    return (
+      <div className="min-h-screen bg-[#F4F3EF] text-[#121212]">
+        <SmartsuppChat />
+        {children}
+      </div>
+    );
   }
   return (
     <div className="relative flex min-h-screen flex-col bg-[#FBFBF9] text-[#121212]">

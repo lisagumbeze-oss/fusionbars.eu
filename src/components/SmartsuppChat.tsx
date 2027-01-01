@@ -1,6 +1,14 @@
 'use client';
 
+import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
+
+declare global {
+  interface Window {
+    smartsupp?: (...args: unknown[]) => void;
+  }
+}
 
 /**
  * Smartsupp live chat. The bubble stays on the right.
@@ -9,8 +17,71 @@ import Script from 'next/script';
  */
 const DEFAULT_SMARTSUPP_KEY = '0bdb3fb9e0920fff6f5fa54237b5821e00ff112f';
 
+function isAdminPath(pathname: string | null): boolean {
+  if (!pathname) return false;
+  return /(?:^|\/)(admin|dashboard)(?:\/|$)/i.test(pathname);
+}
+
+function hideSmartsupp() {
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-hide-smartsupp', 'true');
+  }
+  if (typeof window !== 'undefined' && typeof window.smartsupp === 'function') {
+    try {
+      window.smartsupp('chat:close');
+      window.smartsupp('chat:hide');
+    } catch {
+      // ignore if widget API not ready yet
+    }
+  }
+}
+
 export default function SmartsuppChat() {
+  const pathname = usePathname();
+  const isAdmin = isAdminPath(pathname);
   const key = process.env.NEXT_PUBLIC_SMARTSUPP_KEY?.trim() || DEFAULT_SMARTSUPP_KEY;
+
+  useEffect(() => {
+    if (isAdmin) {
+      hideSmartsupp();
+      return;
+    }
+
+    if (typeof document !== 'undefined') {
+      document.documentElement.removeAttribute('data-hide-smartsupp');
+    }
+
+    const showChat = () => {
+      if (typeof window !== 'undefined' && typeof window.smartsupp === 'function') {
+        try {
+          window.smartsupp('chat:show');
+        } catch {
+          // ignore if widget API not ready yet
+        }
+      }
+    };
+
+    showChat();
+    const interval = window.setInterval(showChat, 500);
+    const timeout = window.setTimeout(() => window.clearInterval(interval), 3000);
+
+    return () => {
+      window.clearInterval(interval);
+      window.clearTimeout(timeout);
+    };
+  }, [isAdmin, pathname]);
+
+  // If SiteChrome/LocaleLayout unmounts (e.g. client-side nav from /[locale] to /admin),
+  // ensure any previously loaded Smartsupp widget is closed and hidden.
+  useEffect(() => {
+    return () => {
+      hideSmartsupp();
+    };
+  }, []);
+
+  if (isAdmin) {
+    return null;
+  }
 
   const bootstrap = `
     var _smartsupp = window._smartsupp || {};
