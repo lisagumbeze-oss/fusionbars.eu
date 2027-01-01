@@ -4,7 +4,7 @@
   "maxPercent": 15,
   "stepPercent": 0.5,
   "distribution": "uniform",
-  "seed": "fusionbars-eu-20261221-price-cut-v1",
+  "seed": "fusionbars-eu-2027-01-01-round2",
   "marginFloorPercent": 10,
   "rounding": {
     "strategy": "storeDefault",
