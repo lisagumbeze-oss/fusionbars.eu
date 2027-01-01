@@ -922,7 +922,7 @@ export class CommerceRepository {
 
     const available = record.quantityOnHand - record.quantityReserved;
     if (available < quantity) {
-      if (options?.allowOpenStock) {
+      if (options?.allowOpenStock !== false) {
         record.quantityOnHand = record.quantityReserved + quantity;
       } else {
         throw new Error(

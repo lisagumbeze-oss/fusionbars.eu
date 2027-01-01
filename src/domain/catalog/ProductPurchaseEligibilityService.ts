@@ -174,15 +174,7 @@ export class ProductPurchaseEligibilityService {
       };
     }
 
-    // Gate 7: Inventory Availability
-    if (product.stockLevel !== undefined && product.stockLevel <= 0) {
-      return {
-        eligible: false,
-        reasonCode: 'OUT_OF_STOCK',
-        customerMessage: 'This item is currently out of stock.',
-        internalNote: `Physical inventory stockLevel is ${product.stockLevel}.`,
-      };
-    }
+    // Gate 7: Inventory Availability — unlimited/open stock (never blocks purchase)
 
     // Passed All Commercial & Compliance Gates
     return {

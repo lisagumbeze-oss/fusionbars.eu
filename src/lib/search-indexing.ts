@@ -69,8 +69,6 @@ export function indexingRobots(locale: string, pathname: string): { index: boole
   return { index: true, follow: true };
 }
 
-export function offerAvailability(status: StockAvailability | undefined): string {
-  if (status === 'OUT_OF_STOCK') return 'https://schema.org/OutOfStock';
-  if (status === 'LOW_STOCK') return 'https://schema.org/LimitedAvailability';
+export function offerAvailability(_status: StockAvailability | undefined): string {
   return 'https://schema.org/InStock';
 }

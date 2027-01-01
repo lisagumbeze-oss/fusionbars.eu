@@ -250,12 +250,9 @@ export default function ProductCard({ product, wholesaleFocus = false }: Product
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <button
               onClick={handleQuickAdd}
-              disabled={selectedVariant.stockStatus === 'OUT_OF_STOCK'}
               className={`min-w-0 min-h-[44px] sm:min-h-[38px] flex-1 justify-center px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer motion-safe:active:scale-[0.98] sm:flex-none ${
                 isAdded
                   ? 'bg-emerald-600 text-white'
-                  : selectedVariant.stockStatus === 'OUT_OF_STOCK'
-                  ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
                   : 'bg-[#4A5D4E] hover:bg-[#3B4A3E] text-white'
               }`}
               aria-label={`Add ${quantity} of ${product.name} to cart`}

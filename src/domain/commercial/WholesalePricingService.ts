@@ -424,8 +424,8 @@ export class WholesalePricingService {
     }
 
     const savingsPerUnit = activeTier.savingsPerUnitMinor;
-    const availableStock = product.stockLevel != null && Number.isFinite(product.stockLevel) ? product.stockLevel : null;
-    const stockExceeded = availableStock !== null && safeQty > availableStock;
+    const availableStock: number | null = null;
+    const stockExceeded = false;
 
     return {
       unitPrice: activeTier.unitPriceMinor,

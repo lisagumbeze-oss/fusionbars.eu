@@ -46,21 +46,32 @@ export class CatalogService {
    */
   private static withAdminEdits(product: NormalizedProduct): NormalizedProduct {
     const edit = AdminOverrides.product(product.slug);
-    if (!edit) return product;
+    const normalizedVariants = product.variants.map((variant) => {
+      const priceEUR = edit?.priceEUR != null ? (edit.priceEUR as number) : variant.priceEUR;
+      const priceGBP =
+        edit?.priceEUR != null && variant.priceEUR > 0
+          ? Math.round(variant.priceGBP * (priceEUR / variant.priceEUR))
+          : variant.priceGBP;
+      return {
+        ...variant,
+        priceEUR,
+        priceGBP,
+        stockStatus: 'IN_STOCK' as const,
+        stockLevel: Math.max(variant.stockLevel || 0, 9999),
+      };
+    });
+    if (!edit) {
+      return {
+        ...product,
+        variants: normalizedVariants,
+      };
+    }
     return {
       ...product,
       name: edit.name || product.name,
       headline: edit.headline !== undefined ? edit.headline : product.headline,
       description: edit.description !== undefined ? edit.description : product.description,
-      variants: edit.priceEUR == null
-        ? product.variants
-        : product.variants.map((variant) => {
-            const priceEUR = edit.priceEUR as number;
-            const priceGBP = variant.priceEUR > 0
-              ? Math.round(variant.priceGBP * (priceEUR / variant.priceEUR))
-              : variant.priceGBP;
-            return { ...variant, priceEUR, priceGBP };
-          }),
+      variants: normalizedVariants,
     };
   }
 
@@ -91,10 +102,7 @@ export class CatalogService {
       });
     }
 
-    // In Stock Only
-    if (options.inStockOnly) {
-      result = result.filter((p) => p.variants.some((v) => v.stockLevel > 0));
-    }
+    // All catalog items are always in stock (unlimited inventory)
 
     // Sorting
     if (options.sortBy === 'price-asc') {

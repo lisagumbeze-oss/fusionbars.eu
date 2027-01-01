@@ -1972,7 +1972,7 @@
           "compareAtEUR": 135000,
           "compareAtGBP": 115000,
           "stockLevel": 6,
-          "stockStatus": "LOW_STOCK",
+          "stockStatus": "IN_STOCK",
           "image": "/images/products/reference/fusion-bars-bulk-0.jpg",
           "provenance": [
             "RepoA",
@@ -2089,7 +2089,7 @@
           "compareAtEUR": 80458,
           "compareAtGBP": 68146,
           "stockLevel": 6,
-          "stockStatus": "LOW_STOCK",
+          "stockStatus": "IN_STOCK",
           "image": "/images/products/reference/birthday-cake-fusion-bar-0.jpg",
           "provenance": [
             "ReferenceSite"
@@ -2202,7 +2202,7 @@
           "compareAtEUR": 80458,
           "compareAtGBP": 68146,
           "stockLevel": 6,
-          "stockStatus": "LOW_STOCK",
+          "stockStatus": "IN_STOCK",
           "image": "/images/products/reference/high-tolerance-x-fusion-bars-1.jpg",
           "provenance": [
             "ReferenceSite"
@@ -2315,7 +2315,7 @@
           "compareAtEUR": 80458,
           "compareAtGBP": 68146,
           "stockLevel": 6,
-          "stockStatus": "LOW_STOCK",
+          "stockStatus": "IN_STOCK",
           "image": "/images/products/reference/white-truffle-fusion-bar-0.jpg",
           "provenance": [
             "ReferenceSite"
@@ -2428,7 +2428,7 @@
           "compareAtEUR": 143036,
           "compareAtGBP": 121149,
           "stockLevel": 6,
-          "stockStatus": "LOW_STOCK",
+          "stockStatus": "IN_STOCK",
           "image": "/images/products/reference/fusion-gummies-berry-citrus-0.png",
           "provenance": [
             "ReferenceSite"
@@ -2539,7 +2539,7 @@
           "compareAtEUR": 160915,
           "compareAtGBP": 136292,
           "stockLevel": 6,
-          "stockStatus": "LOW_STOCK",
+          "stockStatus": "IN_STOCK",
           "image": "/images/products/reference/whole-melt-x-fusion-disposables-0.jpg",
           "provenance": [
             "ReferenceSite"
